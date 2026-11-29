@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 
-# Stage 1: Build Angular application (Build Only Once — T03)
+# Stage 1: Build Angular application (Build Only Once)
 FROM node:24-alpine AS build
 WORKDIR /app
 

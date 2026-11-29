@@ -1,0 +1,10 @@
+feature: tickets
+phase: specification-review
+requirements: draft-pending-team-review
+design: draft-pending-team-review
+tasks: ready-with-blocked-items
+review: ai-reviewed-pending-human-signoff
+validation: baseline-not-run
+blocking_questions: Q-01
+updated: 2026-11-29
+notes: Catalog, simulated checkout (Idempotency-Key), and wallet ready after team sign-off; validity-activation display WEB-TKT-T06 blocked by Q-01.

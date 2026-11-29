@@ -1,0 +1,11 @@
+# Implementation and Validation Tasks — `network-maintenance` (`metro-web`)
+
+- **Feature folder:** `.ai/sdd/specs/network-maintenance/`
+- **Traces to:** `FR-OPS-01`, `FR-OPS-02`, `FR-OPS-03`, `FR-OCC-04`, `NFR-SEC-02`
+
+| Task ID | Description | Requirement(s) / Scenario(s) | Area / Files | Depends On | Verifiable Completion Condition | Status |
+| --- | --- | --- | --- | --- | --- | :---: |
+| `WEB-OPS-T01` | Write failing Vitest tests for `NetworkAdminApi`, `<2` stops and non-increasing stop-time validation feedback (`WEB-OPS-S1..S3`), and `roleGuard('Staff')` (`WEB-OPS-S4`) before UI code (TDD Red baseline) | `FR-OPS-01..03`, `FR-OCC-04`, `NFR-SEC-02`, `WEB-OPS-S1..S4` | `src/app/ops/network/*.spec.ts` | Team sign-off on specification | Tests fail against missing `src/app/ops/network/` module; baseline recorded in `validation.md` | Pending |
+| `WEB-OPS-T02` | Implement `NetworkAdminApi` and `StaffStopsPage` (create, edit, soft-deactivate stops) | `FR-OPS-01`, `NFR-SEC-02` | `src/app/ops/network/` | `WEB-OPS-T01`, `WEB-ACC-T04` | Vitest tests verify stop CRUD payloads and `409`/`400` error rendering | Pending |
+| `WEB-OPS-T03` | **Blocked by `OPS-A1`.** Implement `StaffLinesPage` with ordered stop controls, `DefaultCapacity` validation, and `400` field-error mapping (`WEB-OPS-S1`, `WEB-OPS-S2`) | `FR-OPS-01`, `FR-OPS-03`, `FR-OCC-04`, `WEB-OPS-S1`, `WEB-OPS-S2` | `src/app/ops/network/staff-lines.page.ts` | `WEB-OPS-T02`, team confirmation of `OPS-A1` | Vitest tests pass `WEB-OPS-S1` and `<2` stops validation | **Blocked** |
+| `WEB-OPS-T04` | **Blocked by `NC-D2`.** Implement `StaffSchedulesPage` with `ServiceDayType` dropdown, stop-time inputs, strictly increasing time validation, and optional `CapacityOverride` (`WEB-OPS-S2`, `WEB-OPS-S3`) | `FR-OPS-02`, `FR-OPS-03`, `FR-OCC-04`, `WEB-OPS-S2`, `WEB-OPS-S3` | `src/app/ops/network/staff-schedules.page.ts`, `src/app/app.routes.ts` | `WEB-OPS-T03`, team confirmation of `NC-D2` | Vitest tests pass `WEB-OPS-S2..S4`; `ng build` passes with 0 errors | **Blocked** |

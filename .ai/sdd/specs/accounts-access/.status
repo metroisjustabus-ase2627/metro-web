@@ -1,0 +1,10 @@
+feature: accounts-access
+phase: specification-review
+requirements: draft-pending-team-review
+design: draft-pending-team-review
+tasks: in-progress
+review: ai-reviewed-pending-human-signoff
+validation: partial
+blocking_questions: Q-ACC-01
+updated: 2026-11-29
+notes: WEB-ACC-T01..02 done (steering/Nginx/CI baseline); WEB-ACC-T03..06 pending Angular UI TDD; WEB-ACC-T07 blocked by Q-ACC-01.

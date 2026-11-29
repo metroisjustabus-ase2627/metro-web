@@ -1,0 +1,10 @@
+feature: subscriptions-notifications
+phase: specification-review
+requirements: draft-pending-team-review
+design: draft-pending-team-review
+tasks: blocked-pending-q02
+review: ai-reviewed-pending-human-signoff
+validation: baseline-not-run
+blocking_questions: Q-02, Q-03, Q-04
+updated: 2026-11-29
+notes: Nginx NOTIFICATIONS_UPSTREAM routing and subscription/inbox screens WEB-SUB-T02..T04 blocked by Q-02.
