@@ -44,7 +44,7 @@ sequenceDiagram
 | Decision Area | Chosen Design | Alternative Considered | Rationale | Status |
 | --- | --- | --- | --- | --- |
 | Overlay calculation | Render server-adjusted times & flags verbatim from `metro-core` | Fetch raw schedules + raw disruptions and merge in browser | Keeps `metro-core` single source of truth (`Principles #1`, `#2`) and avoids client precedence bugs | Confirmed (`Principles #2`) |
-| Multi-stop Diversion (`DIS-D1`) | Multi-select stop chips (`affectedStopIds[]`) | Single stop dropdown | Supports plural *"skipped stops marked"* (`FR-NET-04`) | Proposed — pending team review |
+| Multi-stop Diversion (`DIS-D1`) | Multi-select stop chips (`affectedStopIds[]`) | Single stop dropdown | Supports plural *"skipped stops marked"* (`FR-NET-04`) | Accepted 2026-12-03 |
 | Notification helper banner (`Q-03`, `Q-04`) | Deferred to `WEB-DIS-T05` until thresholds confirmed | Hardcode "notifies if >= 5 min" copy now | Avoids showing unconfirmed business rules in UI | Unresolved (`Q-03`, `Q-04`) |
 
 ## 4. Failure Handling, Security, and Consistency Considerations

@@ -7,4 +7,4 @@ review: human-signed-off-2026-12-03
 validation: baseline-not-run
 blocking_questions: none
 updated: 2026-12-04
-notes: Do not start coding until team signs off the specification and confirms OPS-A1 and NC-D2 (A-01 holiday alignment).
+notes: Team sign-off 2026-12-03: all open decisions accepted as proposed (.ai/sdd/decision-log.md). No blocked tasks. Next step: write the failing tests (TDD baseline) listed first in tasks.md, record them in validation.md, then implement.

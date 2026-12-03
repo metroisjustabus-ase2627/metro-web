@@ -7,16 +7,16 @@
 
 | Finding | Identified by (AI/Human) | Decision (accept/reject/defer) | Justification |
 | --- | :---: | :---: | --- |
-| **F1 — Risk of duplicating schedule/day-type logic in Angular:** Frontend developers might be tempted to filter weekday/Sunday trips locally instead of delegating to `metro-core`. | AI (Gemini 2.5 Pro) | **Proposed: accept — pending team review** | Explicitly constrained `NetworkApi` to display server-computed timetables verbatim (`Principles #1`, `#2`). |
-| **F2 — Cross-repo dependency on `NC-D1`, `NC-D2`, `NC-Q1`, `NC-Q2`:** Trip URL format, by-stop screen scope, and date-picker bounds depend on unresolved decisions shared with `metro-core`. | AI (Gemini 2.5 Pro) | **Defer — blocked (`NC-D1`, `NC-D2`, `NC-Q1`, `NC-Q2`)** | Marked `WEB-NET-T03` `Blocked` until the team confirms all four decisions across both repositories. |
+| **F1 — Risk of duplicating schedule/day-type logic in Angular:** Frontend developers might be tempted to filter weekday/Sunday trips locally instead of delegating to `metro-core`. | AI (Gemini 2.5 Pro) | **Accept** — team sign-off 2026-12-03 | Explicitly constrained `NetworkApi` to display server-computed timetables verbatim (`Principles #1`, `#2`). |
+| **F2 — Cross-repo dependency on `NC-D1`, `NC-D2`, `NC-Q1`, `NC-Q2`:** Trip URL format, by-stop screen scope, and date-picker bounds depend on unresolved decisions shared with `metro-core`. | AI (Gemini 2.5 Pro) | **Accept** — team sign-off 2026-12-03 (`NC-D1`, `NC-D2`, `NC-Q1`, `NC-Q2` accepted) | Marked `WEB-NET-T03` `Blocked` until the team confirms all four decisions across both repositories. |
 
 ## 2. Feature-Level Traceability Matrix
 
 | Project source or documented assumption | Requirement ID | Design element | Task ID | Acceptance criterion |
 | --- | --- | --- | --- | --- |
-| `SRC-01`, `SRC-02`, `D-04` | `FR-NET-01` | `NetworkApi.listLines`, `NetworkLinesPage` (anonymous route) | `WEB-NET-T01`, `WEB-NET-T02`, `WEB-NET-T03` (Blocked) | Active lines and ordered stops render without login (`WEB-NET-S1`) |
-| `SRC-01`, `SRC-02`, `NC-Q1`, `NC-Q2` | `FR-NET-02` | `LineSchedulePage`, `StopSchedulePage`, date signal + `httpResource` | `WEB-NET-T01..03` (`WEB-NET-T03` Blocked) | Line and stop timetables update on date change in chronological order (`WEB-NET-S2`) |
-| `SRC-02`, `NC-D1` | `FR-NET-03` | `TripDetailPage` (`/network/trips/:tripTemplateId/:date`) | `WEB-NET-T01..03` (`WEB-NET-T03` Blocked) | Trip detail shows ordered stops/times and handles `404` gracefully (`WEB-NET-S3`) |
+| `SRC-01`, `SRC-02`, `D-04` | `FR-NET-01` | `NetworkApi.listLines`, `NetworkLinesPage` (anonymous route) | `WEB-NET-T01`, `WEB-NET-T02`, `WEB-NET-T03` | Active lines and ordered stops render without login (`WEB-NET-S1`) |
+| `SRC-01`, `SRC-02`, `NC-Q1`, `NC-Q2` | `FR-NET-02` | `LineSchedulePage`, `StopSchedulePage`, date signal + `httpResource` | `WEB-NET-T01..03` | Line and stop timetables update on date change in chronological order (`WEB-NET-S2`) |
+| `SRC-02`, `NC-D1` | `FR-NET-03` | `TripDetailPage` (`/network/trips/:tripTemplateId/:date`) | `WEB-NET-T01..03` | Trip detail shows ordered stops/times and handles `404` gracefully (`WEB-NET-S3`) |
 | `SRC-10` | `NFR-AV-01` | Complete isolation from `NotificationsApi` on `/network*` | `WEB-NET-T04` | Public consultation works with notifications container stopped (`WEB-NET-S4`) |
 
 ## 3. Testability Challenge
@@ -31,4 +31,4 @@ Target requirement: **`FR-NET-02`** (selecting line/stop and date) — 3 verifia
 
 - **Tool/model:** Antigravity (`Gemini 2.5 Pro`).
 - **Representative instruction:** *"Create complete frontend SDD artifacts (`.status`, `requirements.md`, `design.md`, `tasks.md`, `review.md`, `validation.md`) for `network-consultation` in `metro-web`, aligned with Angular 22 Signals-first steering and `metro-core` contracts."*
-- **Review findings & human decision status:** Drafted and AI-reviewed; `WEB-NET-T03` remains `Blocked` pending human team sign-off on `NC-D1`, `NC-D2`, `NC-Q1`, and `NC-Q2`.
+- **Review findings & human decision status:** Drafted and AI-reviewed; `WEB-NET-T03` was blocked until the 2026-12-03 sign-off pending human team sign-off on `NC-D1`, `NC-D2`, `NC-Q1`, and `NC-Q2`. **Team sign-off 2026-12-03:** all decisions in `requirements.md` §4 accepted as proposed (`.ai/sdd/decision-log.md`).

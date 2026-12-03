@@ -47,7 +47,7 @@ sequenceDiagram
 
 | Decision Area | Chosen Design | Alternative Considered | Rationale | Status |
 | --- | --- | --- | --- | --- |
-| Reactive data fetching | Angular `httpResource` + `signal` for selected date | Manual `BehaviorSubject` + `switchMap` subscriptions | Signals-first convention (`.ai/steering/tech-stack.md`); automatic request cancellation and loading/error signals | Proposed — pending team review |
+| Reactive data fetching | Angular `httpResource` + `signal` for selected date | Manual `BehaviorSubject` + `switchMap` subscriptions | Signals-first convention (`.ai/steering/tech-stack.md`); automatic request cancellation and loading/error signals | Accepted 2026-12-03 |
 | Trip URL structure (`NC-D1`) | `/network/trips/:tripTemplateId/:date` | Opaque synthetic ID | Directly matches backend composite trip key (`NC-D1`) | Unresolved (`NC-D1`, blocks `WEB-NET-T03`) |
 | By-stop page (`NC-Q1`) | Dedicated `/network/stops/:stopId` route | Line-only consultation | Directly fulfills `SRC-02` (*"lines, stops, schedules"*) | Unresolved (`NC-Q1`, blocks `WEB-NET-T03`) |
 

@@ -43,8 +43,8 @@ sequenceDiagram
 
 | Decision Area | Chosen Design | Alternative Considered | Rationale | Status |
 | --- | --- | --- | --- | --- |
-| Tabbed lazy fetching | Query each history tab only when active (Signals + `httpResource`) | Fetch all 4 history endpoints simultaneously on page mount | Reduces DB load and isolates notification downtime to the Notifications tab | Proposed — pending team review |
-| Historical schedule cache (`FR-HIS-03`) | Key any read query by `(lineId, date)` without overwriting past-date results | Single line-level timetable cache ignoring date | Preserves past-date historical timetables accurately | Proposed — pending team review |
+| Tabbed lazy fetching | Query each history tab only when active (Signals + `httpResource`) | Fetch all 4 history endpoints simultaneously on page mount | Reduces DB load and isolates notification downtime to the Notifications tab | Accepted 2026-12-03 |
+| Historical schedule cache (`FR-HIS-03`) | Key any read query by `(lineId, date)` without overwriting past-date results | Single line-level timetable cache ignoring date | Preserves past-date historical timetables accurately | Accepted 2026-12-03 |
 | Notification history endpoint (`Q-02`) | Isolated into `WEB-HIS-T05` (`Blocked`) | Hardcode `metro-core` endpoint before `Q-02` | Stays aligned with `metro-core` `HIS-T05` | Unresolved (`Q-02`, blocks `WEB-HIS-T05`) |
 
 ## 4. Failure Handling, Security, and Consistency Considerations

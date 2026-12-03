@@ -7,4 +7,4 @@ review: human-signed-off-2026-12-03
 validation: partial
 blocking_questions: none (DEI VMs provisioning external dependency)
 updated: 2026-12-04
-notes: WEB-PLT-T01..03 done in repo; WEB-PLT-T04..07 pending DEI VMs, Blue-Green Nginx switch, Playwright E2E, correlation/timeout interceptors.
+notes: Team sign-off 2026-12-03: all open decisions accepted as proposed. WEB-PLT-T01..03 done in repo; WEB-PLT-T04..07 pending DEI VMs, Blue-Green Nginx switch, Playwright E2E, correlation/timeout interceptors.

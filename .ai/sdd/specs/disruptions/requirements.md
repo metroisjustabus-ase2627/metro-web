@@ -3,7 +3,7 @@
 - **Feature folder:** `.ai/sdd/specs/disruptions/`
 - **Parent system spec:** `docs/spec/requirements.md` v2 (`FR-DIS-01`, `FR-DIS-02`, `FR-DIS-03`, `FR-NET-04`, `FR-OPS-04`, `NFR-SEC-02`; assumption `A-04`; open questions `Q-03`, `Q-04`)
 - **Related ADRs:** `docs/adr/ADR-001-distributed-architecture-and-communication.md`, `docs/adr/ADR-002-transactional-outbox-and-idempotency.md`, `docs/adr/ADR-003-canonical-roles-and-authorization.md`
-- **Status:** Draft — AI-reviewed, pending team sign-off
+- **Status:** Approved 2026-12-03 — team sign-off: proposals by Pepe and Daniel accepted by Filippo (majority of the team); see `.ai/sdd/decision-log.md`
 
 ## 1. Feature Description, User Stories, and Context
 
@@ -76,5 +76,5 @@ Scenario: WEB-DIS-S4 — Passenger cannot open /staff/disruptions (NFR-SEC-02)
 | ID | Type | Statement | Reason | Status |
 | --- | --- | --- | --- | --- |
 | `A-04` | Assumption | Date-time inputs are entered in `Europe/Lisbon` local time and converted to ISO-8601 UTC strings before sending to `metro-core`. | Matches backend `timestamptz` UTC contract and system assumption `A-04`. | From v2 |
-| `DIS-D1` | Cross-repo Decision | `Diversion` uses a multi-stop picker (`AffectedStopIds[]`) so multiple skipped stops can be selected and rendered (`FR-NET-04`). | Aligns with `metro-core` `DisruptionAffectedStop` model. | Proposed — pending team review |
-| `Q-03` / `Q-04` | Cross-repo Open Questions | Notification threshold (`>= 5` min delay update) and schedule-change horizon (`7` days) determine the helper copy shown to staff on whether an edit will notify passengers. | Avoids displaying misleading notification guarantees before team decides `Q-03`/`Q-04`. | Open (blocks `WEB-DIS-T05`) |
+| `DIS-D1` | Cross-repo Decision | `Diversion` uses a multi-stop picker (`AffectedStopIds[]`) so multiple skipped stops can be selected and rendered (`FR-NET-04`). | Aligns with `metro-core` `DisruptionAffectedStop` model. | Accepted 2026-12-03 (as proposed) |
+| `Q-03` / `Q-04` | Cross-repo Open Questions | Notification threshold (`>= 5` min delay update) and schedule-change horizon (`7` days) determine the helper copy shown to staff on whether an edit will notify passengers. | Avoids displaying misleading notification guarantees before team decides `Q-03`/`Q-04`. | Accepted 2026-12-03: notify on creation, delay change >= 5 min, and closing (Q-03); schedule changes notify trips in the next 7 days (Q-04) |

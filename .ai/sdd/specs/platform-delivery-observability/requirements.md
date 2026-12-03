@@ -3,7 +3,7 @@
 - **Feature folder:** `.ai/sdd/specs/platform-delivery-observability/`
 - **Parent system spec:** `docs/spec/requirements.md` v2 (`CON-CI-01..04`, `CON-DEP-01..05`, `CON-TST-01`, `CON-PRC-01..04`, `NFR-OBS-01..03`, `NFR-REL-01`, `NFR-PERF-01`, `NFR-SEC-03`; decision `D-08`)
 - **Related ADRs:** `docs/adr/ADR-004-vm-deployment-and-ci-cde-cd-separation.md`, `docs/adr/ADR-005-specifications-artifacts-vs-prompts.md`
-- **Status:** Draft — AI-reviewed, pending team sign-off
+- **Status:** Approved 2026-12-03 — team sign-off: proposals by Pepe and Daniel accepted by Filippo (majority of the team); see `.ai/sdd/decision-log.md`
 
 ## 1. Feature Description, User Stories, and Context
 
@@ -88,6 +88,6 @@ Scenario: WEB-PLT-S4 — SDD, traceability, and workflow security checks pass (C
 
 | ID | Type | Statement | Reason | Status |
 | --- | --- | --- | --- | --- |
-| `WEB-PLT-D1` | Decision | `resilienceInterceptor` retries **only idempotent `GET` requests** (max `3` attempts, `<= 5 s` timeout each); `POST`/`PUT`/`DELETE` mutations enforce `<= 5 s` timeout and expose an explicit user Retry button (reusing `Idempotency-Key` on `POST /tickets/acquire`). | Prevents unintended duplicate mutations while strictly satisfying `NFR-REL-01`. | Proposed — pending team review |
+| `WEB-PLT-D1` | Decision | `resilienceInterceptor` retries **only idempotent `GET` requests** (max `3` attempts, `<= 5 s` timeout each); `POST`/`PUT`/`DELETE` mutations enforce `<= 5 s` timeout and expose an explicit user Retry button (reusing `Idempotency-Key` on `POST /tickets/acquire`). | Prevents unintended duplicate mutations while strictly satisfying `NFR-REL-01`. | Accepted 2026-12-03 (as proposed) |
 | `ADR-004` | Decision | Production uses Blue-Green upstream switching on the DEI Production VM (`CON-DEP-04`), never Big Bang recreate and never GitHub Pages. | Guarantees zero-downtime release and instant rollback (`CON-CI-04`). | Confirmed (`ADR-004`) |
 | `WEB-PLT-D2` | Decision | Workflow security baseline mirrors `metro-core`: zero `pull_request_target`, `cd-dev.yml` `workflow_run` checks `event == 'push'` and `head_repository.full_name == github.repository`, 40-char SHA regex check on `IMAGE_TAG`, `env:` quarantine in `ci.yml`, and full `CODEOWNERS` protection across `.github/` and `.ai/`. | Eliminates fork pwn-request and script-injection vectors. | Confirmed |

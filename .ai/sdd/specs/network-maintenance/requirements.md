@@ -3,7 +3,7 @@
 - **Feature folder:** `.ai/sdd/specs/network-maintenance/`
 - **Parent system spec:** `docs/spec/requirements.md` v2 (`FR-OPS-01`, `FR-OPS-02`, `FR-OPS-03`, `FR-OCC-04`, `NFR-SEC-02`; assumptions `A-01`, `A-03`, `A-04`)
 - **Related ADRs:** `docs/adr/ADR-003-canonical-roles-and-authorization.md`, `docs/adr/ADR-005-specifications-artifacts-vs-prompts.md`
-- **Status:** Draft — AI-reviewed, pending team sign-off
+- **Status:** Approved 2026-12-03 — team sign-off: proposals by Pepe and Daniel accepted by Filippo (majority of the team); see `.ai/sdd/decision-log.md`
 
 ## 1. Feature Description, User Stories, and Context
 
@@ -70,6 +70,6 @@ Scenario: WEB-OPS-S4 — Passenger cannot open /staff/network/* screens (NFR-SEC
 
 | ID | Type | Statement | Reason | Status |
 | --- | --- | --- | --- | --- |
-| `OPS-D1` | Cross-repo Decision | UI uses a "Deactivate" confirmation action (soft delete, never permanent removal) matching `metro-core`. | Preserves historical referential integrity (`FR-HIS-02`). | Proposed — pending team review |
-| `NC-D2` | Cross-repo Open Question | Confirms exact `ServiceDayType` options shown in the schedule dropdown (`Weekday`, `Saturday`, `Sunday`, or optional `Holiday` per `A-01`). | Dropdown options must match backend enum exactly. | Open (blocks `WEB-OPS-T04`) |
-| `OPS-A1` | Cross-repo Open Question | Confirms whether `DefaultCapacity` is a required numeric field (`>= 1`) in the line creation form or optional with backend default. | Form required-field validation must match backend rule. | Open (blocks `WEB-OPS-T03`) |
+| `OPS-D1` | Cross-repo Decision | UI uses a "Deactivate" confirmation action (soft delete, never permanent removal) matching `metro-core`. | Preserves historical referential integrity (`FR-HIS-02`). | Accepted 2026-12-03 (as proposed) |
+| `NC-D2` | Cross-repo Open Question | Confirms exact `ServiceDayType` options shown in the schedule dropdown (`Weekday`, `Saturday`, `Sunday`, or optional `Holiday` per `A-01`). | Dropdown options must match backend enum exactly. | Accepted 2026-12-03: Weekday, Saturday, Sunday; holidays use their calendar day (no holiday table) |
+| `OPS-A1` | Cross-repo Open Question | Confirms whether `DefaultCapacity` is a required numeric field (`>= 1`) in the line creation form or optional with backend default. | Form required-field validation must match backend rule. | Accepted 2026-12-03: `DefaultCapacity > 0` required on line creation |

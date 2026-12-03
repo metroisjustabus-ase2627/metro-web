@@ -3,7 +3,7 @@
 - **Feature folder:** `.ai/sdd/specs/subscriptions-notifications/`
 - **Parent system spec:** `docs/spec/requirements.md` v2 (`FR-SUB-01..06`, `FR-ACC-03`, `NFR-AV-01`, `NFR-AV-02`, `NFR-REL-02`, `NFR-REL-03`, `NFR-CON-01`, `NFR-PERF-02`, `CON-ARC-01..05`; decision `D-07`, open questions `Q-02`, `Q-03`, `Q-04`)
 - **Related ADRs:** `docs/adr/ADR-001-distributed-architecture-and-communication.md`, `docs/adr/ADR-002-transactional-outbox-and-idempotency.md`
-- **Status:** Draft — AI-reviewed, pending team sign-off (blocked on `Q-02`)
+- **Status:** Approved 2026-12-03 — team sign-off: proposals by Pepe and Daniel accepted by Filippo (majority of the team); see `.ai/sdd/decision-log.md`
 
 ## 1. Feature Description, User Stories, and Context
 
@@ -83,5 +83,5 @@ Scenario: WEB-SUB-S3 — Degraded-mode banner isolates Metro.Notifications outag
 
 | ID | Type | Statement | Reason | Status |
 | --- | --- | --- | --- | --- |
-| `Q-02` | Cross-repo Open Question (`v2 §8.3`) | Confirms whether Nginx proxies `/api/v1/subscriptions*` and `/api/v1/notifications*` to `NOTIFICATIONS_UPSTREAM` (`Metro.Notifications`) or keeps them on `API_UPSTREAM` (`metro-core`). Proposed: route to `NOTIFICATIONS_UPSTREAM` so a notification outage cleanly returns `502`/`503` for `NFR-AV-02` while `metro-core` stays healthy. | Directly governs `nginx.conf`, `Dockerfile`, and `NotificationsApi` error boundaries. | Open (blocks `WEB-SUB-T02`, `WEB-SUB-T03`, `WEB-SUB-T04`) |
-| `Q-03` / `Q-04` | Cross-repo Open Questions (`v2 §8.3`) | Notification thresholds (`>= 5` min delay update, `7`-day schedule horizon) inform help text shown on `/subscriptions`. | Avoids stating unconfirmed delivery guarantees in UI help text. | Open |
+| `Q-02` | Cross-repo Open Question (`v2 §8.3`) | Confirms whether Nginx proxies `/api/v1/subscriptions*` and `/api/v1/notifications*` to `NOTIFICATIONS_UPSTREAM` (`Metro.Notifications`) or keeps them on `API_UPSTREAM` (`metro-core`). Proposed: route to `NOTIFICATIONS_UPSTREAM` so a notification outage cleanly returns `502`/`503` for `NFR-AV-02` while `metro-core` stays healthy. | Directly governs `nginx.conf`, `Dockerfile`, and `NotificationsApi` error boundaries. | Accepted 2026-12-03: `Metro.Notifications` owns subscriptions and notifications |
+| `Q-03` / `Q-04` | Cross-repo Open Questions (`v2 §8.3`) | Notification thresholds (`>= 5` min delay update, `7`-day schedule horizon) inform help text shown on `/subscriptions`. | Avoids stating unconfirmed delivery guarantees in UI help text. | Accepted 2026-12-03: notify on creation, delay change >= 5 min, and closing (Q-03); schedule changes notify trips in the next 7 days (Q-04) |

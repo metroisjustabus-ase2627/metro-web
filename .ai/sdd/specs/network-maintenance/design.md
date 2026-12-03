@@ -43,8 +43,8 @@ sequenceDiagram
 
 | Decision Area | Chosen Design | Alternative Considered | Rationale | Status |
 | --- | --- | --- | --- | --- |
-| Stop reordering UX | Accessible Move Up / Move Down buttons (keyboard-first) | Drag-and-drop library only | Zero third-party dependency and full keyboard accessibility (`Principles #9`) | Proposed — pending team review |
-| Form engine | Angular 22 Signal Forms | Template-driven `ngModel` forms | Aligns with `.ai/steering/conventions.md` and strict TypeScript typing | Proposed — pending team review |
+| Stop reordering UX | Accessible Move Up / Move Down buttons (keyboard-first) | Drag-and-drop library only | Zero third-party dependency and full keyboard accessibility (`Principles #9`) | Accepted 2026-12-03 |
+| Form engine | Angular 22 Signal Forms | Template-driven `ngModel` forms | Aligns with `.ai/steering/conventions.md` and strict TypeScript typing | Accepted 2026-12-03 |
 | `OPS-A1` / `NC-D2` | Mark form tasks `Blocked` until backend confirms mandatory capacity & day types | Hardcode assumptions in UI | Prevents schema mismatch on integration | Unresolved (`OPS-A1`, `NC-D2`) |
 
 ## 4. Failure Handling, Security, and Consistency Considerations

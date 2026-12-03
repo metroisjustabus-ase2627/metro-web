@@ -7,4 +7,4 @@ review: human-signed-off-2026-12-03
 validation: partial
 blocking_questions: none
 updated: 2026-12-04
-notes: WEB-ACC-T01..02 done (steering/Nginx/CI baseline); WEB-ACC-T03..06 pending Angular UI TDD; WEB-ACC-T07 blocked by Q-ACC-01.
+notes: Team sign-off 2026-12-03: all open decisions accepted as proposed (.ai/sdd/decision-log.md). WEB-ACC-T01..02 done (steering/Nginx/CI baseline); WEB-ACC-T03..07 pending Angular UI TDD.

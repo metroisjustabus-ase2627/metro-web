@@ -5,7 +5,7 @@
 
 ## Scope and traceability
 
-Selected complete scenario(s): Baseline infrastructure/steering alignment (`WEB-ACC-T01`, `WEB-ACC-T02`) verified; Angular authentication UI scenarios `WEB-ACC-S1` through `WEB-ACC-S4` (`WEB-ACC-T03..T06`) not yet implemented; `WEB-ACC-T07` blocked by `Q-ACC-01`.
+Selected complete scenario(s): Baseline infrastructure/steering alignment (`WEB-ACC-T01`, `WEB-ACC-T02`) verified; Angular authentication UI scenarios `WEB-ACC-S1` through `WEB-ACC-S4` (`WEB-ACC-T03..T06`) not yet implemented; `WEB-ACC-T07` unblocked 2026-12-03 (`Q-ACC-01` accepted).
 
 | Requirement / scenario | Task | Code location | Test identifier | Final result |
 | --- | --- | --- | --- | :---: |
@@ -14,7 +14,7 @@ Selected complete scenario(s): Baseline infrastructure/steering alignment (`WEB-
 | `FR-ACC-01`, `NFR-SEC-01` (`WEB-ACC-S1`) | `WEB-ACC-T03`, `WEB-ACC-T04`, `WEB-ACC-T05` | Not implemented yet (`src/app/auth/`) | `WEB_ACC_S1_RegisterMinimalAndHandle409` (planned) | **Not run** |
 | `FR-ACC-02`, `NFR-SEC-02` (`WEB-ACC-S2`, `WEB-ACC-S3`) | `WEB-ACC-T03`, `WEB-ACC-T05`, `WEB-ACC-T06` | Not implemented yet (`src/app/auth/`) | `WEB_ACC_S2_StaffRoleGuard`, `WEB_ACC_S3_LoginErrorHandling` (planned) | **Not run** |
 | `FR-ACC-02`, `FR-ACC-03` (`WEB-ACC-S4`) | `WEB-ACC-T03`, `WEB-ACC-T04` | Not implemented yet (`src/app/auth/auth.interceptor.ts`) | `WEB_ACC_S4_TokenRefreshAndLogoutOnFailure` (planned) | **Not run** |
-| `FR-ACC-02`, `FR-HIS-02` (`Q-ACC-01`) | `WEB-ACC-T07` | Not implemented yet (`src/app/auth/staff-users.page.ts`) | Pending team decision on `Q-ACC-01` | **Blocked** |
+| `FR-ACC-02`, `FR-HIS-02` (`Q-ACC-01`) | `WEB-ACC-T07` | Not implemented yet (`src/app/auth/staff-users.page.ts`) | Not implemented yet | **Not run** |
 
 ## Execution evidence
 

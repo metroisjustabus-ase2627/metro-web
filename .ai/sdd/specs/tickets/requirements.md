@@ -3,7 +3,7 @@
 - **Feature folder:** `.ai/sdd/specs/tickets/`
 - **Parent system spec:** `docs/spec/requirements.md` v2 (`FR-TKT-01..06`, `FR-ACC-03`, `NFR-SEC-02`; decision `D-01`, open question `Q-01`)
 - **Related ADRs:** `docs/adr/ADR-002-transactional-outbox-and-idempotency.md`, `docs/adr/ADR-003-canonical-roles-and-authorization.md`
-- **Status:** Draft — AI-reviewed, pending team sign-off
+- **Status:** Approved 2026-12-03 — team sign-off: proposals by Pepe and Daniel accepted by Filippo (majority of the team); see `.ai/sdd/decision-log.md`
 
 ## 1. Feature Description, User Stories, and Context
 
@@ -73,6 +73,6 @@ Scenario: WEB-TKT-S4 — Accessing another passenger's ticket renders 403 notice
 
 | ID | Type | Statement | Reason | Status |
 | --- | --- | --- | --- | --- |
-| `TKT-D3` | Cross-repo Decision | Ticket detail page handles `403 Forbidden` explicitly as access denied (and `404` as not found) matching `metro-core`. | Consistent error UX without ambiguous status handling. | Proposed — pending team review |
-| `TKT-D4` | Cross-repo Decision | Staff ticket-type form accepts validity duration in human-friendly units (minutes / hours / days) converted to integer `ValidityDurationMinutes > 0`. | Matches backend `ValidityDurationMinutes` while keeping staff entry ergonomic. | Proposed — pending team review |
-| `Q-01` | Cross-repo Open Question | When `ExpiresAtUtc` is `null` prior to first validation (proposed for time-based passes), the wallet shows `"Activates on first validation"` once `Q-01` is confirmed. | Prevents showing broken `"Invalid Date"` before `Q-01` is resolved. | Open (blocks `WEB-TKT-T06`) |
+| `TKT-D3` | Cross-repo Decision | Ticket detail page handles `403 Forbidden` explicitly as access denied (and `404` as not found) matching `metro-core`. | Consistent error UX without ambiguous status handling. | Accepted 2026-12-03 (as proposed) |
+| `TKT-D4` | Cross-repo Decision | Staff ticket-type form accepts validity duration in human-friendly units (minutes / hours / days) converted to integer `ValidityDurationMinutes > 0`. | Matches backend `ValidityDurationMinutes` while keeping staff entry ergonomic. | Accepted 2026-12-03 (as proposed) |
+| `Q-01` | Cross-repo Open Question | When `ExpiresAtUtc` is `null` prior to first validation (proposed for time-based passes), the wallet shows `"Activates on first validation"` once `Q-01` is confirmed. | Prevents showing broken `"Invalid Date"` before `Q-01` is resolved. | Accepted 2026-12-03: validity starts at first validation for time-based passes, at acquisition for journey-based tickets |

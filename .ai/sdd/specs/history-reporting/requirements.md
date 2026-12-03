@@ -3,7 +3,7 @@
 - **Feature folder:** `.ai/sdd/specs/history-reporting/`
 - **Parent system spec:** `docs/spec/requirements.md` v2 (`FR-HIS-01`, `FR-HIS-02`, `FR-HIS-03`, `NFR-DATA-01`, `NFR-SEC-02`; open question `Q-02`)
 - **Related ADRs:** `docs/adr/ADR-003-canonical-roles-and-authorization.md`, `docs/adr/ADR-004-vm-deployment-and-ci-cde-cd-separation.md`
-- **Status:** Draft — AI-reviewed, pending team sign-off
+- **Status:** Approved 2026-12-03 — team sign-off: proposals by Pepe and Daniel accepted by Filippo (majority of the team); see `.ai/sdd/decision-log.md`
 
 ## 1. Feature Description, User Stories, and Context
 
@@ -66,6 +66,6 @@ Scenario: WEB-HIS-S3 — Closed disruptions, issued tickets, and sent notificati
 
 | ID | Type | Statement | Reason | Status |
 | --- | --- | --- | --- | --- |
-| `HIS-D2` | Cross-repo Decision | Sent notifications tab calls `Metro.Notifications` directly (via Nginx proxy) so a notification outage never blocks core validation/disruption/ticket history (`NFR-AV-01`, `NFR-AV-02`). | Matches `metro-core` `HIS-D2`. | Proposed — pending team review |
-| `HIS-D3` | Cross-repo Decision | Date-range filter enforces `From <= To`, max `366` days, and pagination (`pageSize <= 100`). | Matches `metro-core` FluentValidation guardrails. | Proposed — pending team review |
-| `Q-02` | Cross-repo Open Question | Host/proxy path for `GET /api/v1/staff/history/notifications` depends on `Q-02`. | Prevents wiring the Notifications History tab against an unconfirmed endpoint. | Open (blocks `WEB-HIS-T05`) |
+| `HIS-D2` | Cross-repo Decision | Sent notifications tab calls `Metro.Notifications` directly (via Nginx proxy) so a notification outage never blocks core validation/disruption/ticket history (`NFR-AV-01`, `NFR-AV-02`). | Matches `metro-core` `HIS-D2`. | Accepted 2026-12-03 (as proposed) |
+| `HIS-D3` | Cross-repo Decision | Date-range filter enforces `From <= To`, max `366` days, and pagination (`pageSize <= 100`). | Matches `metro-core` FluentValidation guardrails. | Accepted 2026-12-03 (as proposed) |
+| `Q-02` | Cross-repo Open Question | Host/proxy path for `GET /api/v1/staff/history/notifications` depends on `Q-02`. | Prevents wiring the Notifications History tab against an unconfirmed endpoint. | Accepted 2026-12-03: `Metro.Notifications` owns subscriptions and notifications |

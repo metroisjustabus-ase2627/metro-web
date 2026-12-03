@@ -53,7 +53,7 @@ sequenceDiagram
 | --- | --- | --- | --- | --- |
 | API base URL (`ADR-004`) | Relative `/api/v1/...` proxied via Nginx `API_UPSTREAM` (`envsubst`) | Hardcoded `environment.prod.ts` API URL per env | Enforces Build Only Once across Local, Dev VM, and Prod VM without rebuilding Angular bundles | Confirmed (`ADR-004`) |
 | Role typing (`ADR-003`) | Strict `'Passenger' \| 'Staff'` union | Map backend strings through frontend enum adapter | Zero drift with `metro-core` JWT claims and DB `CHECK` constraint | Confirmed (`ADR-003`) |
-| Token storage (`WEB-ACC-D1`) | In-memory signal for access token | Plain `localStorage` for both access and refresh tokens | Limits XSS exposure while allowing refresh flow to restore session | Proposed — pending team review |
+| Token storage (`WEB-ACC-D1`) | In-memory signal for access token | Plain `localStorage` for both access and refresh tokens | Limits XSS exposure while allowing refresh flow to restore session | Accepted 2026-12-03 |
 | Staff user deletion UI (`Q-ACC-01`) | Pending backend decision (`Deactivate` vs `Delete` button) | Render destructive delete immediately | Avoids UI contract mismatch with `FR-HIS-02` | Unresolved (`Q-ACC-01`, blocks `WEB-ACC-T07`) |
 
 ## 4. Failure Handling, Security, and Consistency Considerations

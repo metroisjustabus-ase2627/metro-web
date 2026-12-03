@@ -47,7 +47,7 @@ sequenceDiagram
 | Decision Area | Chosen Design | Alternative Considered | Rationale | Status |
 | --- | --- | --- | --- | --- |
 | Upstream routing (`Q-02`) | Nginx runtime `NOTIFICATIONS_UPSTREAM` routing `/api/v1/subscriptions*` and `/api/v1/notifications*` to `Metro.Notifications` | Proxy everything through `metro-core` | Preserves independent boundary (`CON-ARC-02`) and clean `NFR-AV-02` isolation without adding synchronous hops through `metro-core` | Unresolved (`Q-02`, blocks `WEB-SUB-T02..T04`) |
-| Inbox updates | Pull on page load + explicit Refresh button (plus optional gentle polling when tab active) | WebSockets / SignalR | Keeps transport simple HTTP/JSON (`CON-ARC-03`), meets `60 s` target (`NFR-PERF-02`), zero extra broker/sticky-session complexity | Proposed — pending team review |
+| Inbox updates | Pull on page load + explicit Refresh button (plus optional gentle polling when tab active) | WebSockets / SignalR | Keeps transport simple HTTP/JSON (`CON-ARC-03`), meets `60 s` target (`NFR-PERF-02`), zero extra broker/sticky-session complexity | Accepted 2026-12-03 |
 | Header failure isolation (`NFR-AV-02`) | Catch `NotificationsApi` failures inside `NotificationBellWidget` | Let errors bubble to global error toast on every page | Prevents notification downtime from spamming errors while browsing `/network` or `/tickets` | Confirmed (`Principles #4`) |
 
 ## 4. Failure Handling, Security, and Consistency Considerations

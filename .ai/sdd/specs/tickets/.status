@@ -7,4 +7,4 @@ review: human-signed-off-2026-12-03
 validation: baseline-not-run
 blocking_questions: none
 updated: 2026-12-04
-notes: Catalog, simulated checkout (Idempotency-Key), and wallet ready after team sign-off; validity-activation display WEB-TKT-T06 blocked by Q-01.
+notes: Team sign-off 2026-12-03: all open decisions accepted as proposed (.ai/sdd/decision-log.md). No blocked tasks. Next step: write the failing tests (TDD baseline) listed first in tasks.md, record them in validation.md, then implement.

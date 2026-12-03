@@ -16,7 +16,7 @@
 | Project source or documented assumption | Requirement ID | Design element | Task ID | Acceptance criterion |
 | --- | --- | --- | --- | --- |
 | `SRC-07`, `ADR-003` | `FR-ACC-01` | `RegisterPage`, `AuthApi.register` | `WEB-ACC-T03`, `WEB-ACC-T04`, `WEB-ACC-T05`, `WEB-ACC-T06` | Submitting email+password creates `Passenger` and renders `409` cleanly in English (`WEB-ACC-S1`) |
-| `SRC-07`, `SRC-08`, `D-06`, `ADR-003`, `Q-ACC-01` | `FR-ACC-02` | `UserRole`, `AuthSession`, `LoginPage`, `authInterceptor`, `StaffUsersPage` | `WEB-ACC-T01`, `WEB-ACC-T03..07` (`WEB-ACC-T07` Blocked) | Canonical `'Passenger'`/`'Staff'` navigation, uniform `401` error, single refresh retry (`WEB-ACC-S2..S4`) |
+| `SRC-07`, `SRC-08`, `D-06`, `ADR-003`, `Q-ACC-01` | `FR-ACC-02` | `UserRole`, `AuthSession`, `LoginPage`, `authInterceptor`, `StaffUsersPage` | `WEB-ACC-T01`, `WEB-ACC-T03..07` | Canonical `'Passenger'`/`'Staff'` navigation, uniform `401` error, single refresh retry (`WEB-ACC-S2..S4`) |
 | `SRC-04`, `SRC-07` | `FR-ACC-03` | `ProfilePage` (`/api/v1/users/me`), `authGuard` | `WEB-ACC-T04`, `WEB-ACC-T05` | Signed-in passenger sees only own profile; `403` handled cleanly (`WEB-ACC-S4`) |
 | `SRC-07`, `WEB-ACC-D1` | `NFR-SEC-01` | Masked password inputs, no plaintext storage, in-memory token | `WEB-ACC-T04`, `WEB-ACC-T05` | Passwords never persisted in `localStorage`/logs (`WEB-ACC-S1`) |
 | `SRC-08`, `ADR-003` | `NFR-SEC-02` | `roleGuard('Staff')`, `authInterceptor` `401`/`403` handling | `WEB-ACC-T03`, `WEB-ACC-T05`, `WEB-ACC-T06` | `Passenger` redirected from `/staff/*`; backend `403` remains authoritative (`WEB-ACC-S2`) |
@@ -32,4 +32,5 @@ Target requirement: **`FR-ACC-02` / `NFR-SEC-02`** (canonical role guard and aut
 ## 4. Short AI-Use Record
 
 - **Initial review (2026-11-24):** Antigravity agent following `.ai/prompts/03-roles-vm-cicd-artifacts-alignment.md`; human approved role canonicalization and removal of GitHub Pages (`F1`, `F2`).
-- **Second audit (2026-11-29):** Antigravity (`Gemini 2.5 Pro`) aligned `metro-web` `accounts-access` with `metro-core` specifications, added User Stories/Context, Design Alternatives, `.status` gate, `WEB-ACC-S4`, and `WEB-ACC-T07` (`Blocked` by `Q-ACC-01`). Pending team sign-off.
+- **Second audit (2026-11-29):** Antigravity (`Gemini 2.5 Pro`) aligned `metro-web` `accounts-access` with `metro-core` specifications, added User Stories/Context, Design Alternatives, `.status` gate, `WEB-ACC-S4`, and `WEB-ACC-T07` (blocked by `Q-ACC-01` until the 2026-12-03 sign-off).
+- **Team sign-off 2026-12-03:** all findings above and all decisions in `requirements.md` §4 accepted as proposed (`.ai/sdd/decision-log.md`).

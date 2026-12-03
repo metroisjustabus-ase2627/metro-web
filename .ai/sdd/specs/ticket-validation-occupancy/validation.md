@@ -1,7 +1,7 @@
 # Validation — `ticket-validation-occupancy`
 
 - **Feature folder:** `.ai/sdd/specs/ticket-validation-occupancy/`
-- **Status:** Specification drafted & AI-reviewed (pending team sign-off); **implementation and executable tests not yet started (TDD baseline)**.
+- **Status:** Specification drafted & AI-reviewed (team sign-off 2026-12-03; see `.ai/sdd/decision-log.md`); **implementation and executable tests not yet started (TDD baseline)**.
 
 ## Scope and traceability
 
@@ -9,7 +9,7 @@ Selected complete scenario(s) for implementation: `WEB-VAL-S1` through `WEB-VAL-
 
 | Requirement / scenario | Task | Code location | Test identifier | Final result |
 | --- | --- | --- | --- | :---: |
-| `FR-VAL-01..04` (`WEB-VAL-S1`) | `WEB-VAL-T01`, `WEB-VAL-T03`, `WEB-VAL-T04`, `WEB-VAL-T05` (Blocked) | Not implemented yet (`src/app/ops/validations/`) | `WEB_VAL_S1_ValidatorAcceptedDuplicateAnd5Rejections` (planned) | **Not run** (`WEB-VAL-T05` **Blocked** by `Q-01`) |
+| `FR-VAL-01..04` (`WEB-VAL-S1`) | `WEB-VAL-T01`, `WEB-VAL-T03`, `WEB-VAL-T04`, `WEB-VAL-T05` | Not implemented yet (`src/app/ops/validations/`) | `WEB_VAL_S1_ValidatorAcceptedDuplicateAnd5Rejections` (planned) | **Not run** |
 | `FR-OCC-01..03` (`WEB-VAL-S2`) | `WEB-VAL-T01..04` | Not implemented yet (`src/app/validations/`, `src/app/ops/validations/`) | `WEB_VAL_S2_OccupancyExactForStaffLevelForPassenger` (planned) | **Not run** |
 | `NFR-SEC-02` (`WEB-VAL-S3`) | `WEB-VAL-T01`, `WEB-VAL-T03` | Not implemented yet (`src/app/app.routes.ts`) | `WEB_VAL_S3_PassengerBlockedFromValidatorAndOccupancy` (planned) | **Not run** |
 
@@ -17,7 +17,7 @@ Selected complete scenario(s) for implementation: `WEB-VAL-S1` through `WEB-VAL-
 
 Working directory and prerequisites: `metro-web` repository root (Node 24, Angular 22, Vitest 5).
 
-- Initial command: *Not run — pending team sign-off on specification artifacts (`VAL-D1`, `VAL-D2`, `Q-01`) and creation of `WEB-VAL-T01` failing Vitest tests.*
+- Initial command: *Not run — team sign-off done 2026-12-03; awaiting creation of `WEB-VAL-T01` failing Vitest tests.*
   Result: No validation or occupancy components exist in `src/app/` yet; no feature tests executed.
 - Final command(s): *Not run.*
   Result: Pending TDD implementation and test execution.

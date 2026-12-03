@@ -1,7 +1,7 @@
 # Validation — `subscriptions-notifications`
 
 - **Feature folder:** `.ai/sdd/specs/subscriptions-notifications/`
-- **Status:** Specification drafted & AI-reviewed (pending team sign-off and `Q-02` resolution); **implementation and executable tests not yet started (TDD baseline)**.
+- **Status:** Specification drafted & AI-reviewed (team sign-off 2026-12-03, `Q-02` accepted; see `.ai/sdd/decision-log.md`); **implementation and executable tests not yet started (TDD baseline)**.
 
 ## Scope and traceability
 
@@ -9,16 +9,16 @@ Selected complete scenario(s) for implementation: `WEB-SUB-S1` through `WEB-SUB-
 
 | Requirement / scenario | Task | Code location | Test identifier | Final result |
 | --- | --- | --- | --- | :---: |
-| `FR-SUB-01..03` (`WEB-SUB-S1`) | `WEB-SUB-T01`, `WEB-SUB-T03` (Blocked) | Not implemented yet (`src/app/notifications/`) | `WEB_SUB_S1_CreateToggleDeleteSubscription` (planned) | **Blocked** (`Q-02`) |
-| `FR-SUB-04..06`, `FR-ACC-03` (`WEB-SUB-S2`) | `WEB-SUB-T01`, `WEB-SUB-T04` (Blocked), `WEB-SUB-T05` | Not implemented yet (`src/app/notifications/`) | `WEB_SUB_S2_InboxNewestFirstAndMarkRead` (planned) | **Blocked** (`Q-02`) |
-| `NFR-AV-01`, `NFR-AV-02` (`WEB-SUB-S3`) | `WEB-SUB-T01`, `WEB-SUB-T02` (Blocked), `WEB-SUB-T04` (Blocked), `WEB-SUB-T05` | Not implemented yet (`nginx.conf`, `src/app/notifications/`) | `WEB_SUB_S3_DegradedModeIsolatesNotificationsOutage` (planned) | **Blocked** (`Q-02`) |
-| `NFR-REL-02..03`, `NFR-CON-01`, `NFR-PERF-02`, `CON-ARC-01..05` | `WEB-SUB-T02` (Blocked), `WEB-SUB-T05` | `docs/adr/ADR-001..002.md` synced; Nginx proxy & E2E pending | `e2e/notifications-degraded.spec.ts` (planned) | **Blocked** (`Q-02`) |
+| `FR-SUB-01..03` (`WEB-SUB-S1`) | `WEB-SUB-T01`, `WEB-SUB-T03` | Not implemented yet (`src/app/notifications/`) | `WEB_SUB_S1_CreateToggleDeleteSubscription` (planned) | **Not run** |
+| `FR-SUB-04..06`, `FR-ACC-03` (`WEB-SUB-S2`) | `WEB-SUB-T01`, `WEB-SUB-T04`, `WEB-SUB-T05` | Not implemented yet (`src/app/notifications/`) | `WEB_SUB_S2_InboxNewestFirstAndMarkRead` (planned) | **Not run** |
+| `NFR-AV-01`, `NFR-AV-02` (`WEB-SUB-S3`) | `WEB-SUB-T01`, `WEB-SUB-T02`, `WEB-SUB-T04`, `WEB-SUB-T05` | Not implemented yet (`nginx.conf`, `src/app/notifications/`) | `WEB_SUB_S3_DegradedModeIsolatesNotificationsOutage` (planned) | **Not run** |
+| `NFR-REL-02..03`, `NFR-CON-01`, `NFR-PERF-02`, `CON-ARC-01..05` | `WEB-SUB-T02`, `WEB-SUB-T05` | `docs/adr/ADR-001..002.md` synced; Nginx proxy & E2E pending | `e2e/notifications-degraded.spec.ts` (planned) | **Not run** |
 
 ## Execution evidence
 
 Working directory and prerequisites: `metro-web` repository root (Node 24, Angular 22, Vitest 5, Playwright).
 
-- Initial command: *Not run — `WEB-SUB-T02..T04` blocked on team decision `Q-02` (`NOTIFICATIONS_UPSTREAM` routing vs `metro-core`).*
+- Initial command: *Not run — `WEB-SUB-T02..T04` blocked until the 2026-12-03 sign-off of `Q-02` (`NOTIFICATIONS_UPSTREAM` routing vs `metro-core`).*
   Result: No `src/app/notifications/` files exist yet; no feature tests executed.
 - Final command(s): *Not run.*
   Result: Pending `Q-02` resolution and TDD implementation.

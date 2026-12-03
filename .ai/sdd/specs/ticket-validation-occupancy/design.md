@@ -45,7 +45,7 @@ sequenceDiagram
 | Decision Area | Chosen Design | Alternative Considered | Rationale | Status |
 | --- | --- | --- | --- | --- |
 | Occupancy level computation | Render `OccupancyLevel` directly from `metro-core` | Compute percentages in Angular from raw occupancy | Prevents leaking exact headcount integers into public browser payloads (`FR-OCC-03`, `Principles #2`) | Confirmed (`D-05`) |
-| Validator route auth (`VAL-D2`) | `roleGuard('Staff')` on `/staff/validator` | Public unauthenticated validator route | Matches `metro-core` `[Authorize("Staff")]` and prevents tampering | Proposed — pending team review |
+| Validator route auth (`VAL-D2`) | `roleGuard('Staff')` on `/staff/validator` | Public unauthenticated validator route | Matches `metro-core` `[Authorize("Staff")]` and prevents tampering | Accepted 2026-12-03 |
 | First-use pass expiry banner (`Q-01`) | Deferred to `WEB-VAL-T05` | Assume expiry always pre-populated | Respects unresolved `Q-01` | Unresolved (`Q-01`, blocks `WEB-VAL-T05`) |
 
 ## 4. Failure Handling, Security, and Consistency Considerations

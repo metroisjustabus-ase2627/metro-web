@@ -38,4 +38,4 @@ Target requirement: **`NFR-REL-01` / `NFR-OBS-02`** (client timeout resilience a
 
 - **Tool/model:** Antigravity (`Gemini 2.5 Pro`).
 - **Representative instruction:** *"Create complete `platform-delivery-observability` SDD artifacts and 71-item `docs/traceability.json` in `metro-web`, tighten `nginx.conf` to 5 s timeouts (`NFR-REL-01`), harden `.github/workflows/*.yml` and `.github/CODEOWNERS`, and remove all course-session references."*
-- **Review findings & human decision status:** Applied workflow, `CODEOWNERS`, and `nginx.conf` fixes locally (`F2`, `F3`); pending team sign-off and DEI VM provisioning (`WEB-PLT-T05..T07`).
+- **Review findings & human decision status:** Applied workflow, `CODEOWNERS`, and `nginx.conf` fixes locally (`F2`, `F3`); pending team sign-off and DEI VM provisioning (`WEB-PLT-T05..T07`). **Team sign-off 2026-12-03:** all decisions in `requirements.md` §4 accepted as proposed (`.ai/sdd/decision-log.md`).

@@ -41,7 +41,7 @@ flowchart LR
 | --- | --- | --- | --- | --- |
 | Hosting (`ADR-004`) | Containerized Nginx on DEI Dev & Prod VMs with runtime `envsubst` | GitHub Pages static deploy | GitHub Pages breaks Build Only Once, container deployment (`CON-DEP-01`), `/health` SHA, and `/api/` proxying | Confirmed (`ADR-004`) |
 | Production rollout (`CON-DEP-04`) | Blue-Green slots behind Prod Nginx TLS reverse proxy | Big Bang in-place container recreate | Zero downtime, instant rollback, complies with `CON-DEP-04` | Confirmed (`ADR-004`) |
-| Client retry policy (`WEB-PLT-D1`) | Retry only `GET` (`<= 3` times, `<= 5 s` timeout); explicit user Retry for mutations | Blind auto-retry on all `POST`/`PUT` calls | Avoids accidental duplicate mutations while satisfying `NFR-REL-01` | Proposed — pending team review |
+| Client retry policy (`WEB-PLT-D1`) | Retry only `GET` (`<= 3` times, `<= 5 s` timeout); explicit user Retry for mutations | Blind auto-retry on all `POST`/`PUT` calls | Avoids accidental duplicate mutations while satisfying `NFR-REL-01` | Accepted 2026-12-03 |
 
 ## 4. Failure Handling, Security, and Consistency Considerations
 

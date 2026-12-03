@@ -3,7 +3,7 @@
 - **Feature folder:** `.ai/sdd/specs/network-consultation/`
 - **Parent system spec:** `docs/spec/requirements.md` v2 (`FR-NET-01`, `FR-NET-02`, `FR-NET-03`, `NFR-AV-01`; decisions `D-04`, `A-01`, `A-04`)
 - **Related ADRs:** `docs/adr/ADR-001-distributed-architecture-and-communication.md`, `docs/adr/ADR-004-vm-deployment-and-ci-cde-cd-separation.md`
-- **Status:** Draft — AI-reviewed, pending team sign-off
+- **Status:** Approved 2026-12-03 — team sign-off: proposals by Pepe and Daniel accepted by Filippo (majority of the team); see `.ai/sdd/decision-log.md`
 
 ## 1. Feature Description, User Stories, and Context
 
@@ -71,6 +71,6 @@ Scenario: WEB-NET-S4 — Consultation works unaffected when notifications servic
 
 | ID | Type | Statement | Reason | Status |
 | --- | --- | --- | --- | --- |
-| `NC-D1` | Cross-repo Decision | Scheduled trip route uses composite key `/network/trips/:tripTemplateId/:date` mirroring `metro-core` `GET /api/v1/trips/{tripTemplateId}/{date}`. | Keeps URL deep-linking and bookmarks aligned with backend contract. | Open (blocks `WEB-NET-T03`) |
-| `NC-Q1` | Cross-repo Open Question | Confirms inclusion of the by-stop timetable screen (`/network/stops/:stopId`). Proposed: keep (`SRC-02`). | Avoids building an endpoint/screen the backend drops. | Open (blocks `WEB-NET-T03`) |
-| `NC-D2` / `NC-Q2` | Cross-repo Open Questions | Service day type holiday display and date-picker bounds (past dates allowed for historical consultation `FR-HIS-03`). | Date picker should not block valid past dates if `FR-HIS-03` supports them. | Open (confirm before `WEB-NET-T03`) |
+| `NC-D1` | Cross-repo Decision | Scheduled trip route uses composite key `/network/trips/:tripTemplateId/:date` mirroring `metro-core` `GET /api/v1/trips/{tripTemplateId}/{date}`. | Keeps URL deep-linking and bookmarks aligned with backend contract. | Accepted 2026-12-03: trip key = (`tripTemplateId`, date), computed, not stored per day |
+| `NC-Q1` | Cross-repo Open Question | Confirms inclusion of the by-stop timetable screen (`/network/stops/:stopId`). Proposed: keep (`SRC-02`). | Avoids building an endpoint/screen the backend drops. | Accepted 2026-12-03: by-stop consultation included |
+| `NC-D2` / `NC-Q2` | Cross-repo Open Questions | Service day type holiday display and date-picker bounds (past dates allowed for historical consultation `FR-HIS-03`). | Date picker should not block valid past dates if `FR-HIS-03` supports them. | Accepted 2026-12-03: Weekday, Saturday, Sunday, no holiday table (NC-D2); any valid date accepted, past dates included (NC-Q2) |

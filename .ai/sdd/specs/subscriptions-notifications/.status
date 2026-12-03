@@ -7,4 +7,4 @@ review: human-signed-off-2026-12-03
 validation: baseline-not-run
 blocking_questions: none
 updated: 2026-12-04
-notes: Nginx NOTIFICATIONS_UPSTREAM routing and subscription/inbox screens WEB-SUB-T02..T04 blocked by Q-02.
+notes: Team sign-off 2026-12-03: all open decisions accepted as proposed (.ai/sdd/decision-log.md). No blocked tasks. Next step: write the failing tests (TDD baseline) listed first in tasks.md, record them in validation.md, then implement.

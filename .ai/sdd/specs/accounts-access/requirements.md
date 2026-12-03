@@ -3,7 +3,7 @@
 - **Feature folder:** `.ai/sdd/specs/accounts-access/`
 - **Parent system spec:** `docs/spec/requirements.md` v2 (`FR-ACC-01`, `FR-ACC-02`, `FR-ACC-03`, `NFR-SEC-01`, `NFR-SEC-02`; decision `D-06`)
 - **Related ADRs:** `docs/adr/ADR-003-canonical-roles-and-authorization.md`, `docs/adr/ADR-004-vm-deployment-and-ci-cde-cd-separation.md`, `docs/adr/ADR-005-specifications-artifacts-vs-prompts.md`
-- **Status:** Draft — AI-reviewed, pending team sign-off (UI implementation pending)
+- **Status:** Approved 2026-12-03 — team sign-off: proposals by Pepe and Daniel accepted by Filippo (majority of the team); see `.ai/sdd/decision-log.md`
 
 ## 1. Feature Description, User Stories, and Context
 
@@ -74,5 +74,5 @@ Scenario: WEB-ACC-S4 — Token refresh retries failed 401 request once and logs 
 | ID | Type | Statement | Reason | Status |
 | --- | --- | --- | --- | --- |
 | `ADR-003` | Decision | Angular types and guards use strict union `UserRole = 'Passenger' \| 'Staff'` with zero legacy `client`/`master` translation. | Eliminates cross-repo vocabulary drift (SDD Rule #1). | Confirmed (`ADR-003`) |
-| `WEB-ACC-D1` | Decision | Access token is held in memory (`AuthSession` signal) and never written to `localStorage`; refresh token handling matches `metro-core` token contract (or `sessionStorage` fallback if reload persistence is required before HttpOnly cookies). | Minimizes XSS token-exfiltration surface (`.ai/steering/conventions.md`). | Proposed — pending team review |
-| `Q-ACC-01` | Open Question | Shared with `metro-core`: should `/staff/users` show a "Deactivate" action (`IsActive = false`) instead of hard-deleting users who may have ticket/validation history? | Must match backend `DELETE` vs deactivate decision (`FR-HIS-02`). | Open (blocks `WEB-ACC-T07`) |
+| `WEB-ACC-D1` | Decision | Access token is held in memory (`AuthSession` signal) and never written to `localStorage`; refresh token handling matches `metro-core` token contract (or `sessionStorage` fallback if reload persistence is required before HttpOnly cookies). | Minimizes XSS token-exfiltration surface (`.ai/steering/conventions.md`). | Accepted 2026-12-03 (as proposed) |
+| `Q-ACC-01` | Open Question | Shared with `metro-core`: should `/staff/users` show a "Deactivate" action (`IsActive = false`) instead of hard-deleting users who may have ticket/validation history? | Must match backend `DELETE` vs deactivate decision (`FR-HIS-02`). | Accepted 2026-12-03: deactivate only; hard delete blocked for users with history |

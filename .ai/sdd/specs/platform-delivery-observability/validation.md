@@ -29,7 +29,7 @@ Working directory and prerequisites: `metro-web` repository root (Node 24, Angul
 ## AI assistance and human decisions
 
 - Tool/model and representative instruction(s): Antigravity (`Gemini 2.5 Pro`) brought `metro-web` SDD specifications, traceability, `nginx.conf`, and workflow security to parity with `metro-core`.
-- Human review and significant decision(s): Pending team sign-off on `WEB-PLT-D1` (GET-only retry policy), pushing `.github/workflows/*.yml` with a `workflow`-scoped token, and provisioning DEI VMs (`WEB-PLT-T05`).
+- Human review and significant decision(s): Team sign-off 2026-12-03: `WEB-PLT-D1` (GET-only retry policy), pushing ` accepted as proposed (`.ai/sdd/decision-log.md`).github/workflows/*.yml` with a `workflow`-scoped token, and provisioning DEI VMs (`WEB-PLT-T05`).
 - Artifact refinements, if any: Tightened `nginx.conf` upstream timeouts to `5 s`, hardened all 3 workflows + `CODEOWNERS`, and created all 9 frontend SDD folders + `docs/traceability.json`.
 
 ## Limitations and reflection

@@ -3,7 +3,7 @@
 - **Feature folder:** `.ai/sdd/specs/ticket-validation-occupancy/`
 - **Parent system spec:** `docs/spec/requirements.md` v2 (`FR-VAL-01..04`, `FR-OCC-01..03`, `NFR-SEC-02`; decisions `D-02`, `D-03`, `D-05`; assumptions `A-02`, `A-03`, `A-04`; open question `Q-01`)
 - **Related ADRs:** `docs/adr/ADR-002-transactional-outbox-and-idempotency.md`, `docs/adr/ADR-003-canonical-roles-and-authorization.md`
-- **Status:** Draft — AI-reviewed, pending team sign-off
+- **Status:** Approved 2026-12-03 — team sign-off: proposals by Pepe and Daniel accepted by Filippo (majority of the team); see `.ai/sdd/decision-log.md`
 
 ## 1. Feature Description, User Stories, and Context
 
@@ -70,6 +70,6 @@ Scenario: WEB-VAL-S3 — Passenger cannot access /staff/validator or /staff/occu
 
 | ID | Type | Statement | Reason | Status |
 | --- | --- | --- | --- | --- |
-| `VAL-D1` | Cross-repo Decision | When occupancy reaches `>= 100%`, UI displays `AvailableCapacity = 0` for Staff and `"Full"` badge for Passengers without disabling the validator form. | Matches backend `VAL-D1` (capacity is not a rejection condition in `FR-VAL-01`). | Proposed — pending team review |
-| `VAL-D2` | Cross-repo Decision | Simulated validator screen lives under `/staff/validator` protected by `roleGuard('Staff')`. | Prevents passenger/anonymous abuse while reusing canonical roles (`ADR-003`). | Proposed — pending team review (confirm before `WEB-VAL-T03`) |
-| `Q-01` | Cross-repo Open Question | If time-based passes activate on first validation, the validator confirmation panel highlights the newly initialized `ExpiresAtUtc`. | Depends on backend `Q-01` decision. | Open (blocks `WEB-VAL-T05`) |
+| `VAL-D1` | Cross-repo Decision | When occupancy reaches `>= 100%`, UI displays `AvailableCapacity = 0` for Staff and `"Full"` badge for Passengers without disabling the validator form. | Matches backend `VAL-D1` (capacity is not a rejection condition in `FR-VAL-01`). | Accepted 2026-12-03 (as proposed) |
+| `VAL-D2` | Cross-repo Decision | Simulated validator screen lives under `/staff/validator` protected by `roleGuard('Staff')`. | Prevents passenger/anonymous abuse while reusing canonical roles (`ADR-003`). | Accepted 2026-12-03 (as proposed) |
+| `Q-01` | Cross-repo Open Question | If time-based passes activate on first validation, the validator confirmation panel highlights the newly initialized `ExpiresAtUtc`. | Depends on backend `Q-01` decision. | Accepted 2026-12-03: validity starts at first validation for time-based passes, at acquisition for journey-based tickets |
