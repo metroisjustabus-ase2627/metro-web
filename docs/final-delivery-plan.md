@@ -45,3 +45,7 @@ Work is split across 4 people (A, B, C, D). Each person owns a vertical slice (w
 ## Risks
 - Person D is overloaded: consider moving production infrastructure (CON-DEP) to B, or having C help with system tests.
 - Backend and notifications live in other repositories, so slices A, B and C span two repos.
+
+## Scope for the final week (aligned with `metro-core` §7, 2026-12-03)
+
+Build **Must** requirements first and postpone **Should** items (`NFR-SEC-03` HTTPS proxy, `NFR-PERF-01` k6 report, `NFR-PERF-02` delay measurement, `FR-OCC-03` passenger occupancy levels, `FR-HIS-03` schedule version history, `NFR-AV-02` feature-level error banner) unless all Musts are implemented and deployed on DEI Dev/Prod VMs. All postponed items remain specified in `.ai/sdd/specs/`.
