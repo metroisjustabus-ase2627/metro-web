@@ -1,0 +1,149 @@
+<section class="page-heading">
+  <div>
+    <div class="eyebrow"><span class="eyebrow-mark"></span> STAY IN THE LOOP</div>
+    <h1>Your updates</h1>
+    <p class="page-subtitle">A little heads-up when your usual journey changes.</p>
+  </div>
+  <span class="inbox-count"><span></span>{{ updates().length - readUpdates().length }} new</span>
+</section>
+
+@if (notice()) {
+  <p class="preview-notice" role="status">{{ notice() }}</p>
+}
+
+<section class="updates-layout">
+  <div class="updates-main">
+    <article class="panel inbox-panel">
+      <div class="panel-heading">
+        <div>
+          <div class="eyebrow">RECENT ACTIVITY</div>
+          <h2>Service updates</h2>
+        </div>
+        <button class="quiet-button" type="button" (click)="markAllRead()">Mark all read</button>
+      </div>
+      <div class="update-list">
+        @for (update of updates(); track update.id) {
+          <article class="update-row" [class.unread]="!isRead(update.id)">
+            <span
+              class="update-icon"
+              [class.icon-delay]="update.kind === 'delay'"
+              [class.icon-info]="update.kind === 'info'"
+            >
+              {{ update.kind === 'delay' ? '!' : 'i' }}
+            </span>
+            <div class="update-content">
+              <div class="update-title-row">
+                <span class="route-pill">{{ update.line }}</span>
+                <strong>{{ update.title }}</strong>
+                @if (!isRead(update.id)) {
+                  <span class="new-dot" aria-label="Unread"></span>
+                }
+                <time>{{ update.time }}</time>
+              </div>
+              <p>{{ update.description }}</p>
+              <button class="text-button" type="button" (click)="markRead(update.id)">
+                {{ isRead(update.id) ? 'Read' : 'Mark as read' }}
+              </button>
+            </div>
+          </article>
+        } @empty {
+          <div class="empty-state">
+            <span>✓</span><strong>You're all caught up</strong
+            ><small>New updates will appear here.</small>
+          </div>
+        }
+      </div>
+      <div class="preview-footnote">These notifications are sample content for the UI preview.</div>
+    </article>
+
+    <article class="panel subscriptions-panel">
+      <div class="panel-heading">
+        <div>
+          <div class="eyebrow">WHAT YOU FOLLOW</div>
+          <h2>
+            Your subscriptions <span class="count">{{ subscriptions().length }}</span>
+          </h2>
+        </div>
+        <button
+          class="add-button"
+          type="button"
+          (click)="notice.set('Subscription search will be connected when the backend is linked.')"
+        >
+          + Add subscription
+        </button>
+      </div>
+      <div class="subscription-list">
+        @for (subscription of subscriptions(); track subscription.id) {
+          <div class="subscription-row">
+            <span class="subscription-type">{{ subscription.kind === 'Line' ? '≋' : '⌖' }}</span>
+            <div class="subscription-copy">
+              <strong>{{ subscription.name }}</strong>
+              <small>{{ subscription.detail }}</small>
+            </div>
+            <span class="channel-label">{{ subscription.channels }}</span>
+            <button
+              class="remove-button"
+              type="button"
+              [attr.aria-label]="'Remove ' + subscription.name"
+              (click)="removeSubscription(subscription.id)"
+            >
+              ×
+            </button>
+          </div>
+        } @empty {
+          <div class="empty-subscriptions">No saved lines or stops in this preview.</div>
+        }
+      </div>
+    </article>
+  </div>
+
+  <aside class="settings-column">
+    <article class="panel settings-panel">
+      <div class="eyebrow">YOUR PREFERENCES</div>
+      <h2>How should we reach you?</h2>
+      <p>Choose the channels for updates about your subscriptions.</p>
+      <div class="preference-row">
+        <span class="preference-icon">✉</span>
+        <div class="preference-copy"><strong>Email</strong><small>alex@example.com</small></div>
+        <button
+          class="toggle"
+          [class.on]="emailEnabled()"
+          type="button"
+          role="switch"
+          [attr.aria-checked]="emailEnabled()"
+          aria-label="Email notifications"
+          (click)="toggleChannel('email')"
+        >
+          <span></span>
+        </button>
+      </div>
+      <div class="preference-row">
+        <span class="preference-icon preference-app">◉</span>
+        <div class="preference-copy">
+          <strong>In-app</strong><small>Updates in your inbox</small>
+        </div>
+        <button
+          class="toggle"
+          [class.on]="inAppEnabled()"
+          type="button"
+          role="switch"
+          [attr.aria-checked]="inAppEnabled()"
+          aria-label="In-app notifications"
+          (click)="toggleChannel('inApp')"
+        >
+          <span></span>
+        </button>
+      </div>
+      <div class="settings-note">
+        <span>i</span> Preferences are shown locally and won't be saved yet.
+      </div>
+    </article>
+
+    <article class="digest-card">
+      <span class="digest-art" aria-hidden="true">✳</span>
+      <span class="digest-kicker">A BETTER COMMUTE</span>
+      <h3>Only the updates that matter.</h3>
+      <p>Follow your favorite lines and stops to keep your day on track.</p>
+    </article>
+  </aside>
+</section>

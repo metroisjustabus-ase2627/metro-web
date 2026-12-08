@@ -12,6 +12,17 @@ ng serve
 
 Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
 
+## Front-end preview
+
+The current Angular UI is a responsive product preview for passenger and operational-staff flows:
+
+- Overview, public network and trip consultation
+- Passenger tickets, subscriptions, notification preferences, and service updates
+- Staff network/schedule/ticket/disruption/occupancy screens and history reports
+- Login and registration form layouts
+
+Screens use illustrative sample data and local-only interactions. They do not call `metro-core`, create accounts, issue tickets, or save preferences. Connect the documented API contracts before using the UI with real service data. The role switch is a preview control, not authentication or authorization.
+
 ## Code scaffolding
 
 Angular CLI includes powerful code scaffolding tools. To generate a new component, run:

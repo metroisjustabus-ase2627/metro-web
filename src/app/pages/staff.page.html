@@ -1,0 +1,369 @@
+<section class="page-heading">
+  <div>
+    <div class="eyebrow"><span class="eyebrow-mark"></span> STAFF WORKSPACE</div>
+    <h1>Operations</h1>
+    <p class="page-subtitle">A clear view of today's network and the tools to keep it moving.</p>
+  </div>
+  <button class="button button-dark" type="button" (click)="showPreviewNotice()">
+    + Create update
+  </button>
+</section>
+
+<section class="staff-stats">
+  <article class="staff-stat">
+    <span class="stat-symbol">≋</span>
+    <div>
+      <small>ACTIVE LINES</small><strong>24 <span>/ 26</span></strong>
+    </div>
+    <i class="trend-up">+2</i>
+  </article>
+  <article class="staff-stat">
+    <span class="stat-symbol stat-orange">!</span>
+    <div><small>OPEN DISRUPTIONS</small><strong>02</strong></div>
+    <i class="trend-warn">Needs review</i>
+  </article>
+  <article class="staff-stat">
+    <span class="stat-symbol stat-blue">◉</span>
+    <div><small>TRIPS TODAY</small><strong>1,284</strong></div>
+    <i class="trend-neutral">Sample count</i>
+  </article>
+  <article class="staff-stat">
+    <span class="stat-symbol stat-purple">▥</span>
+    <div><small>VALIDATIONS</small><strong>8,492</strong></div>
+    <i class="trend-up">Preview data</i>
+  </article>
+</section>
+
+@if (notice()) {
+  <p class="preview-notice" role="status">{{ notice() }}</p>
+}
+
+<section class="panel operations-panel">
+  <div class="panel-header">
+    <div>
+      <div class="eyebrow">NETWORK CONTROL</div>
+      <h2>Manage operations</h2>
+    </div>
+    <span class="preview-tag">DEMO DATA</span>
+  </div>
+  <nav class="section-tabs" aria-label="Operations sections">
+    <button
+      type="button"
+      [class.active]="section() === 'network'"
+      (click)="selectSection('network')"
+    >
+      Network <span>24</span>
+    </button>
+    <button
+      type="button"
+      [class.active]="section() === 'schedules'"
+      (click)="selectSection('schedules')"
+    >
+      Schedules
+    </button>
+    <button
+      type="button"
+      [class.active]="section() === 'tickets'"
+      (click)="selectSection('tickets')"
+    >
+      Ticket types
+    </button>
+    <button
+      type="button"
+      [class.active]="section() === 'disruptions'"
+      (click)="selectSection('disruptions')"
+    >
+      Disruptions <span class="tab-alert">2</span>
+    </button>
+    <button
+      type="button"
+      [class.active]="section() === 'occupancy'"
+      (click)="selectSection('occupancy')"
+    >
+      Occupancy
+    </button>
+  </nav>
+
+  @switch (section()) {
+    @case ('network') {
+      <div class="table-toolbar">
+        <div>
+          <strong>Lines & stops</strong><small>Maintain the public transport network.</small>
+        </div>
+        <button class="button button-outline" type="button" (click)="showPreviewNotice()">
+          + Add line
+        </button>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>LINE</th>
+              <th>ROUTE</th>
+              <th>STOPS</th>
+              <th>STATUS</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="route-pill route-blue">28E</span></td>
+              <td>Praça do Comércio <span class="table-arrow">→</span> Martim Moniz</td>
+              <td>18 stops</td>
+              <td><span class="table-status status-warn">Minor delays</span></td>
+              <td>
+                <button class="row-action" type="button" (click)="showPreviewNotice()">Edit</button>
+              </td>
+            </tr>
+            <tr>
+              <td><span class="route-pill route-green">15E</span></td>
+              <td>Cais do Sodré <span class="table-arrow">→</span> Algés</td>
+              <td>22 stops</td>
+              <td><span class="table-status status-good">On time</span></td>
+              <td>
+                <button class="row-action" type="button" (click)="showPreviewNotice()">Edit</button>
+              </td>
+            </tr>
+            <tr>
+              <td><span class="route-pill route-orange">714</span></td>
+              <td>Rossio <span class="table-arrow">→</span> Silva e Albuquerque</td>
+              <td>31 stops</td>
+              <td><span class="table-status status-good">On time</span></td>
+              <td>
+                <button class="row-action" type="button" (click)="showPreviewNotice()">Edit</button>
+              </td>
+            </tr>
+            <tr>
+              <td><span class="route-pill route-purple">735</span></td>
+              <td>Cais do Sodré <span class="table-arrow">→</span> Hospital Santa Maria</td>
+              <td>27 stops</td>
+              <td><span class="table-status status-muted">Scheduled</span></td>
+              <td>
+                <button class="row-action" type="button" (click)="showPreviewNotice()">Edit</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    }
+    @case ('schedules') {
+      <div class="table-toolbar">
+        <div>
+          <strong>Upcoming schedules</strong><small>Preview of service-day timetables.</small>
+        </div>
+        <button class="button button-outline" type="button" (click)="showPreviewNotice()">
+          + Add trip
+        </button>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>LINE</th>
+              <th>SERVICE DAY</th>
+              <th>FIRST TRIP</th>
+              <th>LAST TRIP</th>
+              <th>FREQUENCY</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="route-pill route-blue">28E</span></td>
+              <td>Weekdays</td>
+              <td>05:30</td>
+              <td>00:10</td>
+              <td>Every 10 min</td>
+              <td>
+                <button class="row-action" type="button" (click)="showPreviewNotice()">Edit</button>
+              </td>
+            </tr>
+            <tr>
+              <td><span class="route-pill route-blue">28E</span></td>
+              <td>Saturday</td>
+              <td>06:00</td>
+              <td>23:50</td>
+              <td>Every 12 min</td>
+              <td>
+                <button class="row-action" type="button" (click)="showPreviewNotice()">Edit</button>
+              </td>
+            </tr>
+            <tr>
+              <td><span class="route-pill route-green">15E</span></td>
+              <td>Weekdays</td>
+              <td>05:15</td>
+              <td>00:30</td>
+              <td>Every 8 min</td>
+              <td>
+                <button class="row-action" type="button" (click)="showPreviewNotice()">Edit</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    }
+    @case ('tickets') {
+      <div class="table-toolbar">
+        <div><strong>Ticket types</strong><small>Products currently shown for sale.</small></div>
+        <button class="button button-outline" type="button" (click)="showPreviewNotice()">
+          + New ticket type
+        </button>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>NAME</th>
+              <th>PRICE</th>
+              <th>VALIDITY</th>
+              <th>JOURNEYS</th>
+              <th>STATUS</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Single journey</strong></td>
+              <td>€ 1.80</td>
+              <td>Today</td>
+              <td>1</td>
+              <td><span class="table-status status-good">On sale</span></td>
+              <td>
+                <button class="row-action" type="button" (click)="showPreviewNotice()">Edit</button>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>10 journey pass</strong></td>
+              <td>€ 12.50</td>
+              <td>1 year</td>
+              <td>10</td>
+              <td><span class="table-status status-good">On sale</span></td>
+              <td>
+                <button class="row-action" type="button" (click)="showPreviewNotice()">Edit</button>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>30 day pass</strong></td>
+              <td>€ 40.00</td>
+              <td>30 days</td>
+              <td>Unlimited</td>
+              <td><span class="table-status status-good">On sale</span></td>
+              <td>
+                <button class="row-action" type="button" (click)="showPreviewNotice()">Edit</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    }
+    @case ('disruptions') {
+      <div class="table-toolbar">
+        <div>
+          <strong>Active disruptions</strong
+          ><small>Changes currently affecting passenger journeys.</small>
+        </div>
+        <button class="button button-outline" type="button" (click)="showPreviewNotice()">
+          + Register disruption
+        </button>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>TYPE</th>
+              <th>SCOPE</th>
+              <th>DESCRIPTION</th>
+              <th>STARTED</th>
+              <th>STATUS</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="table-status status-warn">Delay</span></td>
+              <td>Line 28E</td>
+              <td>Road works near Graça</td>
+              <td>08:18</td>
+              <td><span class="table-status status-warn">Active</span></td>
+              <td>
+                <button class="row-action" type="button" (click)="showPreviewNotice()">
+                  Manage
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td><span class="table-status status-muted">Stop change</span></td>
+              <td>Line 15E</td>
+              <td>Temporary stop at Belém</td>
+              <td>07:45</td>
+              <td><span class="table-status status-warn">Active</span></td>
+              <td>
+                <button class="row-action" type="button" (click)="showPreviewNotice()">
+                  Manage
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    }
+    @case ('occupancy') {
+      <div class="table-toolbar">
+        <div>
+          <strong>Trip occupancy</strong><small>Sample boarding and capacity overview.</small>
+        </div>
+        <span class="sample-time">TODAY · 08:30</span>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>TRIP</th>
+              <th>LINE</th>
+              <th>CAPACITY</th>
+              <th>OCCUPANCY</th>
+              <th>AVAILABLE</th>
+              <th>LOAD</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>28E · 08:42</td>
+              <td><span class="route-pill route-blue">28E</span></td>
+              <td>55</td>
+              <td>21</td>
+              <td>34</td>
+              <td>
+                <span class="load-track"><i style="width: 38%"></i></span>
+              </td>
+            </tr>
+            <tr>
+              <td>15E · 08:47</td>
+              <td><span class="route-pill route-green">15E</span></td>
+              <td>70</td>
+              <td>46</td>
+              <td>24</td>
+              <td>
+                <span class="load-track load-warn"><i style="width: 66%"></i></span>
+              </td>
+            </tr>
+            <tr>
+              <td>714 · 08:54</td>
+              <td><span class="route-pill route-orange">714</span></td>
+              <td>50</td>
+              <td>12</td>
+              <td>38</td>
+              <td>
+                <span class="load-track"><i style="width: 24%"></i></span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    }
+  }
+  <div class="table-footer">
+    <span>Sample information only · not connected to the operational backend.</span
+    ><span>Showing preview records</span>
+  </div>
+</section>
