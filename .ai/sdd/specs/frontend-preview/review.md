@@ -1,35 +1,34 @@
-# Specification Review — `frontend-preview` (`metro-web`)
+# Integration Review — `metro-web` / `metro-core`
 
 ## 1. Findings and decisions
 
 | Finding | Identified by | Decision | Justification |
 | --- | --- | --- | --- |
-| **F1 — Preview data could be mistaken for live transit data.** | AI review of current UI | Accept; document as illustrative | Sample values are embedded in page components. The preview scope must not imply a live API connection. |
-| **F2 — Passenger/Staff switch could be mistaken for authentication or access control.** | AI review of current UI | Accept; retain explicit preview boundary | `App` toggles a local signal. No session or server authorization exists. |
-| **F3 — Buttons resemble real purchases and operations.** | AI review of current UI | Accept; record no-op/preview semantics | Current handlers show notices and do not save or issue domain records. |
-| **F4 — PL6 `accounts-access` requirements describe future API-backed behavior, not this UI preview.** | User direction and AI review | Keep separate; do not implement those scenarios | The user explicitly requested documentation of the frontend already completed and excluded implementation of PL6/PL7 scenarios. |
-| **F5 — This document set cannot establish runtime or accessibility quality.** | AI review | Defer verification | No tests, build, browser session, or accessibility audit were run for this documentation-only task. |
+| **F1 — Core and notifications are separate HTTP hosts.** | AI inspection of pulled controllers and compose config | Accept; split same-origin proxy routing | Notifications live on port 8081; Core lives on 8080. Direct browser CORS coupling is avoided through dev/Nginx proxies. |
+| **F2 — The old local role switch was not authorization.** | AI inspection | Replace with signed-in role navigation and route guards | Core now uses canonical `Passenger`/`Staff` policies. Server authorization remains mandatory. |
+| **F3 — Core exposes more write endpoints than the current staff UI can safely invoke.** | AI API/UI comparison | Defer staff writes; connect read views only | Existing frontend has no validated forms for command payloads. Do not send incomplete or fabricated writes. |
+| **F4 — Access-token persistence could create XSS exposure.** | AI review | Keep tokens in memory | Reload requires a new sign-in; refresh-on-reload remains a known limitation. |
+| **F5 — Ticket acquisition may be retried after a network failure.** | AI review | Reuse an idempotency key for a retry of the same visible purchase | Prevents the UI from generating an unrelated request ID for a retry before success is confirmed. |
+| **F6 — Runtime build/test verification was not available.** | AI review | Record honestly; require a local run | Editor diagnostics reported no errors, but test discovery had no controller and task execution had no terminal. |
 
 ## 2. Traceability
 
-| Project source / decision | Preview requirement | Design element | Task | Acceptance evidence |
+| Project source / decision | Requirement | Design element | Task | Acceptance evidence |
 | --- | --- | --- | --- | --- |
-| `SRC-01`–`SRC-03` | `WEB-PRE-01`, `WEB-PRE-02` | Dashboard/network sample screens | `WEB-PRE-T02` | Source inspection shows overview, filter, line selection, and sample details; not a live-data claim |
-| `SRC-04` | `WEB-PRE-03` | Ticket preview and notice handler | `WEB-PRE-T03` | Source inspection shows illustrative tickets and preview-only purchase handling |
-| `SRC-07` | `WEB-PRE-04`, `WEB-PRE-06` | Updates controls and shared auth form | `WEB-PRE-T03`, `WEB-PRE-T05` | Source inspection shows local update state and no auth request |
-| `SRC-08`, `SRC-09`, `ADR-003` | `WEB-PRE-05`, `WEB-PRE-07` | Staff/history preview pages and local role navigation | `WEB-PRE-T01`, `WEB-PRE-T04` | Source inspection shows preview navigation and operational screens; no authorization claim |
-| User decision `D-UI-01` | `WEB-PRE-01`–`WEB-PRE-08` | In-memory sample UI | `WEB-PRE-T01`–`T06` | The README and page handlers state that backend actions are not connected |
+| `SRC-01`–`SRC-03` | `WEB-API-03` | Dashboard/network API queries | `WEB-API-T03` | Network spec checks that backend lines and trip data render |
+| `SRC-04`, `SRC-05` | `WEB-API-04` | Ticket types, wallet, and idempotent acquire request | `WEB-API-T04` | API service contract and authenticated purchase flow |
+| `SRC-07` | `WEB-API-02`, `WEB-API-05` | Auth session, subscriptions, notifications | `WEB-API-T02`, `WEB-API-T05` | Auth spec checks bearer token on `/users/me`; UI calls notification routes |
+| `SRC-08`, `SRC-09`, `ADR-003` | `WEB-API-06` | Staff guards and read-only views | `WEB-API-T02`, `WEB-API-T06` | Anonymous staff navigation is tested; data APIs use staff endpoints |
+| `ADR-004`, `D-UI-02` | `WEB-API-01` | API and notifications proxies | `WEB-API-T01` | Source config routes paths to distinct upstreams |
 
 ## 3. Testability challenge
 
-These are proposed characterization checks for the existing prototype, not newly implemented PL6 or PL7 scenarios:
-
-1. On `/network`, entering a line identifier filters the sample list; selecting a result updates the stop-detail panel.
-2. On `/updates`, marking an item read changes its presentation; removing a subscription removes it from the in-memory list and shows the preview notice.
-3. On `/login`, incomplete required fields prevent submission; completing them displays the preview-only notice and sends no HTTP request.
+1. If Core returns no trips for a valid line/date, the screen must show an empty state and retain the selected line.
+2. If a ticket acquisition succeeds, exactly one request uses an `Idempotency-Key`, then the wallet refreshes; a failed retry reuses that key.
+3. If an anonymous user opens `/staff`, navigation must redirect to login; if a Passenger opens it, access must remain denied.
 
 ## 4. AI-use and human-decision record
 
-- **AI contribution:** Inspected the existing Angular screens, routing, component state, package scripts, steering, and PL6 artifacts; drafted this retrospective artifact set.
-- **Human decision:** Document the existing frontend only. Do not implement the PL6 authentication scenario or a PL7 scenario, and preserve the disconnected-backend boundary.
-- **Implementation changes:** None. No application source or tests were changed.
+- **AI contribution:** Inspected the pulled Core/notifications controllers, DTOs, role policies, compose ports, and Angular pages; added API service, routing, and UI integration.
+- **Human direction:** Connect Metro Web after pulling the updated Metro Core repository.
+- **Implementation boundary:** User-facing staff reads and passenger flows were connected. No backend code, real payment provider, staff write forms, or password-recovery UI was added.

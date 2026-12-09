@@ -31,18 +31,29 @@
       <div class="preview-card">
         <span class="preview-dot"></span>
         <div>
-          <strong>Preview workspace</strong>
-          <small>Sample data only</small>
+          <strong>{{ session.user()?.name || 'Metro network' }}</strong>
+          <small>{{ session.user()?.role || 'Public information' }}</small>
         </div>
       </div>
-      <a class="profile-link" routerLink="/login">
-        <span class="avatar">MR</span>
-        <span class="profile-copy">
-          <strong>Alex Morgan</strong>
-          <small>{{ role() }} preview</small>
-        </span>
-        <span class="profile-arrow" aria-hidden="true">↗</span>
-      </a>
+      @if (session.isAuthenticated()) {
+        <button class="profile-link profile-button" type="button" (click)="signOut()">
+          <span class="avatar">{{ session.user()?.name?.slice(0, 1) || 'M' }}</span>
+          <span class="profile-copy">
+            <strong>Sign out</strong>
+            <small>{{ session.user()?.email }}</small>
+          </span>
+          <span class="profile-arrow" aria-hidden="true">↗</span>
+        </button>
+      } @else {
+        <a class="profile-link" routerLink="/login">
+          <span class="avatar">↗</span>
+          <span class="profile-copy">
+            <strong>Sign in</strong>
+            <small>Access your account</small>
+          </span>
+          <span class="profile-arrow" aria-hidden="true">↗</span>
+        </a>
+      }
     </div>
   </aside>
 
@@ -55,16 +66,16 @@
         <span class="context-muted">Live service overview</span>
       </div>
       <div class="topbar-actions">
-        <span class="demo-label">UI PREVIEW</span>
-        <button class="role-switch" type="button" (click)="toggleRole()">
-          <span class="role-switch-dot"></span>
-          {{ role() }}
-          <span class="switch-hint">Switch role</span>
-        </button>
-        <a class="topbar-icon" routerLink="/updates" aria-label="View updates">
-          <span aria-hidden="true">◉</span>
-          <span class="notification-dot"></span>
-        </a>
+        @if (session.isAuthenticated()) {
+          <span class="demo-label">{{ session.user()?.role }}</span>
+        } @else {
+          <a class="demo-label" routerLink="/register">Create account</a>
+        }
+        @if (session.isAuthenticated() && !session.isStaff()) {
+          <a class="topbar-icon" routerLink="/updates" aria-label="View updates">
+            <span aria-hidden="true">◉</span>
+          </a>
+        }
       </div>
     </header>
 

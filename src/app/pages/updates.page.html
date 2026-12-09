@@ -4,94 +4,110 @@
     <h1>Your updates</h1>
     <p class="page-subtitle">A little heads-up when your usual journey changes.</p>
   </div>
-  <span class="inbox-count"><span></span>{{ updates().length - readUpdates().length }} new</span>
+  <span class="inbox-count"><span></span>{{ unreadCount() }} new</span>
 </section>
 
-@if (notice()) {
-  <p class="preview-notice" role="status">{{ notice() }}</p>
-}
+@if (error()) { <p class="preview-notice" role="alert">{{ error() }}</p> }
+@if (notice()) { <p class="preview-notice" role="status">{{ notice() }}</p> }
 
 <section class="updates-layout">
   <div class="updates-main">
     <article class="panel inbox-panel">
       <div class="panel-heading">
-        <div>
-          <div class="eyebrow">RECENT ACTIVITY</div>
-          <h2>Service updates</h2>
-        </div>
-        <button class="quiet-button" type="button" (click)="markAllRead()">Mark all read</button>
+        <div><div class="eyebrow">RECENT ACTIVITY</div><h2>Service updates</h2></div>
+        <button class="quiet-button" type="button" [disabled]="!unreadCount()" (click)="markAllRead()">
+          Mark all read
+        </button>
       </div>
-      <div class="update-list">
-        @for (update of updates(); track update.id) {
-          <article class="update-row" [class.unread]="!isRead(update.id)">
-            <span
-              class="update-icon"
-              [class.icon-delay]="update.kind === 'delay'"
-              [class.icon-info]="update.kind === 'info'"
-            >
-              {{ update.kind === 'delay' ? '!' : 'i' }}
-            </span>
-            <div class="update-content">
-              <div class="update-title-row">
-                <span class="route-pill">{{ update.line }}</span>
-                <strong>{{ update.title }}</strong>
-                @if (!isRead(update.id)) {
-                  <span class="new-dot" aria-label="Unread"></span>
-                }
-                <time>{{ update.time }}</time>
+      @if (loading()) {
+        <p class="loading-state" role="status">Loading your updates…</p>
+      } @else {
+        <div class="update-list">
+          @for (update of updates(); track update.id) {
+            <article class="update-row" [class.unread]="!update.readAtUtc">
+              <span class="update-icon icon-info">i</span>
+              <div class="update-content">
+                <div class="update-title-row">
+                  <span class="route-pill">{{ update.eventType }}</span>
+                  <strong>{{ update.title }}</strong>
+                  @if (!update.readAtUtc) { <span class="new-dot" aria-label="Unread"></span> }
+                  <time>{{ update.createdAtUtc | date: 'short' }}</time>
+                </div>
+                <p>{{ update.body }}</p>
+                <button
+                  class="text-button"
+                  type="button"
+                  [disabled]="!!update.readAtUtc || busyId() === update.id"
+                  (click)="markRead(update)"
+                >
+                  {{ update.readAtUtc ? 'Read' : 'Mark as read' }}
+                </button>
               </div>
-              <p>{{ update.description }}</p>
-              <button class="text-button" type="button" (click)="markRead(update.id)">
-                {{ isRead(update.id) ? 'Read' : 'Mark as read' }}
-              </button>
+            </article>
+          } @empty {
+            <div class="empty-state"><span>✓</span><strong>You're all caught up</strong>
+              <small>New updates will appear here.</small>
             </div>
-          </article>
-        } @empty {
-          <div class="empty-state">
-            <span>✓</span><strong>You're all caught up</strong
-            ><small>New updates will appear here.</small>
-          </div>
-        }
-      </div>
-      <div class="preview-footnote">These notifications are sample content for the UI preview.</div>
+          }
+        </div>
+      }
+      <div class="preview-footnote">Notifications loaded from your Metro account.</div>
     </article>
 
     <article class="panel subscriptions-panel">
       <div class="panel-heading">
-        <div>
-          <div class="eyebrow">WHAT YOU FOLLOW</div>
-          <h2>
-            Your subscriptions <span class="count">{{ subscriptions().length }}</span>
-          </h2>
+        <div><div class="eyebrow">WHAT YOU FOLLOW</div>
+          <h2>Your subscriptions <span class="count">{{ subscriptions().length }}</span></h2>
         </div>
-        <button
-          class="add-button"
-          type="button"
-          (click)="notice.set('Subscription search will be connected when the backend is linked.')"
-        >
-          + Add subscription
-        </button>
       </div>
+      <form class="subscription-create" (ngSubmit)="createSubscription()">
+        <label>
+          <span class="visually-hidden">Line or stop to follow</span>
+          <select name="target" required [ngModel]="selectedTarget()" (ngModelChange)="selectedTarget.set($event)">
+            <option value="">Choose a line or stop</option>
+            <optgroup label="Lines">
+              @for (line of lines(); track line.id) {
+                <option [value]="'Line:' + line.id">{{ line.code }} · {{ line.name }}</option>
+              }
+            </optgroup>
+            <optgroup label="Stops">
+              @for (stop of stops(); track stop.id) {
+                <option [value]="'Stop:' + stop.id">{{ stop.code }} · {{ stop.name }}</option>
+              }
+            </optgroup>
+          </select>
+        </label>
+        <label class="email-choice"><input name="emailEnabled" type="checkbox" [ngModel]="emailEnabled()" (ngModelChange)="emailEnabled.set($event)" />
+          <span>Email</span>
+        </label>
+        <button class="add-button" type="submit" [disabled]="!selectedTarget() || !!busyId()">+ Add</button>
+      </form>
       <div class="subscription-list">
         @for (subscription of subscriptions(); track subscription.id) {
           <div class="subscription-row">
-            <span class="subscription-type">{{ subscription.kind === 'Line' ? '≋' : '⌖' }}</span>
+            <span class="subscription-type">{{ subscription.targetType === 'Line' ? '≋' : '⌖' }}</span>
             <div class="subscription-copy">
-              <strong>{{ subscription.name }}</strong>
-              <small>{{ subscription.detail }}</small>
+              <strong>{{ targetLabel(subscription.targetType, subscription.targetId) }}</strong>
+              <small>{{ subscription.targetType }}</small>
             </div>
-            <span class="channel-label">{{ subscription.channels }}</span>
-            <button
-              class="remove-button"
-              type="button"
-              [attr.aria-label]="'Remove ' + subscription.name"
-              (click)="removeSubscription(subscription.id)"
-            >
-              ×
-            </button>
+            <label class="channel-choice">
+              <input type="checkbox" [checked]="subscription.inAppEnabled"
+                [disabled]="busyId() === subscription.id"
+                (change)="toggleChannel(subscription, 'inApp')" />
+              In-app
+            </label>
+            <label class="channel-choice">
+              <input type="checkbox" [checked]="subscription.emailEnabled"
+                [disabled]="busyId() === subscription.id"
+                (change)="toggleChannel(subscription, 'email')" />
+              Email
+            </label>
+            <button class="remove-button" type="button" [disabled]="busyId() === subscription.id"
+              [attr.aria-label]="'Remove ' + targetLabel(subscription.targetType, subscription.targetId)"
+              (click)="removeSubscription(subscription)">×</button>
           </div>
         } @empty {
-          <div class="empty-subscriptions">No saved lines or stops in this preview.</div>
+          <div class="empty-subscriptions">No subscriptions yet. Add a line or stop above.</div>
         }
       </div>
     </article>
@@ -99,51 +115,10 @@
 
   <aside class="settings-column">
     <article class="panel settings-panel">
-      <div class="eyebrow">YOUR PREFERENCES</div>
-      <h2>How should we reach you?</h2>
-      <p>Choose the channels for updates about your subscriptions.</p>
-      <div class="preference-row">
-        <span class="preference-icon">✉</span>
-        <div class="preference-copy"><strong>Email</strong><small>alex@example.com</small></div>
-        <button
-          class="toggle"
-          [class.on]="emailEnabled()"
-          type="button"
-          role="switch"
-          [attr.aria-checked]="emailEnabled()"
-          aria-label="Email notifications"
-          (click)="toggleChannel('email')"
-        >
-          <span></span>
-        </button>
-      </div>
-      <div class="preference-row">
-        <span class="preference-icon preference-app">◉</span>
-        <div class="preference-copy">
-          <strong>In-app</strong><small>Updates in your inbox</small>
-        </div>
-        <button
-          class="toggle"
-          [class.on]="inAppEnabled()"
-          type="button"
-          role="switch"
-          [attr.aria-checked]="inAppEnabled()"
-          aria-label="In-app notifications"
-          (click)="toggleChannel('inApp')"
-        >
-          <span></span>
-        </button>
-      </div>
-      <div class="settings-note">
-        <span>i</span> Preferences are shown locally and won't be saved yet.
-      </div>
-    </article>
-
-    <article class="digest-card">
-      <span class="digest-art" aria-hidden="true">✳</span>
-      <span class="digest-kicker">A BETTER COMMUTE</span>
-      <h3>Only the updates that matter.</h3>
-      <p>Follow your favorite lines and stops to keep your day on track.</p>
+      <div class="eyebrow">ACCOUNT</div>
+      <h2>Notification settings</h2>
+      <p>Choose channels for each subscription. Email notifications use the address on your account.</p>
+      <div class="settings-note"><span>i</span> Changes are saved to your Metro account.</div>
     </article>
   </aside>
 </section>

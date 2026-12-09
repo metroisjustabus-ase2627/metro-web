@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+import { provideHttpClient } from '@angular/common/http';
 import { provideRouter, Router } from '@angular/router';
 import { App } from './app';
 import { routes } from './app.routes';
@@ -7,7 +8,7 @@ describe('App', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [App],
-      providers: [provideRouter(routes)],
+      providers: [provideHttpClient(), provideRouter(routes)],
     }).compileComponents();
   });
 
@@ -17,25 +18,23 @@ describe('App', () => {
     expect(app).toBeTruthy();
   });
 
-  it('should render the passenger navigation and preview state', async () => {
+  it('should render public navigation and account entry points', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.textContent).toContain('Network & trips');
-    expect(compiled.textContent).toContain('UI PREVIEW');
-    expect(compiled.textContent).toContain('Passenger');
+    expect(compiled.textContent).toContain('Create account');
+    expect(compiled.textContent).not.toContain('UI PREVIEW');
   });
 
-  it('should switch the preview navigation to staff tools', async () => {
+  it('should redirect unauthenticated staff navigation to login', async () => {
     const fixture = TestBed.createComponent(App);
-    await fixture.whenStable();
-    fixture.nativeElement.querySelector('.role-switch')?.click();
+    const router = TestBed.inject(Router);
+    await router.navigateByUrl('/staff');
     fixture.detectChanges();
 
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.textContent).toContain('Operations');
-    expect(compiled.textContent).toContain('History & reports');
-    expect(compiled.textContent).not.toContain('My tickets');
+    expect(router.url).toContain('/login');
+    expect(fixture.nativeElement.textContent).toContain('Sign in to Metro');
   });
 
   it('should update the auth form when navigating between login and registration', async () => {

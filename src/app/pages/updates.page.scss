@@ -204,6 +204,39 @@ h1 {
   font-size: 8px;
   font-weight: 650;
 }
+.subscription-create {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 0;
+  border-bottom: 1px solid #f0eee8;
+}
+.subscription-create select {
+  min-width: 190px;
+  max-width: 100%;
+  padding: 7px 8px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: #fff;
+  color: var(--ink-700);
+  font-size: 8px;
+}
+.email-choice,
+.channel-choice {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--ink-500);
+  font-size: 8px;
+  white-space: nowrap;
+}
+.email-choice input,
+.channel-choice input {
+  accent-color: #788f61;
+}
+.subscription-create .add-button {
+  margin-left: auto;
+}
 .subscription-row {
   display: flex;
   min-height: 57px;
@@ -433,6 +466,16 @@ h1 {
   }
   .settings-column {
     grid-template-columns: 1fr 1fr;
+  }
+  .subscription-create {
+    flex-wrap: wrap;
+  }
+  .subscription-create select {
+    min-width: 100%;
+  }
+  .subscription-row {
+    flex-wrap: wrap;
+    padding-block: 8px;
   }
 }
 @media (max-width: 560px) {

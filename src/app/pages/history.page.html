@@ -2,143 +2,58 @@
   <div>
     <div class="eyebrow"><span class="eyebrow-mark"></span> STAFF WORKSPACE</div>
     <h1>History & reports</h1>
-    <p class="page-subtitle">A useful look back at service activity and passenger journeys.</p>
+    <p class="page-subtitle">Validation totals and disruption history from Metro Core.</p>
   </div>
-  <button
-    class="export-button"
-    type="button"
-    (click)="notice.set('Export will be available when connected to the backend.')"
-  >
-    ↓ Export report
-  </button>
 </section>
 
-@if (notice()) {
-  <p class="preview-notice" role="status">{{ notice() }}</p>
-}
-
-<section class="report-stats">
-  <article>
-    <span class="report-icon">↗</span>
-    <div><small>VALIDATIONS</small><strong>8,492</strong><em>accepted today</em></div>
-  </article>
-  <article>
-    <span class="report-icon report-orange">!</span>
-    <div><small>REJECTED ATTEMPTS</small><strong>128</strong><em>1.5% of attempts</em></div>
-  </article>
-  <article>
-    <span class="report-icon report-green">◉</span>
-    <div><small>TRIPS COMPLETED</small><strong>1,176</strong><em>of 1,284 scheduled</em></div>
-  </article>
-</section>
+@if (error()) { <p class="preview-notice" role="alert">{{ error() }}</p> }
 
 <section class="panel activity-panel">
   <div class="activity-header">
-    <div>
-      <div class="eyebrow">SERVICE ACTIVITY</div>
-      <h2>Validation history</h2>
-    </div>
-    <label class="period-control"
-      ><span>PERIOD</span
-      ><select [value]="period()" (change)="setPeriod($event)">
-        <option>Today</option>
-        <option>Last 7 days</option>
-        <option>Last 30 days</option>
-      </select></label
-    >
+    <div><div class="eyebrow">SERVICE ACTIVITY</div><h2>Validation history</h2></div>
+    <label class="period-control"><span>PERIOD</span>
+      <select [value]="period()" (change)="setPeriod($event)">
+        <option>Today</option><option>Last 7 days</option><option>Last 30 days</option>
+      </select>
+    </label>
   </div>
-  <div class="report-chart" aria-label="Illustrative validation activity chart">
-    <div class="chart-y-labels">
-      <span>1.2k</span><span>900</span><span>600</span><span>300</span><span>0</span>
+  @if (loading()) {
+    <p class="loading-state" role="status">Loading report…</p>
+  } @else if (report(); as result) {
+    <section class="report-stats">
+      <article><span class="report-icon">↗</span><div><small>ACCEPTED</small><strong>{{ result.acceptedCount | number }}</strong></div></article>
+      <article><span class="report-icon report-orange">!</span><div><small>REJECTED</small><strong>{{ result.rejectedCount | number }}</strong></div></article>
+      <article><span class="report-icon report-green">◉</span><div><small>TOTAL ATTEMPTS</small><strong>{{ result.totalAttempts | number }}</strong></div></article>
+    </section>
+    <div class="history-reasons">
+      <h3>Rejected by reason</h3>
+      @for (item of rejectionReasons(); track item.reason) {
+        <div class="history-reason"><span>{{ item.reason }}</span><strong>{{ item.count }}</strong></div>
+      } @empty {
+        <p>No rejected validations in this period.</p>
+      }
     </div>
-    <div class="chart-area">
-      <div class="chart-gridline"></div>
-      <div class="chart-gridline"></div>
-      <div class="chart-gridline"></div>
-      <div class="chart-gridline"></div>
-      <div class="chart-gridline"></div>
-      <div class="chart-bars">
-        <div><i style="height: 32%"></i><small>06</small></div>
-        <div><i style="height: 48%"></i><small>08</small></div>
-        <div><i style="height: 76%"></i><small>10</small></div>
-        <div><i style="height: 61%"></i><small>12</small></div>
-        <div><i style="height: 87%"></i><small>14</small></div>
-        <div><i style="height: 68%"></i><small>16</small></div>
-        <div><i style="height: 44%"></i><small>18</small></div>
-        <div><i style="height: 22%"></i><small>20</small></div>
-      </div>
-    </div>
-  </div>
-  <div class="chart-legend">
-    <span><i></i> Accepted validations</span
-    ><span><i class="legend-rejected"></i> Rejected attempts</span
-    ><small>Illustrative sample data</small>
-  </div>
+  } @else {
+    <p>No validation report available.</p>
+  }
 </section>
 
 <section class="panel history-panel">
   <div class="activity-header">
-    <div>
-      <div class="eyebrow">RECENT RECORDS</div>
-      <h2>Latest activity</h2>
-    </div>
-    <button
-      class="quiet-button"
-      type="button"
-      (click)="notice.set('History filters will be connected to the backend later.')"
-    >
-      More filters <span>☷</span>
-    </button>
+    <div><div class="eyebrow">RECENT RECORDS</div><h2>Disruption history</h2></div>
   </div>
   <div class="table-scroll">
     <table>
-      <thead>
-        <tr>
-          <th>TIME</th>
-          <th>EVENT</th>
-          <th>LINE / TRIP</th>
-          <th>RESULT</th>
-          <th>DETAIL</th>
-        </tr>
-      </thead>
+      <thead><tr><th>STARTED</th><th>TYPE</th><th>SCOPE</th><th>DESCRIPTION</th><th>STATUS</th></tr></thead>
       <tbody>
-        <tr>
-          <td>08:31:42</td>
-          <td>Ticket validation</td>
-          <td><span class="route-pill">28E</span> Trip 0842</td>
-          <td><span class="result accepted">Accepted</span></td>
-          <td>Journey recorded</td>
-        </tr>
-        <tr>
-          <td>08:30:18</td>
-          <td>Ticket validation</td>
-          <td><span class="route-pill route-green">15E</span> Trip 0847</td>
-          <td><span class="result rejected">Rejected</span></td>
-          <td>Ticket expired</td>
-        </tr>
-        <tr>
-          <td>08:27:09</td>
-          <td>Disruption updated</td>
-          <td><span class="route-pill">28E</span> Line 28E</td>
-          <td><span class="result changed">Updated</span></td>
-          <td>Delay: 5 min</td>
-        </tr>
-        <tr>
-          <td>08:18:54</td>
-          <td>Ticket validation</td>
-          <td><span class="route-pill route-orange">714</span> Trip 0854</td>
-          <td><span class="result accepted">Accepted</span></td>
-          <td>Journey recorded</td>
-        </tr>
-        <tr>
-          <td>08:12:07</td>
-          <td>Schedule published</td>
-          <td><span class="route-pill route-green">15E</span> Weekday service</td>
-          <td><span class="result changed">Published</span></td>
-          <td>Starts 10 Jun</td>
-        </tr>
+        @for (disruption of disruptions(); track disruption.id) {
+          <tr><td>{{ disruption.startsAtUtc | date: 'short' }}</td><td>{{ disruption.type }}</td>
+            <td>{{ disruption.scope }}</td><td>{{ disruption.description }}</td><td>{{ disruption.status }}</td></tr>
+        } @empty {
+          @if (!loading()) { <tr><td colspan="5">No disruptions found for this period.</td></tr> }
+        }
       </tbody>
     </table>
   </div>
-  <div class="table-footer">History records are illustrative; no real activity is loaded.</div>
+  <div class="table-footer">Reports are loaded from Metro Core. Export is not available in this API connection.</div>
 </section>

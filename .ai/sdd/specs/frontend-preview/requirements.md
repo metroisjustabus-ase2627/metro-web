@@ -1,14 +1,14 @@
-# Requirements — `frontend-preview` (`metro-web`)
+# Requirements — `metro-web` frontend/API integration
 
-- **Purpose:** Describe the Angular front-end preview that already exists in this repository.
-- **Status:** Retrospective documentation of the current UI; not a claim that the backend-backed system requirements are complete.
-- **Sources:** `docs/spec/requirements.md` v2, `docs/spec/metro-is-just-a-bus.md`, `.ai/steering/`, and the user's decision to keep the current front end disconnected from the backend.
+- **Purpose:** Document the current frontend and its integration with the pulled Metro Core APIs.
+- **Status:** Partially integrated; staff writes, password recovery, and a few overview/illustration elements remain unconnected.
+- **Sources:** `docs/spec/requirements.md` v2, `docs/spec/metro-is-just-a-bus.md`, `.ai/steering/`, Metro Core API controllers, and the user's request to connect `metro-web` to `metro-core`.
 
 ## 1. Scope and boundary
 
-The application presents passenger and operational-staff screens using illustrative, in-memory sample data. Local controls may change the current view or preview state. The UI does not call `metro-core`, authenticate users, persist changes, issue tickets, or perform staff operations.
+The Angular app calls Metro Core through same-origin `/api/v1/...` routes. It now supports account creation/sign-in/out, live public network and schedule queries, ticket listing/acquisition, notification and subscription management, and staff read views. API mutations remain backend-authoritative; tokens are held in memory only. The notifications API is a separate host routed through the `NOTIFICATIONS_UPSTREAM` proxy.
 
-The official functional requirements listed below provide product context. The `WEB-PRE-*` requirements describe only the current preview behavior and are team decisions; they do not claim fulfillment of the linked system requirements.
+These frontend requirements describe the implemented client behavior; backend functional requirements remain authoritative for domain rules and authorization.
 
 ## 2. Sources
 
@@ -17,47 +17,48 @@ The official functional requirements listed below provide product context. The `
 | `SRC-01`–`SRC-03` | `docs/spec/requirements.md`: network, schedules, and disruptions |
 | `SRC-04`–`SRC-09` | `docs/spec/requirements.md`: tickets, validation, occupancy, accounts, operations, and history |
 | `ADR-003` | `docs/adr/ADR-003-canonical-roles-and-authorization.md`: canonical `Passenger` and `Staff` roles |
-| `D-UI-01` | User decision: build the front end now and connect it to the backend later |
+| `D-UI-01` | Earlier direction to build the UI before backend connection; superseded by `D-UI-02` for integration |
+| `D-UI-02` | User request to connect `metro-web` to the pulled `metro-core` backend |
 
-## 3. Preview requirements
+## 3. Frontend/API requirements
 
 | ID | Statement | Source / origin | Current evidence |
 | --- | --- | --- | --- |
-| `WEB-PRE-01` | The application shall provide a passenger overview with illustrative departures, service information, and navigation to network and update screens. | `SRC-01`–`SRC-03`; D (preview scope) | `src/app/pages/dashboard.page.html` |
-| `WEB-PRE-02` | The network screen shall let a visitor filter illustrative lines, select a line, and inspect its sample stops, times, frequency, and status. | `SRC-01`–`SRC-03`; D (sample-data behavior) | `src/app/pages/network.page.ts`, `network.page.html` |
-| `WEB-PRE-03` | The tickets screen shall present illustrative ticket and pass information; purchase controls shall identify their preview-only status and shall not issue tickets. | `SRC-04`; D (`D-UI-01`) | `src/app/pages/tickets.page.ts`, `tickets.page.html` |
-| `WEB-PRE-04` | The updates screen shall present sample updates and subscriptions, with local preview controls for read state, subscription removal, and channel preferences. These changes shall not be represented as saved. | `SRC-07`; D (`D-UI-01`) | `src/app/pages/updates.page.ts`, `updates.page.html` |
-| `WEB-PRE-05` | The staff and history screens shall present illustrative operational information and local section/period controls; operational actions and exports shall remain previews. | `SRC-08`, `SRC-09`; D (`D-UI-01`) | `src/app/pages/staff.page.*`, `history.page.*` |
-| `WEB-PRE-06` | The login and registration routes shall provide the corresponding form layouts and required email/password fields. Submitting shall explain that no request was sent or saved. | `SRC-07`; D (`D-UI-01`) | `src/app/pages/auth.page.ts`, `auth.page.html` |
-| `WEB-PRE-07` | The shell shall expose Passenger and Staff preview navigation. The role switch shall be labelled as a preview control and shall not imply authentication or authorization. | `SRC-08`, `ADR-003`; D (preview-only role switch) | `src/app/app.ts`, `app.html`, `README.md` |
-| `WEB-PRE-08` | The layouts shall adapt at the existing narrow-screen breakpoint and use labelled controls where implemented. | D (UI presentation decision) | Component styles and templates; visual/accessibility testing is not recorded here. |
+| `WEB-API-01` | The app shall route Core requests through `/api/v1/...` and notification requests through a separately configurable notifications upstream, without environment-specific frontend rebuilds. | `ADR-004`, `D-UI-02` | `src/app/core/metro-api.service.ts`, `proxy.conf.json`, `nginx.conf`, compose files |
+| `WEB-API-02` | Login and registration shall call Core, load the current user, retain access/refresh tokens in memory, attach the access token to requests, and clear the session after logout or an authenticated `401`. | `FR-ACC-01`, `FR-ACC-02`, `D-UI-02` | `src/app/core/auth-session.ts`, `auth.interceptor.ts`, `pages/auth.page.*` |
+| `WEB-API-03` | Public overview and network screens shall load active lines, dated trips, expected stop times, occupancy levels, and active disruptions from Core, with visible loading/error/empty states. | `FR-NET-01`–`FR-NET-04`, `D-UI-02` | `pages/dashboard.page.*`, `pages/network.page.*` |
+| `WEB-API-04` | Passenger ticket screens shall load the authenticated user's tickets and saleable ticket types and submit acquisition requests with an idempotency key. | `FR-TKT-02`–`FR-TKT-05`, `D-UI-02` | `pages/tickets.page.*`, `core/metro-api.service.ts` |
+| `WEB-API-05` | Passenger update screens shall load notifications/subscriptions and send create, read, preference-update, and delete operations to the notifications API. | `FR-SUB-01`–`FR-SUB-05`, `D-UI-02` | `pages/updates.page.*`, notifications proxy routes |
+| `WEB-API-06` | Staff routes shall require an authenticated `Staff` session and load operational read views and validation/disruption reports from Core. | `NFR-SEC-02`, `FR-OPS-01`–`FR-HIS-02` | `core/auth.guards.ts`, `pages/staff.page.*`, `pages/history.page.*` |
+| `WEB-API-07` | API failures shall produce user-facing messages without presenting sample values as live data or exposing raw transport internals. | `.ai/steering/principles.md`, `D-UI-02` | `core/api-error.ts`, API-backed page templates |
+| `WEB-PRE-08` | The layouts shall adapt at the existing narrow-screen breakpoint and use labelled controls where implemented. | D (UI presentation decision) | Component styles/templates; visual/accessibility testing not recorded. |
 
-## 4. Current preview scenarios
+## 4. Integration characterization scenarios
 
-These characterize existing UI behavior; they are not the PL6 authentication acceptance scenarios and do not constitute a PL7 implementation.
+These describe integrated UI behavior; they do not claim that every backend requirement or write operation is implemented.
 
 ```gherkin
-Scenario: Filter and inspect an illustrative network line
-  Given the visitor opens the network screen
-  When the visitor filters the list and selects a displayed line
-  Then the matching sample line and its stop details are shown
+Scenario: Browse live network schedules
+  Given the visitor opens the network screen while Metro Core is available
+  When the visitor selects a line and travel date
+  Then the app shows that line's trips and expected stop times returned by Core
 
-Scenario: Use an updates control in preview
-  Given the visitor opens the updates screen
-  When the visitor marks a sample update as read
-  Then its read state changes in the current page preview
-  And no account preference or notification is saved
+Scenario: Buy a passenger ticket type
+  Given a Passenger is signed in and a ticket type is on sale
+  When the Passenger purchases that type
+  Then the app sends an idempotent acquisition request and refreshes the account ticket list
 
-Scenario: Submit the disconnected login preview
-  Given the visitor opens the login screen and completes required fields
-  When the visitor submits the form
-  Then the page explains that no account request was sent or saved
+Scenario: Deny an anonymous staff route
+  Given no user is signed in
+  When the visitor navigates to a staff route
+  Then the app redirects them to sign in
 ```
 
 ## 5. Explicit exclusions and unresolved work
 
-- Real API calls, authentication/session state, route authorization, and persistent account data.
-- Real network, schedule, disruption, ticket, occupancy, notification, and history data.
-- Actual ticket purchase, staff editing, subscription persistence, report export, and password recovery.
-- `Q-UI-01`: Should the visual role switch remain after real authentication and authorization are integrated? It is a preview-only control now.
-- `Q-UI-02`: Which loading, empty, and error states should each screen show when connected to its API? This needs the approved API contract.
+- Staff mutations for network/schedules, ticket types, disruptions, and capacity are not wired to UI forms.
+- Password recovery screens are not implemented.
+- Access tokens are not refreshed after expiration; users sign in again after reload or `401`.
+- The map artwork remains illustrative; the API does not provide map geometry.
+- Dashboard departures query a limited set of lines; do not treat it as a complete departure board.
+- Ticket purchase behavior is the Core simulated-payment flow, not a real payment gateway.

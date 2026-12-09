@@ -1,7 +1,6 @@
-import { Component, computed, signal } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
-
-type UserRole = 'Passenger' | 'Staff';
+import { AuthSession } from './core/auth-session';
 
 interface NavigationItem {
   label: string;
@@ -10,16 +9,19 @@ interface NavigationItem {
   badge?: string;
 }
 
-const passengerNavigation: NavigationItem[] = [
+const publicNavigation: NavigationItem[] = [
   { label: 'Overview', path: '/', icon: '⌂' },
   { label: 'Network & trips', path: '/network', icon: '≋' },
+];
+
+const passengerNavigation: NavigationItem[] = [
+  ...publicNavigation,
   { label: 'My tickets', path: '/tickets', icon: '▤' },
-  { label: 'Updates', path: '/updates', icon: '◉', badge: '2' },
+  { label: 'Updates', path: '/updates', icon: '◉' },
 ];
 
 const staffNavigation: NavigationItem[] = [
-  { label: 'Overview', path: '/', icon: '⌂' },
-  { label: 'Network & trips', path: '/network', icon: '≋' },
+  ...publicNavigation,
   { label: 'Operations', path: '/staff', icon: '▦' },
   { label: 'History & reports', path: '/history', icon: '▥' },
 ];
@@ -31,12 +33,15 @@ const staffNavigation: NavigationItem[] = [
   templateUrl: './app.html',
 })
 export class App {
-  protected readonly role = signal<UserRole>('Passenger');
-  protected readonly navigation = computed(() =>
-    this.role() === 'Staff' ? staffNavigation : passengerNavigation,
-  );
+  protected readonly session = inject(AuthSession);
+  protected readonly navigation = computed(() => {
+    if (this.session.isStaff()) return staffNavigation;
+    return this.session.isAuthenticated() ? passengerNavigation : publicNavigation;
+  });
 
-  protected toggleRole(): void {
-    this.role.update((role) => (role === 'Passenger' ? 'Staff' : 'Passenger'));
+  protected signOut(): void {
+    this.session.signOut().subscribe({
+      error: () => this.session.clear(),
+    });
   }
 }

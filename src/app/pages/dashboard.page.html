@@ -1,146 +1,96 @@
 <section class="page-heading">
   <div>
-    <div class="eyebrow"><span class="eyebrow-mark"></span> TUESDAY, 9 JUNE 2026</div>
-    <h1>Good morning, Alex<span class="heading-period">.</span></h1>
-    <p class="page-subtitle">A little more of the city, right on time.</p>
+    <div class="eyebrow"><span class="eyebrow-mark"></span> {{ today | date: 'EEEE, d MMMM y' | uppercase }}</div>
+    <h1>Metro service today<span class="heading-period">.</span></h1>
+    <p class="page-subtitle">Live network and service information from Metro Core.</p>
   </div>
-  <a class="button button-dark" routerLink="/network">
-    Explore the network <span aria-hidden="true">↗</span>
-  </a>
+  <a class="button button-dark" routerLink="/network">Explore the network <span aria-hidden="true">↗</span></a>
 </section>
+
+@if (error()) { <p class="preview-notice" role="alert">{{ error() }}</p> }
 
 <section class="welcome-banner" aria-label="Service status">
   <div class="banner-copy">
     <span class="banner-kicker">YOUR CITY, IN MOTION</span>
     <h2>Every route leads somewhere good.</h2>
-    <p>Check your next trip, browse the network, and stay ahead of service changes.</p>
-    <a class="banner-link" routerLink="/network"
-      >Find your next trip <span aria-hidden="true">→</span></a
-    >
+    <p>Check today's schedules and service changes directly from Metro Core.</p>
+    <a class="banner-link" routerLink="/network">Find your next trip <span aria-hidden="true">→</span></a>
   </div>
   <div class="route-art" aria-hidden="true">
-    <div class="route-orbit orbit-one"></div>
-    <div class="route-orbit orbit-two"></div>
-    <div class="route-path"></div>
-    <span class="route-stop stop-one"></span>
-    <span class="route-stop stop-two"></span>
-    <span class="route-stop stop-three"></span>
-    <span class="route-bus">M</span>
-    <span class="route-number">28E</span>
+    <div class="route-orbit orbit-one"></div><div class="route-orbit orbit-two"></div>
+    <div class="route-path"></div><span class="route-stop stop-one"></span>
+    <span class="route-stop stop-two"></span><span class="route-stop stop-three"></span>
+    <span class="route-bus">M</span><span class="route-number">BUS</span>
   </div>
-  <div class="banner-note"><span></span> BUILT AROUND YOUR CITY</div>
+  <div class="banner-note"><span></span> LIVE SERVICE DATA</div>
 </section>
 
 <section class="stat-grid" aria-label="Network summary">
   <article class="stat-card">
-    <div class="stat-label">LINES RUNNING <span class="stat-symbol">↗</span></div>
-    <div class="stat-value">24 <span class="stat-context">of 26</span></div>
-    <div class="stat-foot">
-      <span class="status-chip chip-green">Good service</span><span>across the city</span>
-    </div>
+    <div class="stat-label">ACTIVE LINES <span class="stat-symbol">↗</span></div>
+    <div class="stat-value">{{ lines().length }}</div>
+    <div class="stat-foot"><span class="status-chip chip-green">From Metro Core</span></div>
   </article>
   <article class="stat-card">
     <div class="stat-label">ACTIVE DISRUPTIONS <span class="stat-symbol">!</span></div>
-    <div class="stat-value">02</div>
-    <div class="stat-foot">
-      <span class="status-chip chip-orange">Minor delays</span><span>on 2 lines</span>
-    </div>
+    <div class="stat-value">{{ disruptions().length }}</div>
+    <div class="stat-foot"><span class="status-chip chip-orange">Current notices</span></div>
   </article>
   <article class="stat-card">
-    <div class="stat-label">YOUR NEXT DEPARTURE <span class="stat-symbol">⌁</span></div>
-    <div class="stat-value">08<span class="stat-unit">min</span></div>
-    <div class="stat-foot">
-      <span class="route-pill">28E</span><span>from Praça do Comércio</span>
-    </div>
+    <div class="stat-label">UPCOMING DEPARTURES <span class="stat-symbol">⌁</span></div>
+    <div class="stat-value">{{ departures().length }}</div>
+    <div class="stat-foot"><span>{{ today | date: 'shortDate' }}</span></div>
   </article>
 </section>
 
 <section class="content-grid">
   <article class="panel departures-panel">
     <div class="panel-heading">
-      <div>
-        <div class="eyebrow">ON YOUR WAY</div>
-        <h2>Upcoming departures</h2>
-      </div>
-      <a class="text-link" routerLink="/network"
-        >View timetable <span aria-hidden="true">→</span></a
-      >
+      <div><div class="eyebrow">ON YOUR WAY</div><h2>Upcoming departures</h2></div>
+      <a class="text-link" routerLink="/network">View timetable <span aria-hidden="true">→</span></a>
     </div>
-    <div class="departure-list">
-      <div class="departure-row">
-        <span class="route-pill route-blue">28E</span>
-        <div class="departure-route">
-          <strong>Praça do Comércio</strong><small>To Martim Moniz · Stop 204</small>
-        </div>
-        <div class="departure-time"><strong>08:42</strong><small>8 min</small></div>
-        <span class="occupancy occupancy-low">Low</span>
+    @if (loading()) {
+      <p class="loading-state" role="status">Loading departures…</p>
+    } @else {
+      <div class="departure-list">
+        @for (departure of departures(); track departure.lineCode + departure.departureTime) {
+          <div class="departure-row">
+            <span class="route-pill route-blue">{{ departure.lineCode }}</span>
+            <div class="departure-route"><strong>{{ departure.stopName }}</strong><small>Line {{ departure.lineName }}</small></div>
+            <div class="departure-time"><strong>{{ departure.departureTime }}</strong><small>{{ departure.occupancyLevel }} occupancy</small></div>
+          </div>
+        } @empty {
+          <div class="empty-state"><strong>No upcoming departures found</strong><small>Check another date in the network timetable.</small></div>
+        }
       </div>
-      <div class="departure-row">
-        <span class="route-pill route-green">15E</span>
-        <div class="departure-route">
-          <strong>Cais do Sodré</strong><small>To Algés · Stop 118</small>
-        </div>
-        <div class="departure-time"><strong>08:47</strong><small>13 min</small></div>
-        <span class="occupancy occupancy-medium">Medium</span>
-      </div>
-      <div class="departure-row">
-        <span class="route-pill route-orange">714</span>
-        <div class="departure-route">
-          <strong>Rossio</strong><small>To Silva e Albuquerque · Stop 072</small>
-        </div>
-        <div class="departure-time"><strong>08:54</strong><small>20 min</small></div>
-        <span class="occupancy occupancy-low">Low</span>
-      </div>
-    </div>
-    <div class="panel-footnote">
-      <span class="small-live-dot"></span> Sample departures · times shown for preview
-    </div>
+    }
+    <div class="panel-footnote"><span class="small-live-dot"></span> Schedule data from Metro Core</div>
   </article>
 
   <article class="panel alert-panel">
-    <div class="panel-heading">
-      <div>
-        <div class="eyebrow">GOOD TO KNOW</div>
-        <h2>Service updates</h2>
-      </div>
-      <span class="count-badge">2</span>
+    <div class="panel-heading"><div><div class="eyebrow">GOOD TO KNOW</div><h2>Service updates</h2></div>
+      <span class="count-badge">{{ disruptions().length }}</span>
     </div>
-    <div class="alert-item">
-      <span class="alert-icon alert-icon-orange">!</span>
-      <div>
-        <div class="alert-title-row">
-          <strong>Route 28E</strong><span class="alert-time">12 min ago</span>
+    <div class="alert-list">
+      @for (disruption of disruptions(); track disruption.id) {
+        <div class="alert-item">
+          <span class="alert-icon alert-icon-orange">!</span>
+          <div><div class="alert-title-row"><strong>{{ disruption.type }} · {{ disruption.scope }}</strong></div>
+            <p>{{ disruption.description }}</p><a routerLink="/network">View network <span aria-hidden="true">→</span></a>
+          </div>
         </div>
-        <p>Minor delays near Graça due to road works.</p>
-        <a routerLink="/network">See affected trips <span aria-hidden="true">→</span></a>
-      </div>
+      } @empty {
+        <div class="empty-state"><strong>No active service updates</strong><small>There are no current disruption notices.</small></div>
+      }
     </div>
-    <div class="alert-item">
-      <span class="alert-icon alert-icon-blue">i</span>
-      <div>
-        <div class="alert-title-row">
-          <strong>Route 15E</strong><span class="alert-time">35 min ago</span>
-        </div>
-        <p>Temporary stop change at Belém. Use stop 311.</p>
-        <a routerLink="/network">View route details <span aria-hidden="true">→</span></a>
-      </div>
-    </div>
-    <a class="all-updates" routerLink="/updates"
-      >All service updates <span aria-hidden="true">→</span></a
-    >
+    <a class="all-updates" routerLink="/network">View network <span aria-hidden="true">→</span></a>
   </article>
 </section>
 
 <section class="bottom-row">
-  <article class="tip-card">
-    <span class="tip-icon">✳</span>
-    <div>
-      <strong>A smoother ride starts here.</strong>
-      <p>Save a line or stop to get updates that matter to your journey.</p>
-    </div>
-    <a routerLink="/updates" aria-label="Manage your updates">→</a>
-  </article>
-  <div class="preview-footnote">
-    All figures and journeys on this screen are illustrative preview data.
-  </div>
+  <article class="tip-card"><span class="tip-icon">✳</span><div>
+    <strong>Stay informed about your journey.</strong>
+    <p>Sign in to manage subscriptions and notification preferences.</p>
+  </div><a routerLink="/updates" aria-label="Manage your updates">→</a></article>
+  <div class="preview-footnote">Route map artwork is illustrative. Schedules and notices are loaded from Metro Core.</div>
 </section>

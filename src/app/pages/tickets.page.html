@@ -4,31 +4,23 @@
     <h1>Tickets & passes</h1>
     <p class="page-subtitle">Your journeys, all in one place.</p>
   </div>
-  <button class="button button-dark" type="button" (click)="showPreviewNotice()">
-    Browse tickets <span aria-hidden="true">↗</span>
-  </button>
 </section>
 
-@if (notice()) {
-  <p class="preview-notice" role="status">{{ notice() }}</p>
-}
+@if (error()) { <p class="preview-notice" role="alert">{{ error() }}</p> }
+@if (notice()) { <p class="preview-notice" role="status">{{ notice() }}</p> }
 
 <section class="ticket-summary">
   <article class="summary-card">
     <span class="summary-icon">▤</span>
-    <div><small>ACTIVE TICKETS</small><strong>02</strong></div>
+    <div><small>ACTIVE TICKETS</small><strong>{{ activeTickets() }}</strong></div>
   </article>
   <article class="summary-card">
     <span class="summary-icon summary-icon-green">↗</span>
-    <div>
-      <small>JOURNEYS LEFT</small><strong>08 <span>of 10</span></strong>
-    </div>
+    <div><small>JOURNEYS LEFT</small><strong>{{ remainingJourneys() }}</strong></div>
   </article>
   <article class="summary-card">
     <span class="summary-icon summary-icon-blue">◷</span>
-    <div>
-      <small>NEXT EXPIRY</small><strong>18 Jun <span>2026</span></strong>
-    </div>
+    <div><small>TICKET TYPES ON SALE</small><strong>{{ ticketTypes().length }}</strong></div>
   </article>
 </section>
 
@@ -37,101 +29,85 @@
     <div class="panel-heading">
       <div>
         <div class="eyebrow">MY WALLET</div>
-        <h2>Ready for your next ride</h2>
+        <h2>Your tickets</h2>
       </div>
-      <span class="wallet-count">2 tickets</span>
+      <span class="wallet-count">{{ tickets().length }} tickets</span>
     </div>
 
-    <div class="ticket-card active-ticket">
-      <div class="ticket-card-top">
-        <div class="ticket-brand">
-          <span class="mini-mark">M</span><span>METRO <small>PASSENGER</small></span>
-        </div>
-        <span class="ticket-status">ACTIVE</span>
+    @if (loading()) {
+      <p class="loading-state" role="status">Loading your tickets…</p>
+    } @else {
+      <div class="ticket-live-list">
+        @for (ticket of tickets(); track ticket.id) {
+          <article class="ticket-live-card">
+            <div>
+              <span class="ticket-label">{{ ticket.state }}</span>
+              <h3>{{ ticket.typeName }}</h3>
+              <p>{{ ticket.conditionsOfUse }}</p>
+            </div>
+            <div class="ticket-live-meta">
+              <strong>€ {{ ticket.price | number: '1.2-2' }}</strong>
+              <span>
+                @if (ticket.remainingJourneys === null) {
+                  Unlimited journeys
+                } @else {
+                  {{ ticket.remainingJourneys }} journeys remaining
+                }
+              </span>
+              @if (ticket.expiresAtUtc) {
+                <span>Expires {{ ticket.expiresAtUtc | date: 'mediumDate' }}</span>
+              }
+            </div>
+          </article>
+        } @empty {
+          <div class="empty-state">
+            <strong>No tickets yet</strong>
+            <small>Available ticket types appear on the right.</small>
+          </div>
+        }
       </div>
-      <div class="ticket-main">
-        <div>
-          <span class="ticket-label">10 JOURNEY PASS</span>
-          <h3>City Hopper</h3>
-        </div>
-        <div class="ticket-price"><strong>€ 12.50</strong><small>per pass</small></div>
-      </div>
-      <div class="ticket-dash"></div>
-      <div class="ticket-card-bottom">
-        <div>
-          <small>JOURNEYS REMAINING</small><strong>08 <span>/ 10</span></strong>
-        </div>
-        <div class="journey-dots" aria-label="8 of 10 journeys remaining">
-          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="used"></i
-          ><i class="used"></i>
-        </div>
-        <span class="ticket-code">MTR · 084 291</span>
-      </div>
-      <div class="ticket-notch notch-left"></div>
-      <div class="ticket-notch notch-right"></div>
-    </div>
-
-    <div class="ticket-card monthly-ticket">
-      <div class="monthly-top">
-        <div>
-          <span class="ticket-label">30 DAY PASS</span>
-          <h3>Lisbon Monthly</h3>
-        </div>
-        <span class="ticket-status">ACTIVE</span>
-      </div>
-      <div class="monthly-bottom">
-        <span>Valid until <strong>18 Jun 2026</strong></span>
-        <span class="monthly-use">Unlimited journeys</span>
-      </div>
-      <div class="monthly-art" aria-hidden="true"><span>30</span><small>DAYS</small></div>
-    </div>
-
-    <div class="panel-footnote">
-      These tickets are illustrative preview data. No real tickets are issued.
-    </div>
+    }
+    <div class="panel-footnote">Tickets are loaded from your Metro account.</div>
   </article>
 
   <aside class="offers-column">
     <article class="panel offers-panel">
       <div class="panel-heading">
         <div>
-          <div class="eyebrow">MADE FOR YOUR CITY</div>
-          <h2>Find your next pass</h2>
+          <div class="eyebrow">AVAILABLE PRODUCTS</div>
+          <h2>Ticket types on sale</h2>
         </div>
       </div>
-      <p class="offers-intro">Simple options to keep your day moving.</p>
-      <div class="offer-row">
-        <span class="offer-icon offer-blue">↗</span>
-        <div class="offer-copy">
-          <strong>Single journey</strong><small>One ride · valid today</small>
+      <p class="offers-intro">Select a ticket type to purchase securely through Metro.</p>
+      @for (type of ticketTypes(); track type.id) {
+        <div class="offer-row">
+          <span class="offer-icon offer-blue">↗</span>
+          <div class="offer-copy">
+            <strong>{{ type.name }}</strong>
+            <small>
+              {{ validityText(type.validityDurationMinutes) }}
+              @if (type.permittedJourneys !== null) {
+                · {{ type.permittedJourneys }} journeys
+              } @else {
+                · Unlimited journeys
+              }
+            </small>
+          </div>
+          <strong class="offer-price">€ {{ type.price | number: '1.2-2' }}</strong>
+          <button
+            class="button button-outline"
+            type="button"
+            [disabled]="!!purchasingId()"
+            (click)="purchase(type)"
+          >
+            {{ purchasingId() === type.id ? 'Purchasing…' : 'Buy' }}
+          </button>
         </div>
-        <strong class="offer-price">€ 1.80</strong>
-      </div>
-      <div class="offer-row">
-        <span class="offer-icon offer-green">10</span>
-        <div class="offer-copy">
-          <strong>10 journey pass</strong><small>Shareable · 1 year validity</small>
-        </div>
-        <strong class="offer-price">€ 12.50</strong>
-      </div>
-      <div class="offer-row">
-        <span class="offer-icon offer-orange">30</span>
-        <div class="offer-copy">
-          <strong>30 day pass</strong><small>Unlimited rides · city-wide</small>
-        </div>
-        <strong class="offer-price">€ 40.00</strong>
-      </div>
-      <button class="button button-outline" type="button" (click)="showPreviewNotice()">
-        View all ticket types <span>→</span>
-      </button>
-    </article>
-
-    <article class="help-card">
-      <span class="help-icon">?</span>
-      <div>
-        <strong>Need a hand?</strong>
-        <p>Ticket details and purchase options will connect to Metro services later.</p>
-      </div>
+      } @empty {
+        @if (!loading()) {
+          <div class="empty-state"><strong>No ticket types are on sale.</strong></div>
+        }
+      }
     </article>
   </aside>
 </section>
