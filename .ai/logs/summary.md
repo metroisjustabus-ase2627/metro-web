@@ -1,43 +1,47 @@
 # AI usage summary
 
-Generated 2026-11-24T12:11:31.288Z from `.ai/logs/sessions/`. Do not edit by hand: run `node .ai/logs/tools/report.mjs`.
+Generated 2026-12-09T15:05:56.240Z from `.ai/logs/sessions/`. Do not edit by hand: run `node .ai/logs/tools/report.mjs`.
 
 ## Overview
 
 | Metric | Value |
 |---|---|
-| Sessions | 1 |
-| Prompts | 1 |
+| Sessions | 2 |
+| Prompts | 2 |
 | Avg prompts per session (iterations) | 1.0 |
-| Files edited by agents (events) | 0 |
-| Human reviews recorded | 1 |
-| Accepted / Modified / Rejected | 0% / 100% / 0% |
-| Human review/fix time (min) | 20 |
-| Defects found in AI output | 3 |
+| Files edited by agents (events) | 29 |
+| Human reviews recorded | 7 |
+| Accepted / Modified / Rejected | 57% / 43% / 0% |
+| Human review/fix time (min) | 50 |
+| Defects found in AI output | 5 |
 | Tokens: input / cache read / output | 0 / 0 / 0 |
 
 ### Member
 
 | Member | Prompts |
 |---|---|
+| ImaJellyfis | 1 |
 | TitanGamer179 | 1 |
 
 ### Tool
 
 | Tool | Prompts |
 |---|---|
+| copilot | 1 |
 | antigravity | 1 |
 
 ### Model
 
 | Model | Prompts |
 |---|---|
+| — | 1 |
 | antigravity-agent | 1 |
 
 ### Phase
 
 | Phase | Prompts |
 |---|---|
+| code | 1 |
 | ci | 1 |
 
 ### Requirement / task ref
@@ -52,6 +56,13 @@ Generated 2026-11-24T12:11:31.288Z from `.ai/logs/sessions/`. Do not edit by han
 | CON-ARC-05 | 2 |
 | CON-PRC-02 | 2 |
 | CON-PRC-04 | 2 |
+| FR-VAL-01 | 2 |
+| FR-NET-01 | 1 |
+| FR-TKT-02 | 1 |
+| FR-ACC-01 | 1 |
+| FR-SUB-01 | 1 |
+| FR-OPS-01 | 1 |
+| FR-HIS-01 | 1 |
 | CON-CI-04 | 1 |
 | CON-DEP-05 | 1 |
 
@@ -59,4 +70,5 @@ Generated 2026-11-24T12:11:31.288Z from `.ai/logs/sessions/`. Do not edit by han
 
 | Day | Prompts |
 |---|---|
+| 2026-12-09 | 1 |
 | 2026-11-24 | 1 |

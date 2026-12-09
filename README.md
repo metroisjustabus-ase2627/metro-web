@@ -23,6 +23,8 @@ The current Angular UI is a responsive product preview for passenger and operati
 
 Screens use illustrative sample data and local-only interactions. They do not call `metro-core`, create accounts, issue tickets, or save preferences. Connect the documented API contracts before using the UI with real service data. The role switch is a preview control, not authentication or authorization.
 
+The retrospective PL6/PL7 artifacts for this existing preview are in [`.ai/sdd/specs/frontend-preview/`](.ai/sdd/specs/frontend-preview/requirements.md).
+
 ## Code scaffolding
 
 Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
