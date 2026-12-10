@@ -33,13 +33,15 @@ The SPA talks to **`metro-core` over HTTP/JSON**. It does not connect to RabbitM
 **Why signals-first:** Aligns with current Angular defaults and the project Angular developer skill guidance; less boilerplate than heavy RxJS-only UI state for new screens.
 
 ### Backend contract
-- Consumes `metro-core` REST APIs under `api/v1/...`
+- Consumes `metro-core` REST APIs under `/api/v1/...` proxied via Nginx (`API_UPSTREAM`, Build Only Once)
+- Proposed `Q-02` boundary (pending team confirmation): `/api/v1/subscriptions*` and `/api/v1/notifications*` proxied by Nginx to `metro-notifications` (`NOTIFICATIONS_UPSTREAM`) so notification downtime degrades only notification screens (`NFR-AV-02`)
 - Auth via JWT (access token; refresh flow as implemented by the API)
 - Treat API `ApiResult`-style payloads and HTTP status codes as the contract; map them to UI states (loading / error / empty / success)
 
-### Packaging (expected)
-- Local: `ng serve` / `ng build`
-- Containerization and CI will follow the project DevOps plan; keep the app buildable as a static SPA served behind a reverse proxy or similar
+### Packaging and deployment
+- Local: `ng serve` / `ng build` or `docker compose up --build -d`
+- Containers: multi-stage `Dockerfile` (Node 24 build -> Nginx 1.27 Alpine) with runtime `envsubst` (`API_UPSTREAM`) and `GET /health` exposing immutable commit SHA (`APP_VERSION`)
+- CI/CD/CDE: `.github/workflows/{ci,cd-dev,cd-prod}.yml` deploying immutable GHCR images to DEI Dev and Prod Ubuntu VMs (`ADR-004`, Blue-Green in Production)
 
 ## Versions (majors — this repo)
 

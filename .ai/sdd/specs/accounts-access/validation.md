@@ -1,33 +1,37 @@
-# Validation — `accounts-access` and VM CI/CD Baseline (`metro-web`, PL7)
+# Validation — `accounts-access`
 
 - **Feature folder:** `.ai/sdd/specs/accounts-access/`
-- **Date:** 2026-11-24
+- **Last updated:** 2026-11-29
 
-## Scope and Traceability
+## Scope and traceability
 
-| Requirement / Constraint | Task | Code Location | Verification | Final Result |
+Selected complete scenario(s): Baseline infrastructure/steering alignment (`WEB-ACC-T01`, `WEB-ACC-T02`) verified; Angular authentication UI scenarios `WEB-ACC-S1` through `WEB-ACC-S4` (`WEB-ACC-T03..T06`) not yet implemented; `WEB-ACC-T07` unblocked 2026-12-03 (`Q-ACC-01` accepted).
+
+| Requirement / scenario | Task | Code location | Test identifier | Final result |
 | --- | --- | --- | --- | :---: |
 | `FR-ACC-02`, `CON-PRC-04` | `WEB-ACC-T01` | `.ai/steering/conventions.md`, `docs/adr/ADR-003*` | Steering & ADR inspection (`Passenger`/`Staff` only) | **Pass** |
-| `CON-DEP-01`, `CON-DEP-02`, `CON-CI-02`, `ADR-004` | `WEB-ACC-T02` | `Dockerfile`, `nginx.conf`, `docker-compose.{dev,prod}.yml`, `.github/workflows/{ci,cd-dev,cd-prod}.yml` | Build, Vitest, Prettier, strict `tsc`, `docker compose config`, zero GitHub Pages grep | **Pass** |
-| `FR-ACC-01`, `FR-ACC-02`, `NFR-SEC-02` (Angular UI) | `WEB-ACC-T03`, `WEB-ACC-T04` | `src/app/auth/` (not yet created) | Vitest unit tests + Playwright E2E | **Not run (pending implementation)** |
+| `CON-DEP-01..02`, `CON-CI-02`, `NFR-OBS-01` | `WEB-ACC-T02` | `Dockerfile`, `nginx.conf`, `docker-compose.{dev,prod}.yml`, `.github/workflows/*` | `npm run build`, `npm run format:check`, `npx tsc --noEmit`, workflow audit | **Pass** |
+| `FR-ACC-01`, `NFR-SEC-01` (`WEB-ACC-S1`) | `WEB-ACC-T03`, `WEB-ACC-T04`, `WEB-ACC-T05` | Not implemented yet (`src/app/auth/`) | `WEB_ACC_S1_RegisterMinimalAndHandle409` (planned) | **Not run** |
+| `FR-ACC-02`, `NFR-SEC-02` (`WEB-ACC-S2`, `WEB-ACC-S3`) | `WEB-ACC-T03`, `WEB-ACC-T05`, `WEB-ACC-T06` | Not implemented yet (`src/app/auth/`) | `WEB_ACC_S2_StaffRoleGuard`, `WEB_ACC_S3_LoginErrorHandling` (planned) | **Not run** |
+| `FR-ACC-02`, `FR-ACC-03` (`WEB-ACC-S4`) | `WEB-ACC-T03`, `WEB-ACC-T04` | Not implemented yet (`src/app/auth/auth.interceptor.ts`) | `WEB_ACC_S4_TokenRefreshAndLogoutOnFailure` (planned) | **Not run** |
+| `FR-ACC-02`, `FR-HIS-02` (`Q-ACC-01`) | `WEB-ACC-T07` | Not implemented yet (`src/app/auth/staff-users.page.ts`) | Not implemented yet | **Not run** |
 
-## Execution Evidence
+## Execution evidence
 
-Working directory: `metro-web` repository root (Node 22, Angular 22.2.1).
+Working directory and prerequisites: `metro-web` repository root (Node 24, Angular 22.2.1, Vitest 5).
 
-- **Build:** `npm run build` → `Application bundle generation complete` (`BUILD_EXIT=0`).
-- **Unit tests & coverage:** `npm run test:ci` → `Test Files 1 passed (1), Tests 2 passed (2)`, v8 coverage `100% Stmts / 100% Branch / 100% Funcs / 100% Lines` (`TEST_EXIT=0`).
-- **Formatting:** `npm run format:check` → `All matched files use Prettier code style!` (`FMT_EXIT=0`).
-- **Type check:** `npx tsc --noEmit -p tsconfig.app.json` → exit code `0`.
-- **Docker Compose validation:** `docker compose -f docker-compose.{yml,dev.yml,prod.yml} config -q` → all exit code `0`.
-- **GitHub Pages removal check:** grep for `github-pages|deploy-pages|configure-pages|github.io` outside ADR/prompt history → **0 matches**.
+- Initial command (2026-11-24 baseline): Legacy `metro-web` steering used `client`/`master` and CI deployed to GitHub Pages; Angular UI still contains starter `App` shell only (`src/app/app.ts`).
+  Result: Steering/ADR/Docker/Nginx baseline remediated (`WEB-ACC-T01`, `WEB-ACC-T02`); no `src/app/auth/` module exists yet.
+- Final command(s) (recorded 2026-11-24 and re-verified on `feature/sdd-specifications-and-fixes` 2026-11-29):
+  - `npm run build`, `npm run format:check`, `npx tsc --noEmit -p tsconfig.app.json`, and `npm run test:ci` (starter `src/app/app.spec.ts`: 2/2 tests).
+  Result: Baseline Angular build/format/typecheck healthy; feature auth tests `WEB-ACC-T03..T06` remain **Not run** until implementation starts.
 
-## AI Assistance and Human Decisions
+## AI assistance and human decisions
 
-- **Tool/model:** Antigravity agent following `.ai/prompts/03-roles-vm-cicd-artifacts-alignment.md`.
-- **Human decisions:** Removed GitHub Pages deployment completely in favor of DEI Virtual Machines (`ADR-004`), baked `APP_VERSION` into Nginx `GET /health` JSON, and switched `/api/` upstream configuration to runtime `envsubst` to enforce Build Only Once (`T03`).
+- Tool/model and representative instruction(s): Antigravity (`Gemini 2.5 Pro`) aligned `accounts-access` SDD artifacts with `metro-core`, hardened `nginx.conf` timeout (`5s`), and added `.status` gate.
+- Human review and significant decision(s): Pending human team sign-off on `WEB-ACC-D1` (in-memory token storage) and `Q-ACC-01` (user deactivation vs deletion).
+- Artifact refinements, if any: Added `FR-ACC-03`, `NFR-SEC-01`, `WEB-ACC-S4`, and `WEB-ACC-T07` (`Blocked`).
 
-## Limitations and Reflection
+## Limitations and reflection
 
-- Angular authentication UI screens (`WEB-ACC-T03`, `WEB-ACC-T04`) are specified in PL6 (`requirements.md`, `design.md`, `tasks.md`, `review.md`) and ready for TDD implementation in the next sprint.
-- Runtime Docker container smoke test requires starting Docker Desktop locally or deploying to the DEI Development VM once provisioned.
+- Only starter `App` shell tests exist in `src/app/app.spec.ts`; full auth UI screens and Playwright E2E (`WEB-ACC-T03..T06`) await team sign-off and TDD implementation.

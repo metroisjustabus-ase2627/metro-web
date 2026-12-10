@@ -1,5 +1,5 @@
 # Reproducible Production VM deployment using exact immutable commit SHA from GHCR (CON-DEP-01, CON-DEP-02, CON-CI-02).
-# Never rebuild on the Production VM (Build Only Once — T03).
+# Never rebuild on the Production VM (Build Only Once).
 # Usage on Prod VM:
 #   IMAGE_TAG=<commit-sha> docker compose -f docker-compose.prod.yml --env-file .env.prod pull
 #   IMAGE_TAG=<commit-sha> docker compose -f docker-compose.prod.yml --env-file .env.prod up -d

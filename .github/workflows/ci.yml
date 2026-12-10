@@ -1,5 +1,5 @@
 # Continuous Integration (CI) — Metro Web
-# Responsibility (T03): build Angular SPA, run unit tests with coverage, verify quality & security,
+# Responsibility: build Angular SPA, run unit tests with coverage, verify quality & security,
 # and package ONE immutable Nginx Docker artifact tagged with the commit SHA (Build Only Once).
 # GitHub Pages deployment was removed (ADR-004): deployment runs on DEI VMs via cd-dev.yml and cd-prod.yml.
 # Requirements: CON-CI-01, CON-CI-02, CON-DEP-01, CON-DEP-05.
@@ -187,11 +187,13 @@ jobs:
 
       - name: Artifact summary
         if: github.event_name != 'pull_request'
+        env:
+          IMAGE_TAGS: ${{ steps.meta.outputs.tags }}
         run: |
           {
             echo "### Published immutable CI artifact"
             echo
             echo '```'
-            echo "${{ steps.meta.outputs.tags }}"
+            printf '%s\n' "$IMAGE_TAGS"
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"

@@ -1,11 +1,13 @@
 # AI usage summary
 
-Generated 2026-12-09T15:05:56.240Z from `.ai/logs/sessions/`. Do not edit by hand: run `node .ai/logs/tools/report.mjs`.
+Generated 2026-11-24T12:11:31.288Z from `.ai/logs/sessions/`. Do not edit by hand: run `node .ai/logs/tools/report.mjs`.
 
 ## Overview
 
 | Metric | Value |
 |---|---|
+| Sessions | 2 |
+| Prompts | 2 |
 | Sessions | 2 |
 | Prompts | 2 |
 | Avg prompts per session (iterations) | 1.0 |
@@ -20,6 +22,7 @@ Generated 2026-12-09T15:05:56.240Z from `.ai/logs/sessions/`. Do not edit by han
 
 | Member | Prompts |
 |---|---|
+| pepeeemv | 1 |
 | ImaJellyfis | 1 |
 | TitanGamer179 | 1 |
 
@@ -27,6 +30,7 @@ Generated 2026-12-09T15:05:56.240Z from `.ai/logs/sessions/`. Do not edit by han
 
 | Tool | Prompts |
 |---|---|
+| antigravity | 2 |
 | copilot | 1 |
 | antigravity | 1 |
 
@@ -34,13 +38,13 @@ Generated 2026-12-09T15:05:56.240Z from `.ai/logs/sessions/`. Do not edit by han
 
 | Model | Prompts |
 |---|---|
-| — | 1 |
-| antigravity-agent | 1 |
+| antigravity-agent | 2 |
 
 ### Phase
 
 | Phase | Prompts |
 |---|---|
+| spec | 1 |
 | code | 1 |
 | ci | 1 |
 
@@ -48,6 +52,9 @@ Generated 2026-12-09T15:05:56.240Z from `.ai/logs/sessions/`. Do not edit by han
 
 | Requirement / task ref | Mentions |
 |---|---|
+| CON-PRC-02 | 4 |
+| CON-PRC-04 | 4 |
+| CON-PRC-03 | 2 |
 | FR-ACC-02 | 2 |
 | CON-CI-01 | 2 |
 | CON-CI-02 | 2 |
@@ -70,5 +77,6 @@ Generated 2026-12-09T15:05:56.240Z from `.ai/logs/sessions/`. Do not edit by han
 
 | Day | Prompts |
 |---|---|
+| 2026-12-04 | 1 |
 | 2026-12-09 | 1 |
 | 2026-11-24 | 1 |
