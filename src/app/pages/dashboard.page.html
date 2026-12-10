@@ -1,0 +1,141 @@
+<section class="page-heading">
+  <div>
+    <div class="eyebrow">
+      <span class="eyebrow-mark"></span> {{ today | date: 'EEEE, d MMMM y' | uppercase }}
+    </div>
+    <h1>Metro service today<span class="heading-period">.</span></h1>
+    <p class="page-subtitle">Live network and service information from Metro Core.</p>
+  </div>
+  <a class="button button-dark" routerLink="/network"
+    >Explore the network <span aria-hidden="true">↗</span></a
+  >
+</section>
+
+@if (error()) {
+  <p class="preview-notice" role="alert">{{ error() }}</p>
+}
+
+<section class="welcome-banner" aria-label="Service status">
+  <div class="banner-copy">
+    <span class="banner-kicker">YOUR CITY, IN MOTION</span>
+    <h2>Every route leads somewhere good.</h2>
+    <p>Check today's schedules and service changes directly from Metro Core.</p>
+    <a class="banner-link" routerLink="/network"
+      >Find your next trip <span aria-hidden="true">→</span></a
+    >
+  </div>
+  <div class="route-art" aria-hidden="true">
+    <div class="route-orbit orbit-one"></div>
+    <div class="route-orbit orbit-two"></div>
+    <div class="route-path"></div>
+    <span class="route-stop stop-one"></span> <span class="route-stop stop-two"></span
+    ><span class="route-stop stop-three"></span> <span class="route-bus">M</span
+    ><span class="route-number">BUS</span>
+  </div>
+  <div class="banner-note"><span></span> LIVE SERVICE DATA</div>
+</section>
+
+<section class="stat-grid" aria-label="Network summary">
+  <article class="stat-card">
+    <div class="stat-label">ACTIVE LINES <span class="stat-symbol">↗</span></div>
+    <div class="stat-value">{{ lines().length }}</div>
+    <div class="stat-foot"><span class="status-chip chip-green">From Metro Core</span></div>
+  </article>
+  <article class="stat-card">
+    <div class="stat-label">ACTIVE DISRUPTIONS <span class="stat-symbol">!</span></div>
+    <div class="stat-value">{{ disruptions().length }}</div>
+    <div class="stat-foot"><span class="status-chip chip-orange">Current notices</span></div>
+  </article>
+  <article class="stat-card">
+    <div class="stat-label">UPCOMING DEPARTURES <span class="stat-symbol">⌁</span></div>
+    <div class="stat-value">{{ departures().length }}</div>
+    <div class="stat-foot">
+      <span>{{ today | date: 'shortDate' }}</span>
+    </div>
+  </article>
+</section>
+
+<section class="content-grid">
+  <article class="panel departures-panel">
+    <div class="panel-heading">
+      <div>
+        <div class="eyebrow">ON YOUR WAY</div>
+        <h2>Upcoming departures</h2>
+      </div>
+      <a class="text-link" routerLink="/network"
+        >View timetable <span aria-hidden="true">→</span></a
+      >
+    </div>
+    @if (loading()) {
+      <p class="loading-state" role="status">Loading departures…</p>
+    } @else {
+      <div class="departure-list">
+        @for (departure of departures(); track departure.lineCode + departure.departureTime) {
+          <div class="departure-row">
+            <span class="route-pill route-blue">{{ departure.lineCode }}</span>
+            <div class="departure-route">
+              <strong>{{ departure.stopName }}</strong
+              ><small>Line {{ departure.lineName }}</small>
+            </div>
+            <div class="departure-time">
+              <strong>{{ departure.departureTime }}</strong
+              ><small>{{ departure.occupancyLevel }} occupancy</small>
+            </div>
+          </div>
+        } @empty {
+          <div class="empty-state">
+            <strong>No upcoming departures found</strong
+            ><small>Check another date in the network timetable.</small>
+          </div>
+        }
+      </div>
+    }
+    <div class="panel-footnote">
+      <span class="small-live-dot"></span> Schedule data from Metro Core
+    </div>
+  </article>
+
+  <article class="panel alert-panel">
+    <div class="panel-heading">
+      <div>
+        <div class="eyebrow">GOOD TO KNOW</div>
+        <h2>Service updates</h2>
+      </div>
+      <span class="count-badge">{{ disruptions().length }}</span>
+    </div>
+    <div class="alert-list">
+      @for (disruption of disruptions(); track disruption.id) {
+        <div class="alert-item">
+          <span class="alert-icon alert-icon-orange">!</span>
+          <div>
+            <div class="alert-title-row">
+              <strong>{{ disruption.type }} · {{ disruption.scope }}</strong>
+            </div>
+            <p>{{ disruption.description }}</p>
+            <a routerLink="/network">View network <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      } @empty {
+        <div class="empty-state">
+          <strong>No active service updates</strong
+          ><small>There are no current disruption notices.</small>
+        </div>
+      }
+    </div>
+    <a class="all-updates" routerLink="/network">View network <span aria-hidden="true">→</span></a>
+  </article>
+</section>
+
+<section class="bottom-row">
+  <article class="tip-card">
+    <span class="tip-icon">✳</span>
+    <div>
+      <strong>Stay informed about your journey.</strong>
+      <p>Sign in to manage subscriptions and notification preferences.</p>
+    </div>
+    <a routerLink="/updates" aria-label="Manage your updates">→</a>
+  </article>
+  <div class="preview-footnote">
+    Route map artwork is illustrative. Schedules and notices are loaded from Metro Core.
+  </div>
+</section>

@@ -1,0 +1,169 @@
+<section class="page-heading">
+  <div>
+    <div class="eyebrow"><span class="eyebrow-mark"></span> GETTING AROUND</div>
+    <h1>Network & trips</h1>
+    <p class="page-subtitle">Find a line, check the timetable, and see what's changing.</p>
+  </div>
+  <div class="service-pill"><span></span> Live network</div>
+</section>
+
+<section class="search-panel">
+  <label class="search-field">
+    <span class="search-icon" aria-hidden="true">⌕</span>
+    <span class="visually-hidden">Search lines and stops</span>
+    <input
+      type="search"
+      placeholder="Search a line, stop or destination"
+      [value]="query()"
+      (input)="updateQuery($event)"
+    />
+  </label>
+  <label class="date-field">
+    <span class="field-label">TRAVEL DATE</span>
+    <input type="date" [value]="date()" (change)="updateDate($event)" />
+  </label>
+</section>
+
+@if (error()) {
+  <p class="preview-notice" role="alert">{{ error() }}</p>
+}
+
+<section class="network-grid">
+  <article class="panel line-list-panel">
+    <div class="panel-heading">
+      <div>
+        <div class="eyebrow">CITY ROUTES</div>
+        <h2>
+          Choose a line <span class="result-count">{{ filteredLines().length }}</span>
+        </h2>
+      </div>
+    </div>
+
+    @if (loadingLines()) {
+      <p class="loading-state" role="status">Loading network…</p>
+    } @else {
+      <div class="line-list">
+        @for (line of filteredLines(); track line.id) {
+          <button
+            class="line-option"
+            [class.selected]="selectedLine()?.id === line.id"
+            type="button"
+            (click)="selectLine(line.id)"
+          >
+            <span class="route-pill route-blue">{{ line.code }}</span>
+            <span class="line-copy">
+              <strong>{{ line.name }}</strong>
+              <small>
+                {{ line.stops[0]?.name || 'No stops' }}
+                @if (line.stops.length > 1) {
+                  <span aria-hidden="true">→</span> {{ line.stops[line.stops.length - 1]?.name }}
+                }
+              </small>
+            </span>
+            <span class="line-chevron" aria-hidden="true">›</span>
+          </button>
+        } @empty {
+          <div class="empty-state">
+            <span>⌕</span><strong>No matching routes</strong>
+            <small>Try a line number or stop name.</small>
+          </div>
+        }
+      </div>
+    }
+    <div class="list-note">Network information provided by Metro Core.</div>
+  </article>
+
+  <article class="panel trip-panel">
+    @if (selectedLine(); as line) {
+      <div class="trip-topline">
+        <div class="trip-route-title">
+          <span class="route-pill route-blue">{{ line.code }}</span>
+          <div>
+            <h2>{{ line.name }}</h2>
+            <p>
+              {{ line.stops[0]?.name || 'No stops' }}
+              @if (line.stops.length > 1) {
+                to {{ line.stops[line.stops.length - 1].name }}
+              }
+            </p>
+          </div>
+        </div>
+        <span class="service-pill"
+          ><span></span> {{ line.isActive ? 'Operating' : 'Inactive' }}</span
+        >
+      </div>
+
+      <div class="trip-meta">
+        <span><b>↔</b> {{ line.stops.length }} stops</span>
+        @if (selectedTrip(); as trip) {
+          <span><b>◉</b> {{ trip.occupancyLevel }} occupancy</span>
+          <label class="trip-picker">
+            <b>TRIP</b>
+            <select [value]="trip.tripTemplateId" (change)="selectTrip($event)">
+              @for (item of trips(); track item.tripTemplateId) {
+                <option [value]="item.tripTemplateId">
+                  {{ item.stopTimes[0]?.scheduledTime || 'Scheduled trip' }}
+                </option>
+              }
+            </select>
+          </label>
+        }
+      </div>
+
+      @if (loadingTrips()) {
+        <p class="loading-state" role="status">Loading trips…</p>
+      } @else if (selectedTrip(); as trip) {
+        @if (trip.isCancelled) {
+          <div class="disruption-note"><strong>This trip is cancelled.</strong></div>
+        }
+        @for (disruption of trip.activeDisruptions; track disruption.id) {
+          <div class="disruption-note">
+            <span class="disruption-mark">!</span>
+            <div>
+              <strong>{{ disruption.type }} · {{ disruption.scope }}</strong>
+              <p>{{ disruption.description }}</p>
+            </div>
+            @if (disruption.delayMinutes) {
+              <span class="note-age">+{{ disruption.delayMinutes }}m</span>
+            }
+          </div>
+        }
+        <div class="stop-list-heading"><span>STOP</span><span>EXPECTED</span></div>
+        <div class="stop-list">
+          @for (stop of trip.stopTimes; track stop.stopId; let first = $first; let last = $last) {
+            <div class="stop-row" [class.first-stop]="first" [class.last-stop]="last">
+              <span class="stop-marker"><span></span></span>
+              <span class="stop-name">
+                {{ stop.stopName }}
+                @if (stop.isSkipped) {
+                  <small>SKIPPED</small>
+                } @else if (first) {
+                  <small>BOARDING STOP</small>
+                }
+              </span>
+              <time>{{ stop.expectedTime }}</time>
+            </div>
+          }
+        </div>
+      } @else {
+        <div class="empty-state">
+          <strong>No scheduled trips for this date</strong>
+          <small>Try another travel date.</small>
+        </div>
+      }
+    } @else if (!loadingLines()) {
+      <div class="empty-state"><strong>Select a line to view its schedule.</strong></div>
+    }
+  </article>
+</section>
+
+<section class="map-placeholder" aria-label="Map preview">
+  <div class="map-grid"></div>
+  <div class="map-label map-label-one">BAIXA</div>
+  <div class="map-label map-label-two">GRAÇA</div>
+  <div class="map-label map-label-three">ALFAMA</div>
+  <div class="map-river"></div>
+  <div class="map-route"></div>
+  <span class="map-pin pin-one">28E</span><span class="map-pin pin-two">15E</span>
+  <div class="map-caption"><strong>Lisbon network</strong><small>Map illustration</small></div>
+</section>

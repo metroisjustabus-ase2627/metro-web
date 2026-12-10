@@ -1,0 +1,123 @@
+<section class="page-heading">
+  <div>
+    <div class="eyebrow"><span class="eyebrow-mark"></span> YOUR PASSENGER SPACE</div>
+    <h1>Tickets & passes</h1>
+    <p class="page-subtitle">Your journeys, all in one place.</p>
+  </div>
+</section>
+
+@if (error()) {
+  <p class="preview-notice" role="alert">{{ error() }}</p>
+}
+@if (notice()) {
+  <p class="preview-notice" role="status">{{ notice() }}</p>
+}
+
+<section class="ticket-summary">
+  <article class="summary-card">
+    <span class="summary-icon">▤</span>
+    <div>
+      <small>ACTIVE TICKETS</small><strong>{{ activeTickets() }}</strong>
+    </div>
+  </article>
+  <article class="summary-card">
+    <span class="summary-icon summary-icon-green">↗</span>
+    <div>
+      <small>JOURNEYS LEFT</small><strong>{{ remainingJourneys() }}</strong>
+    </div>
+  </article>
+  <article class="summary-card">
+    <span class="summary-icon summary-icon-blue">◷</span>
+    <div>
+      <small>TICKET TYPES ON SALE</small><strong>{{ ticketTypes().length }}</strong>
+    </div>
+  </article>
+</section>
+
+<section class="ticket-layout">
+  <article class="panel wallet-panel">
+    <div class="panel-heading">
+      <div>
+        <div class="eyebrow">MY WALLET</div>
+        <h2>Your tickets</h2>
+      </div>
+      <span class="wallet-count">{{ tickets().length }} tickets</span>
+    </div>
+
+    @if (loading()) {
+      <p class="loading-state" role="status">Loading your tickets…</p>
+    } @else {
+      <div class="ticket-live-list">
+        @for (ticket of tickets(); track ticket.id) {
+          <article class="ticket-live-card">
+            <div>
+              <span class="ticket-label">{{ ticket.state }}</span>
+              <h3>{{ ticket.typeName }}</h3>
+              <p>{{ ticket.conditionsOfUse }}</p>
+            </div>
+            <div class="ticket-live-meta">
+              <strong>€ {{ ticket.price | number: '1.2-2' }}</strong>
+              <span>
+                @if (ticket.remainingJourneys === null) {
+                  Unlimited journeys
+                } @else {
+                  {{ ticket.remainingJourneys }} journeys remaining
+                }
+              </span>
+              @if (ticket.expiresAtUtc) {
+                <span>Expires {{ ticket.expiresAtUtc | date: 'mediumDate' }}</span>
+              }
+            </div>
+          </article>
+        } @empty {
+          <div class="empty-state">
+            <strong>No tickets yet</strong>
+            <small>Available ticket types appear on the right.</small>
+          </div>
+        }
+      </div>
+    }
+    <div class="panel-footnote">Tickets are loaded from your Metro account.</div>
+  </article>
+
+  <aside class="offers-column">
+    <article class="panel offers-panel">
+      <div class="panel-heading">
+        <div>
+          <div class="eyebrow">AVAILABLE PRODUCTS</div>
+          <h2>Ticket types on sale</h2>
+        </div>
+      </div>
+      <p class="offers-intro">Select a ticket type to purchase securely through Metro.</p>
+      @for (type of ticketTypes(); track type.id) {
+        <div class="offer-row">
+          <span class="offer-icon offer-blue">↗</span>
+          <div class="offer-copy">
+            <strong>{{ type.name }}</strong>
+            <small>
+              {{ validityText(type.validityDurationMinutes) }}
+              @if (type.permittedJourneys !== null) {
+                · {{ type.permittedJourneys }} journeys
+              } @else {
+                · Unlimited journeys
+              }
+            </small>
+          </div>
+          <strong class="offer-price">€ {{ type.price | number: '1.2-2' }}</strong>
+          <button
+            class="button button-outline"
+            type="button"
+            [disabled]="!!purchasingId()"
+            (click)="purchase(type)"
+          >
+            {{ purchasingId() === type.id ? 'Purchasing…' : 'Buy' }}
+          </button>
+        </div>
+      } @empty {
+        @if (!loading()) {
+          <div class="empty-state"><strong>No ticket types are on sale.</strong></div>
+        }
+      }
+    </article>
+  </aside>
+</section>

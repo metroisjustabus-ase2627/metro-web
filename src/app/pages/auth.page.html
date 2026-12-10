@@ -1,0 +1,97 @@
+<section class="auth-layout">
+  <div class="auth-story">
+    <a class="brand" routerLink="/" aria-label="Metro home"
+      ><span class="brand-mark">M</span><strong>metro</strong></a
+    >
+    <div class="story-content">
+      <span class="story-kicker">YOUR CITY, IN MOTION</span>
+      <h1>A better way to get there.</h1>
+      <p>Keep your journeys, tickets, and the updates that matter close at hand.</p>
+    </div>
+    <div class="story-route" aria-hidden="true">
+      <span>28E</span><i></i><i></i><i></i
+      ><small>Praça do Comércio&nbsp; → &nbsp;Martim Moniz</small>
+    </div>
+    <span class="story-footnote">METROISJUSTABUS · SECURE ACCOUNT ACCESS</span>
+  </div>
+
+  <div class="auth-form-side">
+    <a class="back-link" routerLink="/">← <span>Back to network</span></a>
+    <div class="auth-form-wrap">
+      <div class="eyebrow">{{ mode() === 'register' ? 'JOIN YOUR CITY' : 'WELCOME BACK' }}</div>
+      <h2>{{ mode() === 'register' ? 'Create your account' : 'Sign in to Metro' }}</h2>
+      <p class="form-intro">
+        {{
+          mode() === 'register'
+            ? 'Your next trip is just around the corner.'
+            : 'Pick up right where your journey left off.'
+        }}
+      </p>
+
+      @if (notice()) {
+        <p class="form-notice" role="status">{{ notice() }}</p>
+      }
+
+      <form (ngSubmit)="onSubmit()" #authForm="ngForm">
+        @if (mode() === 'register') {
+          <label class="form-field">
+            <span>Display name <small>OPTIONAL</small></span>
+            <input
+              type="text"
+              name="displayName"
+              autocomplete="name"
+              placeholder="How should we call you?"
+              [(ngModel)]="displayName"
+            />
+          </label>
+        }
+        <label class="form-field">
+          <span>Email address</span>
+          <input
+            type="email"
+            name="email"
+            autocomplete="email"
+            placeholder="you@example.com"
+            required
+            [(ngModel)]="email"
+          />
+        </label>
+        <label class="form-field">
+          <span>Password</span>
+          <input
+            type="password"
+            name="password"
+            [autocomplete]="mode() === 'register' ? 'new-password' : 'current-password'"
+            placeholder="Enter your password"
+            required
+            [(ngModel)]="password"
+          />
+        </label>
+        @if (mode() === 'login') {
+          <div class="form-options">
+            <span>Secure account session</span>
+            <button
+              type="button"
+              class="forgot-link"
+              (click)="notice.set('Password recovery is not available in the web interface yet.')"
+            >
+              Forgot password?
+            </button>
+          </div>
+        }
+        <button class="submit-button" type="submit" [disabled]="authForm.invalid || submitting()">
+          {{ submitting() ? 'Connecting…' : mode() === 'register' ? 'Create account' : 'Sign in' }}
+          <span aria-hidden="true">→</span>
+        </button>
+      </form>
+
+      <p class="switch-auth">
+        {{ mode() === 'register' ? 'Already have an account?' : 'New to Metro?' }}
+        <a [routerLink]="mode() === 'register' ? '/login' : '/register'">{{
+          mode() === 'register' ? 'Sign in' : 'Create an account'
+        }}</a>
+      </p>
+      <p class="preview-footnote">Your account is managed securely by Metro services.</p>
+    </div>
+  </div>
+</section>

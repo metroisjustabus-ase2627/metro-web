@@ -24,6 +24,7 @@ FROM nginx:1.27-alpine AS final
 ARG APP_VERSION=dev
 ENV APP_VERSION=${APP_VERSION}
 ENV API_UPSTREAM=http://api:8080
+ENV NOTIFICATIONS_UPSTREAM=http://notifications:8081
 
 # Install curl for healthcheck (NFR-OBS-01, CON-CI-04)
 RUN apk add --no-cache curl
