@@ -30,6 +30,9 @@ export class MetroApi {
     return this.data(
       this.http.post<ApiEnvelope<LoginTokens>>('/api/v1/login', { email, password }),
     );
+    return this.data(
+      this.http.post<ApiEnvelope<LoginTokens>>('/api/v1/login', { email, password }),
+    );
   }
 
   register(name: string, email: string, password: string): Observable<{ id: string }> {
