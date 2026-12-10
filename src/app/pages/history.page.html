@@ -6,14 +6,22 @@
   </div>
 </section>
 
-@if (error()) { <p class="preview-notice" role="alert">{{ error() }}</p> }
+@if (error()) {
+  <p class="preview-notice" role="alert">{{ error() }}</p>
+}
 
 <section class="panel activity-panel">
   <div class="activity-header">
-    <div><div class="eyebrow">SERVICE ACTIVITY</div><h2>Validation history</h2></div>
-    <label class="period-control"><span>PERIOD</span>
+    <div>
+      <div class="eyebrow">SERVICE ACTIVITY</div>
+      <h2>Validation history</h2>
+    </div>
+    <label class="period-control"
+      ><span>PERIOD</span>
       <select [value]="period()" (change)="setPeriod($event)">
-        <option>Today</option><option>Last 7 days</option><option>Last 30 days</option>
+        <option>Today</option>
+        <option>Last 7 days</option>
+        <option>Last 30 days</option>
       </select>
     </label>
   </div>
@@ -21,14 +29,32 @@
     <p class="loading-state" role="status">Loading report…</p>
   } @else if (report(); as result) {
     <section class="report-stats">
-      <article><span class="report-icon">↗</span><div><small>ACCEPTED</small><strong>{{ result.acceptedCount | number }}</strong></div></article>
-      <article><span class="report-icon report-orange">!</span><div><small>REJECTED</small><strong>{{ result.rejectedCount | number }}</strong></div></article>
-      <article><span class="report-icon report-green">◉</span><div><small>TOTAL ATTEMPTS</small><strong>{{ result.totalAttempts | number }}</strong></div></article>
+      <article>
+        <span class="report-icon">↗</span>
+        <div>
+          <small>ACCEPTED</small><strong>{{ result.acceptedCount | number }}</strong>
+        </div>
+      </article>
+      <article>
+        <span class="report-icon report-orange">!</span>
+        <div>
+          <small>REJECTED</small><strong>{{ result.rejectedCount | number }}</strong>
+        </div>
+      </article>
+      <article>
+        <span class="report-icon report-green">◉</span>
+        <div>
+          <small>TOTAL ATTEMPTS</small><strong>{{ result.totalAttempts | number }}</strong>
+        </div>
+      </article>
     </section>
     <div class="history-reasons">
       <h3>Rejected by reason</h3>
       @for (item of rejectionReasons(); track item.reason) {
-        <div class="history-reason"><span>{{ item.reason }}</span><strong>{{ item.count }}</strong></div>
+        <div class="history-reason">
+          <span>{{ item.reason }}</span
+          ><strong>{{ item.count }}</strong>
+        </div>
       } @empty {
         <p>No rejected validations in this period.</p>
       }
@@ -40,20 +66,42 @@
 
 <section class="panel history-panel">
   <div class="activity-header">
-    <div><div class="eyebrow">RECENT RECORDS</div><h2>Disruption history</h2></div>
+    <div>
+      <div class="eyebrow">RECENT RECORDS</div>
+      <h2>Disruption history</h2>
+    </div>
   </div>
   <div class="table-scroll">
     <table>
-      <thead><tr><th>STARTED</th><th>TYPE</th><th>SCOPE</th><th>DESCRIPTION</th><th>STATUS</th></tr></thead>
+      <thead>
+        <tr>
+          <th>STARTED</th>
+          <th>TYPE</th>
+          <th>SCOPE</th>
+          <th>DESCRIPTION</th>
+          <th>STATUS</th>
+        </tr>
+      </thead>
       <tbody>
         @for (disruption of disruptions(); track disruption.id) {
-          <tr><td>{{ disruption.startsAtUtc | date: 'short' }}</td><td>{{ disruption.type }}</td>
-            <td>{{ disruption.scope }}</td><td>{{ disruption.description }}</td><td>{{ disruption.status }}</td></tr>
+          <tr>
+            <td>{{ disruption.startsAtUtc | date: 'short' }}</td>
+            <td>{{ disruption.type }}</td>
+            <td>{{ disruption.scope }}</td>
+            <td>{{ disruption.description }}</td>
+            <td>{{ disruption.status }}</td>
+          </tr>
         } @empty {
-          @if (!loading()) { <tr><td colspan="5">No disruptions found for this period.</td></tr> }
+          @if (!loading()) {
+            <tr>
+              <td colspan="5">No disruptions found for this period.</td>
+            </tr>
+          }
         }
       </tbody>
     </table>
   </div>
-  <div class="table-footer">Reports are loaded from Metro Core. Export is not available in this API connection.</div>
+  <div class="table-footer">
+    Reports are loaded from Metro Core. Export is not available in this API connection.
+  </div>
 </section>

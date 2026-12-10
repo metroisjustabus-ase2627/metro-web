@@ -33,7 +33,9 @@
     <div class="panel-heading">
       <div>
         <div class="eyebrow">CITY ROUTES</div>
-        <h2>Choose a line <span class="result-count">{{ filteredLines().length }}</span></h2>
+        <h2>
+          Choose a line <span class="result-count">{{ filteredLines().length }}</span>
+        </h2>
       </div>
     </div>
 
@@ -86,7 +88,9 @@
             </p>
           </div>
         </div>
-        <span class="service-pill"><span></span> {{ line.isActive ? 'Operating' : 'Inactive' }}</span>
+        <span class="service-pill"
+          ><span></span> {{ line.isActive ? 'Operating' : 'Inactive' }}</span
+        >
       </div>
 
       <div class="trip-meta">
@@ -115,7 +119,10 @@
         @for (disruption of trip.activeDisruptions; track disruption.id) {
           <div class="disruption-note">
             <span class="disruption-mark">!</span>
-            <div><strong>{{ disruption.type }} · {{ disruption.scope }}</strong><p>{{ disruption.description }}</p></div>
+            <div>
+              <strong>{{ disruption.type }} · {{ disruption.scope }}</strong>
+              <p>{{ disruption.description }}</p>
+            </div>
             @if (disruption.delayMinutes) {
               <span class="note-age">+{{ disruption.delayMinutes }}m</span>
             }
@@ -128,8 +135,11 @@
               <span class="stop-marker"><span></span></span>
               <span class="stop-name">
                 {{ stop.stopName }}
-                @if (stop.isSkipped) { <small>SKIPPED</small> }
-                @else if (first) { <small>BOARDING STOP</small> }
+                @if (stop.isSkipped) {
+                  <small>SKIPPED</small>
+                } @else if (first) {
+                  <small>BOARDING STOP</small>
+                }
               </span>
               <time>{{ stop.expectedTime }}</time>
             </div>

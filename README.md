@@ -23,7 +23,7 @@ The Angular app connects to Metro Core for:
 
 Metro Core's API should be available at `http://localhost:8080` and its notifications service at `http://localhost:8081` when using `ng serve`. The development proxy in `proxy.conf.json` forwards requests to both services, so the browser uses same-origin `/api/...` URLs. Start Metro Core and its dependencies first, then start this app with `npm start`; open `http://localhost:4200/`.
 
-For the Nginx container, set `API_UPSTREAM` and `NOTIFICATIONS_UPSTREAM` to the reachable Metro Core and notifications service URLs. The dev compose defaults target the host ports `8080` and `8081`. The production web port defaults to `8082` to avoid colliding with Metro Core's default notifications port `8081`; override `WEB_HOST_PORT` if needed.
+For the Nginx container, set `API_UPSTREAM` and `NOTIFICATIONS_UPSTREAM` to the reachable Metro Core and notifications service URLs. The compose defaults target the host ports `8080` (Metro Core API, behind the Blue-Green proxy in Prod) and `8090` (notifications service). The production web port defaults to `80` (`PROD_WEB_PORT` in the CDE workflow); ports `8081`/`8082` are the Prod API Blue/Green slots and must not be used.
 
 The login access token stays in memory and is cleared on sign-out or an API `401`; reload the page to sign in again. The backend remains responsible for authorization. Staff screens currently read live data; creating and editing operational records, password recovery, and a few preview-only panels are not yet wired to API mutations.
 

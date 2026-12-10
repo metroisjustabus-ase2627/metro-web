@@ -80,13 +80,7 @@
           </div>
         }
         <button class="submit-button" type="submit" [disabled]="authForm.invalid || submitting()">
-          {{
-            submitting()
-              ? 'Connecting…'
-              : mode() === 'register'
-                ? 'Create account'
-                : 'Sign in'
-          }}
+          {{ submitting() ? 'Connecting…' : mode() === 'register' ? 'Create account' : 'Sign in' }}
           <span aria-hidden="true">→</span>
         </button>
       </form>

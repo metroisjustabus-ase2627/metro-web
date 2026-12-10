@@ -58,9 +58,7 @@ export class DashboardPage {
       return;
     }
 
-    forkJoin(
-      availableLines.map((line) => this.api.lineTrips(line.id, localDate())),
-    ).subscribe({
+    forkJoin(availableLines.map((line) => this.api.lineTrips(line.id, localDate()))).subscribe({
       next: (tripsByLine: ScheduledTrip[][]) => {
         const departures = tripsByLine
           .flat()

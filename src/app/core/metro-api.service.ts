@@ -23,7 +23,9 @@ export class MetroApi {
   private readonly http = inject(HttpClient);
 
   login(email: string, password: string): Observable<LoginTokens> {
-    return this.data(this.http.post<ApiEnvelope<LoginTokens>>('/api/v1/login', { email, password }));
+    return this.data(
+      this.http.post<ApiEnvelope<LoginTokens>>('/api/v1/login', { email, password }),
+    );
   }
 
   register(name: string, email: string, password: string): Observable<{ id: string }> {
@@ -58,16 +60,12 @@ export class MetroApi {
   }
 
   activeDisruptions(): Observable<ActiveDisruption[]> {
-    return this.data(
-      this.http.get<ApiEnvelope<ActiveDisruption[]>>('/api/v1/disruptions/active'),
-    );
+    return this.data(this.http.get<ApiEnvelope<ActiveDisruption[]>>('/api/v1/disruptions/active'));
   }
 
   ticketTypes(includeWithdrawn = false): Observable<TicketType[]> {
     const query = includeWithdrawn ? '?includeWithdrawn=true' : '';
-    return this.data(
-      this.http.get<ApiEnvelope<TicketType[]>>(`/api/v1/ticket-types${query}`),
-    );
+    return this.data(this.http.get<ApiEnvelope<TicketType[]>>(`/api/v1/ticket-types${query}`));
   }
 
   myTickets(): Observable<Ticket[]> {
