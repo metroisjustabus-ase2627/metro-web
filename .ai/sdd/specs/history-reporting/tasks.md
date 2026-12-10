@@ -3,6 +3,15 @@
 - **Feature folder:** `.ai/sdd/specs/history-reporting/`
 - **Traces to:** `FR-HIS-01`, `FR-HIS-02`, `FR-HIS-03`, `NFR-DATA-01`, `NFR-SEC-02`
 
+## Current integration status — 2026-12-10
+
+| Current path | Evidence | State / remaining work |
+| --- | --- | --- |
+| `WEB-API-T06` | `src/app/pages/history.page.ts`, `src/app/core/metro-api.service.ts` | Validation reports and paginated disruption history are wired. Ticket/notification history views and detailed filter/persistence scenarios are incomplete or unverified. |
+| Verification | `src/app/pages/history.page.ts` | Shared build, TypeScript, format, and unit checks pass; there is no dedicated history-page test or live browser/backend verification. |
+
+The detailed tasks below describe the original module-specific acceptance plan. Their `Pending` values refer to those exact scenario tests and components, not absence of the shared-app integration above.
+
 | Task ID | Description | Requirement(s) / Scenario(s) | Area / Files | Depends On | Verifiable Completion Condition | Status |
 | --- | --- | --- | --- | --- | --- | :---: |
 | `WEB-HIS-T01` | Write failing Vitest tests for `ValidationReportTab` filters (`WEB-HIS-S1`), inverted date validation & `roleGuard('Staff')` (`WEB-HIS-S2`), and tabbed disruption/ticket/degraded notification history (`WEB-HIS-S3`) before UI code (TDD Red baseline) | `FR-HIS-01..03`, `NFR-SEC-02`, `WEB-HIS-S1..S3` | `src/app/ops/history/*.spec.ts` | Team sign-off on specification | Tests fail against missing `src/app/ops/history/` module; baseline recorded in `validation.md` | Pending |

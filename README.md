@@ -77,13 +77,7 @@ ng test
 
 ## Running end-to-end tests
 
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+No end-to-end test runner is currently configured in `angular.json`; `ng e2e` is not available until a runner is added and configured.
 
 ## Additional Resources
 

@@ -3,6 +3,15 @@
 - **Feature folder:** `.ai/sdd/specs/accounts-access/`
 - **Traces to:** `FR-ACC-01`, `FR-ACC-02`, `FR-ACC-03`, `NFR-SEC-01`, `NFR-SEC-02`, `ADR-003`, `ADR-004`
 
+## Current integration status — 2026-12-10
+
+| Current path | Evidence | State / remaining work |
+| --- | --- | --- |
+| `WEB-API-T02` | `src/app/core/auth-session.ts`, `auth.interceptor.ts`, `auth.guards.ts`, `src/app/pages/auth.page.ts` | Registration, login, current-user lookup, logout, in-memory session, and route guards are wired. Session refresh after reload and staff user management are not implemented. |
+| Verification | `src/app/core/auth-session.spec.ts`, `src/app/app.spec.ts` | Automated suite passes; live browser/backend authentication and end-to-end authorization remain unverified. |
+
+The detailed tasks below describe the original module-specific acceptance plan. Their `Pending` values refer to those exact scenario tests and components, not absence of the shared-app integration above.
+
 | Task ID | Description | Requirement(s) / Scenario(s) | Area / Files | Depends On | Verifiable Completion Condition | Status |
 | --- | --- | --- | --- | --- | --- | :---: |
 | `WEB-ACC-T01` | Align steering conventions and `ADR-003` to canonical `Passenger`/`Staff` roles | `FR-ACC-02`, `CON-PRC-04` | `.ai/steering/conventions.md`, `docs/adr/ADR-003*` | — | 0 legacy `master`/`client` role strings in steering/docs | Done |

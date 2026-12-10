@@ -1,0 +1,10 @@
+feature: frontend-preview
+phase: partial-implementation-and-validation
+requirements: approved
+design: approved
+tasks: implemented-with-deferred-work
+review: current-review-not-recorded
+validation: build-tests-format-typecheck-passed-browser-check-deferred-to-user
+blocking_questions: browser-and-live-backend-verification-pending
+updated: 2026-12-10
+notes: See tasks.md and validation.md. Staff mutation forms and API contract tests are present. Capacity editing, password recovery, live browser flows, and deployment-environment verification remain outstanding.

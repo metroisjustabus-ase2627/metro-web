@@ -1,10 +1,10 @@
 feature: ticket-validation-occupancy
-phase: ready-for-implementation
+phase: partial-implementation-and-validation
 requirements: approved
 design: approved
-tasks: ready
+tasks: partially-implemented
 review: human-signed-off-2026-12-03
-validation: baseline-not-run
-blocking_questions: none
-updated: 2026-12-04
-notes: Team sign-off 2026-12-03: all open decisions accepted as proposed (.ai/sdd/decision-log.md). No blocked tasks. Next step: write the failing tests (TDD baseline) listed first in tasks.md, record them in validation.md, then implement.
+validation: selected-api-contract-tests-build-format-typecheck-passed-live-e2e-pending
+blocking_questions: live-backend-verification-pending
+updated: 2026-12-10
+notes: Staff ticket validation and occupancy read views are integrated. Only selected validation payloads and form rendering are covered by automated tests; full acceptance and live behavior remain unverified. See frontend-preview/tasks.md and validation.md.

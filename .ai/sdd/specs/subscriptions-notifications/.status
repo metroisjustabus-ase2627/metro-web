@@ -1,10 +1,10 @@
 feature: subscriptions-notifications
-phase: ready-for-implementation
+phase: partial-implementation-and-validation
 requirements: approved
 design: approved
-tasks: ready
+tasks: partially-implemented
 review: human-signed-off-2026-12-03
-validation: baseline-not-run
-blocking_questions: none
-updated: 2026-12-04
-notes: Team sign-off 2026-12-03: all open decisions accepted as proposed (.ai/sdd/decision-log.md). No blocked tasks. Next step: write the failing tests (TDD baseline) listed first in tasks.md, record them in validation.md, then implement.
+validation: source-and-unit-checks-passed-live-outage-e2e-pending
+blocking_questions: live-notifications-verification-pending
+updated: 2026-12-10
+notes: Line/stop subscriptions, preference updates, removal, notification listing, and read-state actions are integrated. Scheduled-trip subscriptions and degraded-mode outage/recovery tests remain unverified. See frontend-preview/tasks.md and validation.md.

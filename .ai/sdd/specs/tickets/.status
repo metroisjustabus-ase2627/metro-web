@@ -1,10 +1,10 @@
 feature: tickets
-phase: ready-for-implementation
+phase: partial-implementation-and-validation
 requirements: approved
 design: approved
-tasks: ready
+tasks: partially-implemented
 review: human-signed-off-2026-12-03
-validation: baseline-not-run
-blocking_questions: none
-updated: 2026-12-04
-notes: Team sign-off 2026-12-03: all open decisions accepted as proposed (.ai/sdd/decision-log.md). No blocked tasks. Next step: write the failing tests (TDD baseline) listed first in tasks.md, record them in validation.md, then implement.
+validation: api-contract-tests-build-format-typecheck-passed-live-browser-e2e-pending
+blocking_questions: live-backend-verification-pending
+updated: 2026-12-10
+notes: Passenger ticket types, wallet, and idempotent acquisition are integrated; Staff can create ticket types. Ticket type edit/withdraw and live checkout verification remain outstanding. See frontend-preview/tasks.md and validation.md.

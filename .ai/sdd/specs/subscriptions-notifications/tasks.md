@@ -3,6 +3,15 @@
 - **Feature folder:** `.ai/sdd/specs/subscriptions-notifications/`
 - **Traces to:** `FR-SUB-01..06`, `FR-ACC-03`, `NFR-AV-01..02`, `NFR-REL-02..03`, `NFR-CON-01`, `NFR-PERF-02`, `CON-ARC-01..05`
 
+## Current integration status — 2026-12-10
+
+| Current path | Evidence | State / remaining work |
+| --- | --- | --- |
+| `WEB-API-T05` | `src/app/pages/updates.page.ts`, `src/app/core/metro-api.service.ts`, `nginx.conf` | Line/stop subscriptions, preference updates, removal, notification listing, and read-state actions are wired. Scheduled-trip subscriptions and isolated outage/recovery behavior are not fully verified. |
+| Verification | `src/app/core/metro-api.service.spec.ts` | Shared suite passes; live Notifications service and degraded-mode E2E are not verified. |
+
+The detailed tasks below describe the original module-specific acceptance plan. Their `Pending` values refer to those exact scenario tests and components, not absence of the shared-app integration above.
+
 | Task ID | Description | Requirement(s) / Scenario(s) | Area / Files | Depends On | Verifiable Completion Condition | Status |
 | --- | --- | --- | --- | --- | --- | :---: |
 | `WEB-SUB-T01` | Write failing Vitest tests for `SubscriptionsPage` (`WEB-SUB-S1`), `NotificationsInboxPage` newest-first & mark-read (`WEB-SUB-S2`), and `503` degraded-mode isolation (`WEB-SUB-S3`) before UI code (TDD Red baseline) | `FR-SUB-01..05`, `FR-ACC-03`, `NFR-AV-02`, `WEB-SUB-S1..S3` | `src/app/notifications/*.spec.ts` | Team sign-off on specification | Tests fail against missing `src/app/notifications/` module; baseline recorded in `validation.md` | Pending |
