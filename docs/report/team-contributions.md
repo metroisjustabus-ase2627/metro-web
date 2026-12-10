@@ -1,17 +1,17 @@
 # Team Contributions — Metro Web
 
 > **Purpose:** Verified contribution summary for the final report across `metro-web`.
-> **Attribution note:** Backed by dated session records in `.ai/logs/sessions/` and the reconciled `.ai/logs/summary.md` (`2026-12-10`: 4 sessions, 8 prompts, 8 reviews).
+> **Attribution note:** Backed by dated session records in `.ai/logs/sessions/`, the reconciled `.ai/logs/summary.md` (`2026-12-10`, `cbd4a9f`: 4 sessions, 8 prompts, 11 reviews, 100 min, 7 defects), and `docs/evidence/ci-metrics-metro-web-2026-12-10.md` (39 runs).
 
-- **Daniel Ribeiro (`TitanGamer179`) — Deployment architecture and delivery constraints**
+- **Daniel Ribeiro (`TitanGamer179`) — Deployment architecture and delivery constraints** *(estimated total project effort: ~70 h)*
   - Recorded work on removing GitHub Pages deployment in favor of an immutable Nginx container image.
   - Updated the Dev and production VM delivery model, canonical Passenger/Staff roles, architecture decision records, and accounts-access SDD materials.
   - Recorded verification across build, unit tests, Prettier, TypeScript, and Compose configurations.
 
-- **Filippo Nicotra (`Philipnick`) — SDD and delivery-process review**
-  - Reviewed SDD alignment against course and review feedback and updated specification/status artifacts.
-  - Recorded work on VM deployment workflows, a VM setup runbook, and pipeline-metrics export using run data.
-  - The session record notes that work requiring a .NET runtime was not executed in that environment.
+- **Filippo Nicotra (`Philipnick`) — SDD, delivery-process review, and Prod ops**
+  - Reviewed SDD alignment against review feedback and updated specification/status artifacts.
+  - Fixed Prettier formatting across 13 files, restored 5 s Nginx proxy timeouts, aligned Dev/Prod VM `.env` `NOTIFICATIONS_UPSTREAM` to `:8090`, merged PR #2/#3/#4 into `main` (`df94cd9`), and archived the 39-run pipeline metrics export (`docs/evidence/ci-metrics-metro-web-2026-12-10.md`).
+  - Recorded work on VM deployment workflows and VM setup runbook.
 
 - **Pepe (`pepeeemv`) — Traceability and cross-repository SDD consistency**
   - Verified shared requirements, decision-log, and metrics-plan copies across Metro Core and Metro Web.

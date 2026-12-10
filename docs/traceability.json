@@ -1584,7 +1584,8 @@
       ],
       "code": [
         ".github/workflows/cd-dev.yml",
-        ".github/workflows/cd-prod.yml"
+        ".github/workflows/cd-prod.yml",
+        "docs/evidence/ci-metrics-metro-web-2026-12-10.md"
       ],
       "tests": [],
       "status": "implemented-health-sha-gate-and-rollback-scripted"
@@ -1656,7 +1657,8 @@
         ".ai/logs/tools/ai-log.mjs",
         ".ai/logs/tools/review.mjs",
         ".ai/logs/tools/report.mjs",
-        ".ai/logs/summary.md"
+        ".ai/logs/summary.md",
+        "docs/evidence/ci-metrics-metro-web-2026-12-10.md"
       ],
       "tests": [],
       "status": "implemented-ai-logs-and-reconciled-summary"

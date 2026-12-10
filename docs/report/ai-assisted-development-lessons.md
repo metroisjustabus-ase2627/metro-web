@@ -13,15 +13,15 @@ The generated summary currently reports:
 | Prompts | 8 |
 | Average prompts per session | 2.0 |
 | Files edited by agents (events) | 47 |
-| Human reviews recorded | 8 |
-| Accepted / modified / rejected | 63% / 38% / 0% |
-| Human review/fix time | 60 minutes |
-| Defects found in AI output | 5 |
+| Human reviews recorded | 11 |
+| Accepted / modified / rejected | 73% / 27% / 0% |
+| Human review/fix time | 100 minutes |
+| Defects found in AI output | 7 |
 | Input / cached / output tokens | 0 / 0 / 0 |
 
 ### Data quality note (reconciled 2026-12-10)
 
-`.ai/logs/summary.md` was regenerated cleanly via `node .ai/logs/tools/report.mjs` on **2026-12-10**, removing earlier duplicate merge rows and reconciling all four sessions across all four contributors (`Philipnick` 4, `ImaJellyfis` 2, `pepeeemv` 1, `TitanGamer179` 1). Token counts remain `0` because Antigravity/Copilot manual JSONL entries do not include raw token telemetry.
+`.ai/logs/summary.md` was regenerated cleanly via `node .ai/logs/tools/report.mjs` on **2026-12-10** (`cbd4a9f`, including Filippo's Dec 10 reviews after PR #4 `df94cd9` merged), reconciling all four sessions across all four contributors (`Philipnick` 4, `ImaJellyfis` 2, `pepeeemv` 1, `TitanGamer179` 1). Token counts remain `0` because Antigravity/Copilot manual JSONL entries do not include raw token telemetry. Pipeline metrics are archived in `docs/evidence/ci-metrics-metro-web-2026-12-10.md` (39 runs: CI 87%, CD-Dev 100%).
 
 ## 2. Documented Issues and Verification
 
@@ -30,10 +30,10 @@ The generated summary currently reports:
 | Incorrect cascade-delete behavior in validation work (`FR-VAL-01`) | Human review identified the relationship behavior as wrong; it was corrected and covered with a test. | Session review record marks the output modified and records one defect. Fixed in the recorded work. |
 | Component stylesheet exceeded Angular's 8 kB error budget | The first production build failed because `network.page.scss` exceeded the limit by 31 bytes. Styling was reduced rather than raising the configured budget; the subsequent build passed. | Session tool record; later builds passed with non-failing stylesheet budget warnings. |
 | Brittle Staff-form test interaction | A synthetic DOM form-input test did not reliably update Angular `ngModel`. The brittle test was removed in favor of API payload contract tests; the final suite passed. | 2026-12-10 session record: 5 test files, 10 tests passed. |
-| Dependency audit findings | `npm ci` reported one low and one high audit finding during the UI-preview work. They were not investigated or fixed as part of that task. | Session validation record; remains an explicit follow-up, not a resolved finding. |
+| Dependency audit findings | Live `npm audit` on `main` (`cbd4a9f`) reports 3 dev/transitive advisories (1 low, `css-what` moderate, `vite` 8.3.0-8.3.2 high; non-blocking for `--omit=dev` CI). | `vite 8.3.8` override prepared in `ed614f0` on `feature/front-end`; remains open on `main`. |
 | End-to-end confidence gap | Unit, build, format, and type checks passed, but no live browser walkthrough or frontend-to-backend smoke test was recorded. | Session validation records; live integration remains unverified. |
 
-The summary reports **five defects found**, but does not identify all five individually. The table above includes only issues that can be tied to available session evidence; it does not infer the remaining items.
+The summary reports **seven defects found** across 11 human reviews (including the Dec 10 Prettier/proxy and VM `.env` upstream fixes logged in `cbd4a9f`). The table above lists the documented web issues tied directly to session records.
 
 ## 3. Case Study — Fixing the Build Without Weakening the Budget
 
@@ -43,6 +43,6 @@ The first production build failed because a component stylesheet exceeded the ex
 
 ## 4. Verification and Critical Reflection
 
-The recorded workflow combines human review with automated checks. The reconciled summary reports 8 reviews (63% accepted, 38% modified) across 4 sessions and 60 minutes of review/fix time, and the session records show a review finding corrected with a test. Later implementation records show successful production builds, formatting checks, TypeScript checking, and a 10-test CI suite (28.54% v8 line coverage). These checks do not replace a live browser and backend integration test, which remains outstanding.
+The recorded workflow combines human review with automated checks. The reconciled summary (`cbd4a9f`) reports 11 reviews (73% accepted, 27% modified, 0% rejected) across 4 sessions, 100 minutes of review/fix time, and 7 defects found. Automated checks on `main` (`df94cd9` / `cbd4a9f`) show passing production builds, Prettier formatting checks, strict TypeScript checking, and a 10-test Vitest CI suite (28.54% v8 line coverage), alongside 39 recorded pipeline runs in `docs/evidence/ci-metrics-metro-web-2026-12-10.md` (CI 87%, CD-Dev 100%). These checks do not replace a live browser and backend integration test, which remains outstanding.
 
 > **Critical reflection:** AI assistance accelerated Metro Web UI and Staff-action implementation, API contract scaffolding, deployment configuration updates, and documentation. It also produced work that required human correction: a cascade-delete rule was fixed and tested, a stylesheet-budget failure needed a source-level reduction, and a brittle form test was replaced with contract-focused coverage. Dependency audit findings (3 dev/transitive advisories: `css-what` moderate + `vite` high, not blocking production `--omit=dev` CI) and live end-to-end verification remain explicit follow-ups. This evidence supports a simple conclusion: AI-generated work is a starting point, not proof of correctness; human review, targeted regression tests, build/type checks, and integration verification remain necessary.

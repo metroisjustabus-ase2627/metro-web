@@ -6,17 +6,17 @@
 
 ## 1. Summary of Recorded Outcomes
 
-The reconciled usage summary (`2026-12-10`, regenerated via `node .ai/logs/tools/report.mjs`) reports 4 sessions, 8 prompts, 5 defects found in AI output, 8 human reviews, 63% accepted decisions, 38% modified decisions, and 60 minutes of review/fix time. The incidents below are limited to items identifiable in the session records; test limitations and unresolved audit findings are listed separately rather than counted as confirmed product defects.
+The reconciled usage summary (`2026-12-10`, `cbd4a9f`, regenerated via `node .ai/logs/tools/report.mjs`) reports 4 sessions, 8 prompts, 7 defects found in AI output, 11 human reviews, 73% accepted decisions, 27% modified decisions, and 100 minutes of review/fix time. The incidents below are limited to items identifiable in the session records; test limitations and unresolved audit findings are listed separately rather than counted as confirmed product defects.
 
 | ID | Category | Finding | Detection and resolution | Status |
 | --- | --- | --- | --- | :---: |
 | **WEB-AI-01** | Data integrity (`FR-VAL-01`) | A reviewed change used an incorrect cascade-delete behavior. | Human review caught the relationship behavior; it was corrected and a regression test was added. | Fixed |
 | **WEB-AI-02** | Build / stylesheet budget | The first production build exceeded the 8 kB component-style error budget by 31 bytes in `network.page.scss`. | Reduced illustrative map styling instead of raising the budget; subsequent production build passed. | Fixed |
 | **WEB-AI-03** | Test reliability | A synthetic form-input test did not reliably update Angular `ngModel`. | Removed the brittle UI test and added API payload contract coverage; final CI test run passed 10 tests across five files. | Replaced with focused tests |
-| **WEB-AI-04** | Dependency hygiene | `npm ci` reported two audit findings: one low and one high. | Findings were recorded but not investigated or fixed in the UI-preview task. | Open follow-up |
+| **WEB-AI-04** | Dependency hygiene | Live `npm audit` on `main` (`cbd4a9f`) reports 3 dev/transitive advisories: 1 low, 1 moderate (`css-what`), and 1 high (`vite` 8.3.0-8.3.2 via `@angular/build`; non-blocking for `--omit=dev` CI). | `vite 8.3.8` override prepared in `ed614f0` on `feature/front-end`; not yet merged to `main`. | Open follow-up |
 | **WEB-AI-05** | Verification completeness | No live browser walkthrough or frontend-to-backend smoke test was recorded. | Build, tests, formatter, and TypeScript checks passed, but they do not prove deployed proxy routing or end-to-end staff flows. | Open verification gap |
 
-`WEB-AI-03` and `WEB-AI-05` are process/test-quality findings, not confirmed production defects. The five-defect aggregate in the summary must not be interpreted as five separately described bugs.
+`WEB-AI-03` and `WEB-AI-05` are process/test-quality findings, not confirmed production defects. Two additional Dec 10 defects (Prettier/proxy fixes in `7da13d7` and VM `.env` `NOTIFICATIONS_UPSTREAM` alignment in `cbd4a9f`) bring the reconciled review log total to 7 defects across 11 reviews.
 
 ## 2. Detailed Case Studies
 
@@ -44,8 +44,8 @@ The reconciled usage summary (`2026-12-10`, regenerated via `node .ai/logs/tools
 - The recorded checks include successful production builds, `npm run test:ci`, Prettier, and strict TypeScript checking.
 - The later Staff implementation passed 10 tests across five files; the production build emitted non-failing component stylesheet-budget warnings.
 - The browser and live Metro Core/Notifications integration were not smoke-tested. Runtime environment overrides and host-port routing should be verified in the target deployment environment.
-- The two npm audit findings remain uninvestigated. Re-run the audit, identify affected packages and dependency paths, and record an explicit disposition.
-- The AI usage summary has now been regenerated cleanly (`2026-12-10`, `4 sessions, 8 prompts, 8 reviews, 5 defects`), removing earlier duplicate merge rows.
+- Live `npm audit` on `main` (`cbd4a9f`) reports 3 dev/transitive advisories (1 low, `css-what` moderate, `vite` high); a `vite 8.3.8` override is staged on `feature/front-end` (`ed614f0`).
+- The AI usage summary has now been regenerated cleanly (`2026-12-10`, `cbd4a9f`: `4 sessions, 8 prompts, 11 reviews, 100 min, 7 defects`), alongside the 39-run pipeline metrics export (`docs/evidence/ci-metrics-metro-web-2026-12-10.md`).
 
 ## 4. Ready-to-Paste Critical Reflection
 
