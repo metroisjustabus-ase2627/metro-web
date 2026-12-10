@@ -150,6 +150,124 @@ h1 {
   color: #856d3b;
   font-size: 10px;
 }
+.success-notice {
+  padding: 10px 12px;
+  margin: -4px 0 12px;
+  border: 1px solid #d5e5ce;
+  border-radius: 8px;
+  background: #f0f7ec;
+  color: #426b38;
+  font-size: 10px;
+}
+.action-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding-top: 16px;
+}
+.action-card {
+  display: grid;
+  gap: 11px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #fcfcfa;
+}
+.wide-card {
+  margin-top: 16px;
+}
+.action-card h3 {
+  margin: 0;
+  color: var(--ink-900);
+  font-size: 12px;
+}
+.action-card label {
+  display: grid;
+  min-width: 0;
+  gap: 5px;
+  color: var(--ink-700);
+  font-size: 9px;
+  font-weight: 650;
+}
+.action-card input,
+.action-card select,
+.action-card textarea {
+  width: 100%;
+  min-height: 34px;
+  padding: 7px 9px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ink-800);
+  font: inherit;
+  font-size: 10px;
+}
+.action-card select[multiple] {
+  min-height: 80px;
+}
+.action-card textarea {
+  resize: vertical;
+}
+.form-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.stop-times {
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+}
+.form-hint {
+  margin: 0;
+  color: var(--ink-500);
+  font-size: 9px;
+}
+.ordered-stops {
+  display: grid;
+  gap: 6px;
+  padding-left: 25px;
+  margin: 0;
+  color: var(--ink-700);
+  font-size: 9px;
+}
+.ordered-stops li {
+  padding-left: 2px;
+}
+.stop-order-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 5px;
+}
+.action-card button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+.validation-result {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px 14px;
+  margin-top: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fcfcfa;
+  color: var(--ink-700);
+  font-size: 9px;
+}
+.validation-result strong {
+  padding: 4px 6px;
+  border-radius: 5px;
+}
+.validation-result .status-good {
+  background: var(--green-100);
+  color: var(--green-700);
+}
+.validation-result .status-warn {
+  background: var(--orange-100);
+  color: var(--orange-700);
+}
 .operations-panel {
   min-width: 0;
   padding: 18px;
@@ -387,5 +505,9 @@ td strong {
   }
   .operations-panel {
     padding: 13px;
+  }
+  .action-grid,
+  .form-fields {
+    grid-template-columns: 1fr;
   }
 }

@@ -54,7 +54,7 @@ jobs:
         if: vars.PROD_RUNNER != ''
         env:
           PROD_APP_DIR: ${{ vars.PROD_APP_DIR || '/opt/metro-web' }}
-          WEB_HOST_PORT: ${{ vars.PROD_WEB_PORT || '8081' }}
+          WEB_HOST_PORT: ${{ vars.PROD_WEB_PORT || '80' }}
           GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GHCR_USER: ${{ github.actor }}
         run: |
@@ -107,7 +107,7 @@ jobs:
           SSH_USER: ${{ vars.PROD_SSH_USER }}
           SSH_HOST: ${{ vars.PROD_SSH_HOST }}
           PROD_APP_DIR: ${{ vars.PROD_APP_DIR || '/opt/metro-web' }}
-          WEB_HOST_PORT: ${{ vars.PROD_WEB_PORT || '8081' }}
+          WEB_HOST_PORT: ${{ vars.PROD_WEB_PORT || '80' }}
           GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GHCR_USER: ${{ github.actor }}
         run: |

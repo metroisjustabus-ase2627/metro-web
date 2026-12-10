@@ -1,0 +1,10 @@
+feature: frontend-preview
+phase: implementation-and-validation
+requirements: approved
+design: approved
+tasks: done-ui-and-unit-tests
+review: reviewed
+validation: unit-build-format-tsc-passed-browser-e2e-pending
+owner: ImaJellyfis (Part C)
+updated: 2026-12-10
+notes: Passenger and Staff Angular 22 flows wired to metro-core and Metro.Notifications APIs (41a5431). Verified locally: Prettier pass, strict tsc pass, production ng build pass, Vitest 5 files / 10 tests pass (28.54% line coverage). Live browser E2E walkthrough against deployed Dev/Prod remains follow-up.

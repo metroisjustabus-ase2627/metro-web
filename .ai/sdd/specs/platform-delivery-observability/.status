@@ -2,9 +2,8 @@ feature: platform-delivery-observability
 phase: implementation-and-validation
 requirements: approved
 design: approved
-tasks: in-progress
-review: human-signed-off-2026-12-03
-validation: partial
-blocking_questions: none (DEI VMs provisioning external dependency)
-updated: 2026-12-04
-notes: Team sign-off 2026-12-03: all open decisions accepted as proposed. WEB-PLT-T01..03 done in repo; WEB-PLT-T04..07 pending DEI VMs, Blue-Green Nginx switch, Playwright E2E, correlation/timeout interceptors.
+tasks: done-ci-compose-nginx-prod-deploy-pending
+review: reviewed
+validation: ci-build-10-vitest-prettier-tsc-passed
+updated: 2026-12-10
+notes: CI/CD-Dev/CDE-Prod workflows, Nginx 5s timeouts (NFR-REL-01), /health SHA endpoint, Prod port 80 and notifications upstream :8090 defaults fixed (7da13d7, d3bdb2b). Live Prod VM release of final SHA pending Filippo promotion (2026-12-10).

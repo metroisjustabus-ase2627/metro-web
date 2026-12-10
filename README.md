@@ -25,7 +25,7 @@ Metro Core's API should be available at `http://localhost:8080` and its notifica
 
 For the Nginx container, set `API_UPSTREAM` and `NOTIFICATIONS_UPSTREAM` to the reachable Metro Core and notifications service URLs. The compose defaults target the host ports `8080` (Metro Core API, behind the Blue-Green proxy in Prod) and `8090` (notifications service). The production web port defaults to `80` (`PROD_WEB_PORT` in the CDE workflow); ports `8081`/`8082` are the Prod API Blue/Green slots and must not be used.
 
-The login access token stays in memory and is cleared on sign-out or an API `401`; reload the page to sign in again. The backend remains responsible for authorization. Staff screens currently read live data; creating and editing operational records, password recovery, and a few preview-only panels are not yet wired to API mutations.
+The login access token stays in memory and is cleared on sign-out or an API `401`; reload the page to sign in again. The backend remains responsible for authorization. Staff can create stops, lines, schedules, ticket types, and disruptions, close disruptions, and submit simulated ticket validations. Staff capacity editing and password recovery are not wired to API actions; map artwork remains illustrative.
 
 The UI/API integration and current limitations are recorded in [`.ai/sdd/specs/frontend-preview/`](.ai/sdd/specs/frontend-preview/requirements.md).
 
