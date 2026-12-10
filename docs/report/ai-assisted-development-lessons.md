@@ -9,19 +9,19 @@ The generated summary currently reports:
 
 | Metric | Reported value |
 | --- | ---: |
-| Sessions | 2 |
-| Prompts | 2 |
-| Average prompts per session | 1.0 |
-| Files edited by agents (events) | 29 |
-| Human reviews recorded | 7 |
-| Accepted / modified / rejected | 57% / 43% / 0% |
-| Human review/fix time | 50 minutes |
+| Sessions | 4 |
+| Prompts | 8 |
+| Average prompts per session | 2.0 |
+| Files edited by agents (events) | 47 |
+| Human reviews recorded | 8 |
+| Accepted / modified / rejected | 63% / 38% / 0% |
+| Human review/fix time | 60 minutes |
 | Defects found in AI output | 5 |
 | Input / cached / output tokens | 0 / 0 / 0 |
 
-### Data quality limitation
+### Data quality note (reconciled 2026-12-10)
 
-The snapshot was generated on **2026-12-09**. Its overview repeats the Sessions and Prompts rows, and its member, phase, requirement, and day breakdowns do not reconcile with the overview totals. Session records also contain work dated **2026-12-10** that is later than the snapshot. Treat the values above as the snapshot's reported figures, not a reconciled project-wide total. Regenerate `.ai/logs/summary.md` with `node .ai/logs/tools/report.mjs` before using its aggregates as final metrics.
+`.ai/logs/summary.md` was regenerated cleanly via `node .ai/logs/tools/report.mjs` on **2026-12-10**, removing earlier duplicate merge rows and reconciling all four sessions across all four contributors (`Philipnick` 4, `ImaJellyfis` 2, `pepeeemv` 1, `TitanGamer179` 1). Token counts remain `0` because Antigravity/Copilot manual JSONL entries do not include raw token telemetry.
 
 ## 2. Documented Issues and Verification
 
@@ -43,6 +43,6 @@ The first production build failed because a component stylesheet exceeded the ex
 
 ## 4. Verification and Critical Reflection
 
-The recorded workflow combines human review with automated checks. The summary reports seven reviews, including modified decisions, and the session records show a review finding corrected with a test. Later implementation records show successful production builds, formatting checks, TypeScript checking, and a 10-test CI suite. These checks do not replace a live browser and backend integration test, which remains outstanding.
+The recorded workflow combines human review with automated checks. The reconciled summary reports 8 reviews (63% accepted, 38% modified) across 4 sessions and 60 minutes of review/fix time, and the session records show a review finding corrected with a test. Later implementation records show successful production builds, formatting checks, TypeScript checking, and a 10-test CI suite (28.54% v8 line coverage). These checks do not replace a live browser and backend integration test, which remains outstanding.
 
-> **Critical reflection:** AI assistance accelerated Metro Web UI and Staff-action implementation, API contract scaffolding, deployment configuration updates, and documentation. It also produced work that required human correction: a cascade-delete rule was fixed and tested, a stylesheet-budget failure needed a source-level reduction, and a brittle form test was replaced with contract-focused coverage. Dependency audit findings and live end-to-end verification remain unresolved. The generated usage summary itself has inconsistent totals and predates later session records, so its figures should not be treated as final until regenerated and reconciled. This evidence supports a simple conclusion: AI-generated work is a starting point, not proof of correctness; human review, targeted regression tests, build/type checks, and integration verification remain necessary.
+> **Critical reflection:** AI assistance accelerated Metro Web UI and Staff-action implementation, API contract scaffolding, deployment configuration updates, and documentation. It also produced work that required human correction: a cascade-delete rule was fixed and tested, a stylesheet-budget failure needed a source-level reduction, and a brittle form test was replaced with contract-focused coverage. Dependency audit findings (3 dev/transitive advisories: `css-what` moderate + `vite` high, not blocking production `--omit=dev` CI) and live end-to-end verification remain explicit follow-ups. This evidence supports a simple conclusion: AI-generated work is a starting point, not proof of correctness; human review, targeted regression tests, build/type checks, and integration verification remain necessary.

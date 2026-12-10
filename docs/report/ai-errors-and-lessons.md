@@ -6,7 +6,7 @@
 
 ## 1. Summary of Recorded Outcomes
 
-The generated usage summary reports five defects found in AI output, seven human reviews, 57% accepted decisions, 43% modified decisions, and 50 minutes of review/fix time. It does not enumerate all five defects. The incidents below are limited to items identifiable in the session records; test limitations and unresolved audit findings are listed separately rather than counted as confirmed product defects.
+The reconciled usage summary (`2026-12-10`, regenerated via `node .ai/logs/tools/report.mjs`) reports 4 sessions, 8 prompts, 5 defects found in AI output, 8 human reviews, 63% accepted decisions, 38% modified decisions, and 60 minutes of review/fix time. The incidents below are limited to items identifiable in the session records; test limitations and unresolved audit findings are listed separately rather than counted as confirmed product defects.
 
 | ID | Category | Finding | Detection and resolution | Status |
 | --- | --- | --- | --- | :---: |
@@ -45,8 +45,8 @@ The generated usage summary reports five defects found in AI output, seven human
 - The later Staff implementation passed 10 tests across five files; the production build emitted non-failing component stylesheet-budget warnings.
 - The browser and live Metro Core/Notifications integration were not smoke-tested. Runtime environment overrides and host-port routing should be verified in the target deployment environment.
 - The two npm audit findings remain uninvestigated. Re-run the audit, identify affected packages and dependency paths, and record an explicit disposition.
-- The AI usage summary is dated **2026-12-09**, contains duplicate overview rows, has breakdowns that do not reconcile with its totals, and predates later session records. Regenerate it before quoting aggregate process metrics.
+- The AI usage summary has now been regenerated cleanly (`2026-12-10`, `4 sessions, 8 prompts, 8 reviews, 5 defects`), removing earlier duplicate merge rows.
 
 ## 4. Ready-to-Paste Critical Reflection
 
-> **Critical reflection on AI-assisted Metro Web development:** AI assistance accelerated the Angular UI, API service contracts, deployment configuration, and documentation. Independent review still caught an incorrect cascade-delete behavior, and the first production build exposed a stylesheet-budget regression that required a source-level fix. A brittle form test was replaced with API contract tests rather than treated as evidence of an API defect. Build, formatting, TypeScript, and unit-test checks passed, but no live browser-to-backend smoke test was recorded, and two npm audit findings remain unresolved. The generated AI-usage summary also contains inconsistent totals and predates later work. These results show that AI output needs human review, regression tests, reproducible build checks, and explicit integration verification before it can be considered complete.
+> **Critical reflection on AI-assisted Metro Web development:** AI assistance accelerated the Angular UI, Staff mutation forms, API service contracts, deployment configuration, and documentation. Independent review still caught an incorrect cascade-delete behavior, and the first production build exposed a stylesheet-budget regression that required a source-level fix. A brittle form test was replaced with API contract tests rather than treated as evidence of an API defect. Build, formatting, TypeScript, and unit-test checks passed (5 files, 10 tests, 28.54% line coverage), while live browser-to-backend smoke testing and dev-dependency `npm audit` remediation remain explicit follow-ups. These results show that AI output needs human review, regression tests, reproducible build checks, and explicit integration verification before it can be considered complete.

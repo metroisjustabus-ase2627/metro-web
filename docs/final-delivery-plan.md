@@ -1,5 +1,7 @@
 # Final Delivery Plan (due December 11)
 
+> **Historical planning snapshot:** Created prior to feature implementation to coordinate the final sprint. Final work split was confirmed as **Part A = Daniel Ribeiro** (Backend + System Design), **Part B = Pepe** (Tests + Requirements/Test Strategy/Traceability), **Part C = João** (`metro-web` Frontend + AI/Agent Process), and **Part D = Filippo Nicotra** (CI/CDE/CD, VMs, Blue-Green, Rollback, Monitoring + Metrics). Current live completion status is tracked in [`docs/traceability.json`](traceability.json) and `metro-core/docs/report/final-report.pdf`.
+
 Work is split across 4 people (A, B, C, D). Each person owns a vertical slice (web + core) and part of the report. Requirement IDs refer to `docs/spec/requirements.md`.
 
 ## Person A: Network, operations and history

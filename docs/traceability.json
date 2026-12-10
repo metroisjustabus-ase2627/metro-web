@@ -2,7 +2,7 @@
   "schemaVersion": "2.0",
   "project": "MetroIsJustABus",
   "repository": "metro-web",
-  "updatedAt": "2026-12-04",
+  "updatedAt": "2026-12-10",
   "specReference": "docs/spec/requirements.md (v2) + Automated_Software_Development_Project_Complete.v1.1.pdf",
   "summary": {
     "totalRequirements": 71,
@@ -29,9 +29,16 @@
         "WEB-NET-T02",
         "WEB-NET-T03"
       ],
-      "code": [],
-      "tests": [],
-      "status": "specified-pl6-approved-pending-tdd"
+      "code": [
+        "src/app/pages/network.page.ts",
+        "src/app/pages/network.page.html",
+        "src/app/core/metro-api.service.ts"
+      ],
+      "tests": [
+        "src/app/pages/network.page.spec.ts",
+        "src/app/app.spec.ts"
+      ],
+      "status": "implemented-ui-wired-unit-and-contract-tested-browser-e2e-pending"
     },
     {
       "requirementId": "FR-NET-02",
@@ -51,9 +58,16 @@
         "WEB-NET-T02",
         "WEB-NET-T03"
       ],
-      "code": [],
-      "tests": [],
-      "status": "specified-pl6-approved-pending-tdd"
+      "code": [
+        "src/app/pages/network.page.ts",
+        "src/app/pages/network.page.html",
+        "src/app/core/metro-api.service.ts"
+      ],
+      "tests": [
+        "src/app/pages/network.page.spec.ts",
+        "src/app/app.spec.ts"
+      ],
+      "status": "implemented-ui-wired-unit-and-contract-tested-browser-e2e-pending"
     },
     {
       "requirementId": "FR-NET-03",
@@ -70,9 +84,16 @@
         "WEB-NET-T02",
         "WEB-NET-T03"
       ],
-      "code": [],
-      "tests": [],
-      "status": "specified-pl6-approved-pending-tdd"
+      "code": [
+        "src/app/pages/network.page.ts",
+        "src/app/pages/network.page.html",
+        "src/app/core/metro-api.service.ts"
+      ],
+      "tests": [
+        "src/app/pages/network.page.spec.ts",
+        "src/app/app.spec.ts"
+      ],
+      "status": "implemented-ui-wired-unit-and-contract-tested-browser-e2e-pending"
     },
     {
       "requirementId": "FR-NET-04",
@@ -90,9 +111,16 @@
         "WEB-DIS-T02",
         "WEB-DIS-T04"
       ],
-      "code": [],
-      "tests": [],
-      "status": "specified-pl6-approved-pending-tdd"
+      "code": [
+        "src/app/pages/network.page.ts",
+        "src/app/pages/network.page.html",
+        "src/app/core/metro-api.service.ts"
+      ],
+      "tests": [
+        "src/app/pages/network.page.spec.ts",
+        "src/app/app.spec.ts"
+      ],
+      "status": "implemented-ui-wired-unit-and-contract-tested-browser-e2e-pending"
     },
     {
       "requirementId": "FR-OPS-01",
@@ -110,9 +138,16 @@
         "WEB-OPS-T02",
         "WEB-OPS-T03"
       ],
-      "code": [],
-      "tests": [],
-      "status": "specified-pl6-approved-pending-tdd"
+      "code": [
+        "src/app/pages/staff.page.ts",
+        "src/app/pages/staff.page.html",
+        "src/app/core/metro-api.service.ts"
+      ],
+      "tests": [
+        "src/app/pages/staff.page.spec.ts",
+        "src/app/core/metro-api.service.spec.ts"
+      ],
+      "status": "implemented-ui-wired-unit-and-contract-tested-browser-e2e-pending"
     },
     {
       "requirementId": "FR-OPS-02",
@@ -130,9 +165,16 @@
         "WEB-OPS-T01",
         "WEB-OPS-T04"
       ],
-      "code": [],
-      "tests": [],
-      "status": "specified-pl6-approved-pending-tdd"
+      "code": [
+        "src/app/pages/staff.page.ts",
+        "src/app/pages/staff.page.html",
+        "src/app/core/metro-api.service.ts"
+      ],
+      "tests": [
+        "src/app/pages/staff.page.spec.ts",
+        "src/app/core/metro-api.service.spec.ts"
+      ],
+      "status": "implemented-ui-wired-unit-and-contract-tested-browser-e2e-pending"
     },
     {
       "requirementId": "FR-OPS-03",
@@ -149,9 +191,16 @@
         "WEB-OPS-T03",
         "WEB-OPS-T04"
       ],
-      "code": [],
-      "tests": [],
-      "status": "specified-pl6-approved-pending-tdd"
+      "code": [
+        "src/app/pages/staff.page.ts",
+        "src/app/pages/staff.page.html",
+        "src/app/core/metro-api.service.ts"
+      ],
+      "tests": [
+        "src/app/pages/staff.page.spec.ts",
+        "src/app/core/metro-api.service.spec.ts"
+      ],
+      "status": "implemented-ui-wired-unit-and-contract-tested-browser-e2e-pending"
     },
     {
       "requirementId": "FR-OPS-04",
@@ -169,9 +218,16 @@
         "WEB-DIS-T03",
         "WEB-DIS-T05"
       ],
-      "code": [],
-      "tests": [],
-      "status": "specified-pl6-approved-pending-tdd"
+      "code": [
+        "src/app/pages/staff.page.ts",
+        "src/app/pages/staff.page.html",
+        "src/app/core/metro-api.service.ts"
+      ],
+      "tests": [
+        "src/app/pages/staff.page.spec.ts",
+        "src/app/core/metro-api.service.spec.ts"
+      ],
+      "status": "implemented-ui-wired-unit-and-contract-tested-browser-e2e-pending"
     },
     {
       "requirementId": "FR-DIS-01",
@@ -190,9 +246,16 @@
         "WEB-DIS-T03",
         "WEB-DIS-T04"
       ],
-      "code": [],
-      "tests": [],
-      "status": "specified-pl6-approved-pending-tdd"
+      "code": [
+        "src/app/pages/staff.page.ts",
+        "src/app/pages/updates.page.ts",
+        "src/app/core/metro-api.service.ts"
+      ],
+      "tests": [
+        "src/app/pages/staff.page.spec.ts",
+        "src/app/core/metro-api.service.spec.ts"
+      ],
+      "status": "implemented-ui-wired-unit-and-contract-tested-browser-e2e-pending"
     },
     {
       "requirementId": "FR-DIS-02",
@@ -210,9 +273,16 @@
         "WEB-DIS-T03",
         "WEB-DIS-T04"
       ],
-      "code": [],
-      "tests": [],
-      "status": "specified-pl6-approved-pending-tdd"
+      "code": [
+        "src/app/pages/staff.page.ts",
+        "src/app/pages/updates.page.ts",
+        "src/app/core/metro-api.service.ts"
+      ],
+      "tests": [
+        "src/app/pages/staff.page.spec.ts",
+        "src/app/core/metro-api.service.spec.ts"
+      ],
+      "status": "implemented-ui-wired-unit-and-contract-tested-browser-e2e-pending"
     },
     {
       "requirementId": "FR-DIS-03",
@@ -228,9 +298,16 @@
         "WEB-DIS-T01",
         "WEB-DIS-T03"
       ],
-      "code": [],
-      "tests": [],
-      "status": "specified-pl6-approved-pending-tdd"
+      "code": [
+        "src/app/pages/staff.page.ts",
+        "src/app/pages/updates.page.ts",
+        "src/app/core/metro-api.service.ts"
+      ],
+      "tests": [
+        "src/app/pages/staff.page.spec.ts",
+        "src/app/core/metro-api.service.spec.ts"
+      ],
+      "status": "implemented-ui-wired-unit-and-contract-tested-browser-e2e-pending"
     },
     {
       "requirementId": "FR-TKT-01",
@@ -248,9 +325,16 @@
         "WEB-TKT-T02",
         "WEB-TKT-T03"
       ],
-      "code": [],
-      "tests": [],
-      "status": "specified-pl6-approved-pending-tdd"
+      "code": [
+        "src/app/pages/tickets.page.ts",
+        "src/app/pages/staff.page.ts",
+        "src/app/core/metro-api.service.ts"
+      ],
+      "tests": [
+        "src/app/core/metro-api.service.spec.ts",
+        "src/app/pages/staff.page.spec.ts"
+      ],
+      "status": "implemented-ui-wired-unit-and-contract-tested-browser-e2e-pending"
     },
     {
       "requirementId": "FR-TKT-02",
@@ -266,9 +350,16 @@
         "WEB-TKT-T02",
         "WEB-TKT-T04"
       ],
-      "code": [],
-      "tests": [],
-      "status": "specified-pl6-approved-pending-tdd"
+      "code": [
+        "src/app/pages/tickets.page.ts",
+        "src/app/pages/staff.page.ts",
+        "src/app/core/metro-api.service.ts"
+      ],
+      "tests": [
+        "src/app/core/metro-api.service.spec.ts",
+        "src/app/pages/staff.page.spec.ts"
+      ],
+      "status": "implemented-ui-wired-unit-and-contract-tested-browser-e2e-pending"
     },
     {
       "requirementId": "FR-TKT-03",
@@ -285,9 +376,16 @@
         "WEB-TKT-T01",
         "WEB-TKT-T04"
       ],
-      "code": [],
-      "tests": [],
-      "status": "specified-pl6-approved-pending-tdd"
+      "code": [
+        "src/app/pages/tickets.page.ts",
+        "src/app/pages/staff.page.ts",
+        "src/app/core/metro-api.service.ts"
+      ],
+      "tests": [
+        "src/app/core/metro-api.service.spec.ts",
+        "src/app/pages/staff.page.spec.ts"
+      ],
+      "status": "implemented-ui-wired-unit-and-contract-tested-browser-e2e-pending"
     },
     {
       "requirementId": "FR-TKT-04",
@@ -304,9 +402,16 @@
         "WEB-TKT-T02",
         "WEB-TKT-T04"
       ],
-      "code": [],
-      "tests": [],
-      "status": "specified-pl6-approved-pending-tdd"
+      "code": [
+        "src/app/pages/tickets.page.ts",
+        "src/app/pages/staff.page.ts",
+        "src/app/core/metro-api.service.ts"
+      ],
+      "tests": [
+        "src/app/core/metro-api.service.spec.ts",
+        "src/app/pages/staff.page.spec.ts"
+      ],
+      "status": "implemented-ui-wired-unit-and-contract-tested-browser-e2e-pending"
     },
     {
       "requirementId": "FR-TKT-05",
@@ -323,9 +428,16 @@
         "WEB-TKT-T05",
         "WEB-TKT-T06"
       ],
-      "code": [],
-      "tests": [],
-      "status": "specified-pl6-approved-pending-tdd"
+      "code": [
+        "src/app/pages/tickets.page.ts",
+        "src/app/pages/staff.page.ts",
+        "src/app/core/metro-api.service.ts"
+      ],
+      "tests": [
+        "src/app/core/metro-api.service.spec.ts",
+        "src/app/pages/staff.page.spec.ts"
+      ],
+      "status": "implemented-ui-wired-unit-and-contract-tested-browser-e2e-pending"
     },
     {
       "requirementId": "FR-TKT-06",
@@ -342,9 +454,16 @@
         "WEB-TKT-T05",
         "WEB-TKT-T06"
       ],
-      "code": [],
-      "tests": [],
-      "status": "specified-pl6-approved-pending-tdd"
+      "code": [
+        "src/app/pages/tickets.page.ts",
+        "src/app/pages/staff.page.ts",
+        "src/app/core/metro-api.service.ts"
+      ],
+      "tests": [
+        "src/app/core/metro-api.service.spec.ts",
+        "src/app/pages/staff.page.spec.ts"
+      ],
+      "status": "implemented-ui-wired-unit-and-contract-tested-browser-e2e-pending"
     },
     {
       "requirementId": "FR-VAL-01",
@@ -363,9 +482,15 @@
         "WEB-VAL-T04",
         "WEB-VAL-T05"
       ],
-      "code": [],
-      "tests": [],
-      "status": "specified-pl6-approved-pending-tdd"
+      "code": [
+        "src/app/pages/staff.page.ts",
+        "src/app/core/metro-api.service.ts"
+      ],
+      "tests": [
+        "src/app/core/metro-api.service.spec.ts",
+        "src/app/pages/staff.page.spec.ts"
+      ],
+      "status": "implemented-ui-wired-unit-and-contract-tested-browser-e2e-pending"
     },
     {
       "requirementId": "FR-VAL-02",
@@ -382,9 +507,15 @@
         "WEB-VAL-T03",
         "WEB-VAL-T04"
       ],
-      "code": [],
-      "tests": [],
-      "status": "specified-pl6-approved-pending-tdd"
+      "code": [
+        "src/app/pages/staff.page.ts",
+        "src/app/core/metro-api.service.ts"
+      ],
+      "tests": [
+        "src/app/core/metro-api.service.spec.ts",
+        "src/app/pages/staff.page.spec.ts"
+      ],
+      "status": "implemented-ui-wired-unit-and-contract-tested-browser-e2e-pending"
     },
     {
       "requirementId": "FR-VAL-03",
@@ -400,9 +531,15 @@
         "WEB-VAL-T01",
         "WEB-VAL-T03"
       ],
-      "code": [],
-      "tests": [],
-      "status": "specified-pl6-approved-pending-tdd"
+      "code": [
+        "src/app/pages/staff.page.ts",
+        "src/app/core/metro-api.service.ts"
+      ],
+      "tests": [
+        "src/app/core/metro-api.service.spec.ts",
+        "src/app/pages/staff.page.spec.ts"
+      ],
+      "status": "implemented-ui-wired-unit-and-contract-tested-browser-e2e-pending"
     },
     {
       "requirementId": "FR-VAL-04",
@@ -420,9 +557,15 @@
         "WEB-VAL-T03",
         "WEB-VAL-T04"
       ],
-      "code": [],
-      "tests": [],
-      "status": "specified-pl6-approved-pending-tdd"
+      "code": [
+        "src/app/pages/staff.page.ts",
+        "src/app/core/metro-api.service.ts"
+      ],
+      "tests": [
+        "src/app/core/metro-api.service.spec.ts",
+        "src/app/pages/staff.page.spec.ts"
+      ],
+      "status": "implemented-ui-wired-unit-and-contract-tested-browser-e2e-pending"
     },
     {
       "requirementId": "FR-OCC-01",
@@ -440,9 +583,16 @@
         "WEB-VAL-T03",
         "WEB-VAL-T04"
       ],
-      "code": [],
-      "tests": [],
-      "status": "specified-pl6-approved-pending-tdd"
+      "code": [
+        "src/app/pages/network.page.ts",
+        "src/app/pages/staff.page.ts",
+        "src/app/core/metro-api.service.ts"
+      ],
+      "tests": [
+        "src/app/pages/network.page.spec.ts",
+        "src/app/pages/staff.page.spec.ts"
+      ],
+      "status": "implemented-ui-wired-unit-and-contract-tested-browser-e2e-pending"
     },
     {
       "requirementId": "FR-OCC-02",
@@ -459,9 +609,16 @@
         "WEB-VAL-T03",
         "WEB-VAL-T04"
       ],
-      "code": [],
-      "tests": [],
-      "status": "specified-pl6-approved-pending-tdd"
+      "code": [
+        "src/app/pages/network.page.ts",
+        "src/app/pages/staff.page.ts",
+        "src/app/core/metro-api.service.ts"
+      ],
+      "tests": [
+        "src/app/pages/network.page.spec.ts",
+        "src/app/pages/staff.page.spec.ts"
+      ],
+      "status": "implemented-ui-wired-unit-and-contract-tested-browser-e2e-pending"
     },
     {
       "requirementId": "FR-OCC-03",
@@ -478,9 +635,16 @@
         "WEB-VAL-T01",
         "WEB-VAL-T02"
       ],
-      "code": [],
-      "tests": [],
-      "status": "specified-pl6-approved-pending-tdd"
+      "code": [
+        "src/app/pages/network.page.ts",
+        "src/app/pages/staff.page.ts",
+        "src/app/core/metro-api.service.ts"
+      ],
+      "tests": [
+        "src/app/pages/network.page.spec.ts",
+        "src/app/pages/staff.page.spec.ts"
+      ],
+      "status": "implemented-ui-wired-unit-and-contract-tested-browser-e2e-pending"
     },
     {
       "requirementId": "FR-OCC-04",
@@ -497,9 +661,16 @@
         "WEB-OPS-T03",
         "WEB-OPS-T04"
       ],
-      "code": [],
-      "tests": [],
-      "status": "specified-pl6-approved-pending-tdd"
+      "code": [
+        "src/app/pages/network.page.ts",
+        "src/app/pages/staff.page.ts",
+        "src/app/core/metro-api.service.ts"
+      ],
+      "tests": [
+        "src/app/pages/network.page.spec.ts",
+        "src/app/pages/staff.page.spec.ts"
+      ],
+      "status": "implemented-backend-tested-ui-capacity-override-pending"
     },
     {
       "requirementId": "FR-ACC-01",
@@ -517,9 +688,17 @@
         "WEB-ACC-T05",
         "WEB-ACC-T06"
       ],
-      "code": [],
-      "tests": [],
-      "status": "specified-pending-ui-tdd"
+      "code": [
+        "src/app/pages/auth.page.ts",
+        "src/app/core/auth-session.ts",
+        "src/app/core/auth.guards.ts",
+        "src/app/core/auth.interceptor.ts"
+      ],
+      "tests": [
+        "src/app/core/auth-session.spec.ts",
+        "src/app/app.spec.ts"
+      ],
+      "status": "implemented-ui-wired-unit-and-contract-tested-browser-e2e-pending"
     },
     {
       "requirementId": "FR-ACC-02",
@@ -542,10 +721,16 @@
         "WEB-ACC-T07"
       ],
       "code": [
-        ".ai/steering/conventions.md"
+        "src/app/pages/auth.page.ts",
+        "src/app/core/auth-session.ts",
+        "src/app/core/auth.guards.ts",
+        "src/app/core/auth.interceptor.ts"
       ],
-      "tests": [],
-      "status": "partial-steering-done-ui-pending"
+      "tests": [
+        "src/app/core/auth-session.spec.ts",
+        "src/app/app.spec.ts"
+      ],
+      "status": "implemented-ui-wired-unit-and-contract-tested-browser-e2e-pending"
     },
     {
       "requirementId": "FR-ACC-03",
@@ -564,9 +749,17 @@
         "WEB-TKT-T05",
         "WEB-SUB-T04"
       ],
-      "code": [],
-      "tests": [],
-      "status": "specified-pending-ui-tdd"
+      "code": [
+        "src/app/pages/auth.page.ts",
+        "src/app/core/auth-session.ts",
+        "src/app/core/auth.guards.ts",
+        "src/app/core/auth.interceptor.ts"
+      ],
+      "tests": [
+        "src/app/core/auth-session.spec.ts",
+        "src/app/app.spec.ts"
+      ],
+      "status": "implemented-ui-wired-unit-and-contract-tested-browser-e2e-pending"
     },
     {
       "requirementId": "FR-SUB-01",
@@ -582,9 +775,15 @@
         "WEB-SUB-T01",
         "WEB-SUB-T03"
       ],
-      "code": [],
-      "tests": [],
-      "status": "specified-pl6-approved-pending-tdd"
+      "code": [
+        "src/app/pages/updates.page.ts",
+        "src/app/core/metro-api.service.ts",
+        "nginx.conf"
+      ],
+      "tests": [
+        "src/app/app.spec.ts"
+      ],
+      "status": "implemented-ui-wired-unit-and-contract-tested-browser-e2e-pending"
     },
     {
       "requirementId": "FR-SUB-02",
@@ -600,9 +799,15 @@
         "WEB-SUB-T01",
         "WEB-SUB-T03"
       ],
-      "code": [],
-      "tests": [],
-      "status": "specified-pl6-approved-pending-tdd"
+      "code": [
+        "src/app/pages/updates.page.ts",
+        "src/app/core/metro-api.service.ts",
+        "nginx.conf"
+      ],
+      "tests": [
+        "src/app/app.spec.ts"
+      ],
+      "status": "implemented-ui-wired-unit-and-contract-tested-browser-e2e-pending"
     },
     {
       "requirementId": "FR-SUB-03",
@@ -619,9 +824,15 @@
         "WEB-SUB-T01",
         "WEB-SUB-T03"
       ],
-      "code": [],
-      "tests": [],
-      "status": "specified-pl6-approved-pending-tdd"
+      "code": [
+        "src/app/pages/updates.page.ts",
+        "src/app/core/metro-api.service.ts",
+        "nginx.conf"
+      ],
+      "tests": [
+        "src/app/app.spec.ts"
+      ],
+      "status": "implemented-ui-wired-unit-and-contract-tested-browser-e2e-pending"
     },
     {
       "requirementId": "FR-SUB-04",
@@ -639,9 +850,15 @@
         "WEB-SUB-T04",
         "WEB-SUB-T05"
       ],
-      "code": [],
-      "tests": [],
-      "status": "specified-pl6-approved-pending-tdd"
+      "code": [
+        "src/app/pages/updates.page.ts",
+        "src/app/core/metro-api.service.ts",
+        "nginx.conf"
+      ],
+      "tests": [
+        "src/app/app.spec.ts"
+      ],
+      "status": "implemented-ui-wired-unit-and-contract-tested-browser-e2e-pending"
     },
     {
       "requirementId": "FR-SUB-05",
@@ -658,9 +875,15 @@
         "WEB-SUB-T01",
         "WEB-SUB-T04"
       ],
-      "code": [],
-      "tests": [],
-      "status": "specified-pl6-approved-pending-tdd"
+      "code": [
+        "src/app/pages/updates.page.ts",
+        "src/app/core/metro-api.service.ts",
+        "nginx.conf"
+      ],
+      "tests": [
+        "src/app/app.spec.ts"
+      ],
+      "status": "implemented-ui-wired-unit-and-contract-tested-browser-e2e-pending"
     },
     {
       "requirementId": "FR-SUB-06",
@@ -675,9 +898,15 @@
       "tasks": [
         "WEB-SUB-T05"
       ],
-      "code": [],
-      "tests": [],
-      "status": "cross-repo-e2e-specified-approved-pending-tdd"
+      "code": [
+        "src/app/pages/updates.page.ts",
+        "src/app/core/metro-api.service.ts",
+        "nginx.conf"
+      ],
+      "tests": [
+        "src/app/app.spec.ts"
+      ],
+      "status": "implemented-ui-wired-unit-and-contract-tested-browser-e2e-pending"
     },
     {
       "requirementId": "FR-HIS-01",
@@ -695,9 +924,14 @@
         "WEB-HIS-T03",
         "WEB-HIS-T04"
       ],
-      "code": [],
-      "tests": [],
-      "status": "specified-pl6-approved-pending-tdd"
+      "code": [
+        "src/app/pages/history.page.ts",
+        "src/app/core/metro-api.service.ts"
+      ],
+      "tests": [
+        "src/app/app.spec.ts"
+      ],
+      "status": "implemented-ui-wired-unit-and-contract-tested-browser-e2e-pending"
     },
     {
       "requirementId": "FR-HIS-02",
@@ -715,9 +949,14 @@
         "WEB-HIS-T03",
         "WEB-HIS-T05"
       ],
-      "code": [],
-      "tests": [],
-      "status": "specified-pl6-approved-pending-tdd"
+      "code": [
+        "src/app/pages/history.page.ts",
+        "src/app/core/metro-api.service.ts"
+      ],
+      "tests": [
+        "src/app/app.spec.ts"
+      ],
+      "status": "implemented-ui-wired-unit-and-contract-tested-browser-e2e-pending"
     },
     {
       "requirementId": "FR-HIS-03",
@@ -733,9 +972,14 @@
         "WEB-HIS-T03",
         "WEB-HIS-T04"
       ],
-      "code": [],
-      "tests": [],
-      "status": "specified-pl6-approved-pending-tdd"
+      "code": [
+        "src/app/pages/history.page.ts",
+        "src/app/core/metro-api.service.ts"
+      ],
+      "tests": [
+        "src/app/app.spec.ts"
+      ],
+      "status": "implemented-backend-versioned-ui-date-consultation-wired"
     },
     {
       "requirementId": "NFR-AV-01",
@@ -753,7 +997,7 @@
       ],
       "code": [],
       "tests": [],
-      "status": "specified-pending-e2e"
+      "status": "implemented-backend-verified-dev-15-of-15-web-isolated-proxy"
     },
     {
       "requirementId": "NFR-AV-02",
@@ -771,9 +1015,12 @@
         "WEB-SUB-T05",
         "WEB-HIS-T05"
       ],
-      "code": [],
+      "code": [
+        "src/app/core/api-error.ts",
+        "src/app/pages/updates.page.ts"
+      ],
       "tests": [],
-      "status": "specified-pl6-approved-pending-tdd"
+      "status": "implemented-localized-error-handling-live-demo-pending"
     },
     {
       "requirementId": "NFR-REL-01",
@@ -791,10 +1038,11 @@
         "WEB-PLT-T04"
       ],
       "code": [
-        "nginx.conf"
+        "nginx.conf",
+        "src/app/core/api-error.ts"
       ],
       "tests": [],
-      "status": "partial-nginx-5s-done-angular-interceptor-pending"
+      "status": "implemented-nginx-5s-timeouts-core-timeout-tested"
     },
     {
       "requirementId": "NFR-REL-02",
@@ -812,7 +1060,7 @@
       ],
       "code": [],
       "tests": [],
-      "status": "cross-repo-backend-owned-e2e-pending"
+      "status": "implemented-and-verified-in-metro-core-backend"
     },
     {
       "requirementId": "NFR-REL-03",
@@ -829,7 +1077,7 @@
       ],
       "code": [],
       "tests": [],
-      "status": "cross-repo-backend-owned-e2e-pending"
+      "status": "implemented-and-verified-in-metro-core-backend"
     },
     {
       "requirementId": "NFR-CON-01",
@@ -846,7 +1094,7 @@
       ],
       "code": [],
       "tests": [],
-      "status": "cross-repo-backend-owned-e2e-pending"
+      "status": "implemented-and-verified-in-metro-core-backend"
     },
     {
       "requirementId": "NFR-SEC-01",
@@ -862,9 +1110,14 @@
         "WEB-ACC-T04",
         "WEB-ACC-T05"
       ],
-      "code": [],
-      "tests": [],
-      "status": "specified-client-masking-backend-hashing-done"
+      "code": [
+        "src/app/pages/auth.page.html",
+        "src/app/core/auth-session.ts"
+      ],
+      "tests": [
+        "src/app/core/auth-session.spec.ts"
+      ],
+      "status": "implemented-in-memory-token-and-masked-inputs"
     },
     {
       "requirementId": "NFR-SEC-02",
@@ -886,10 +1139,14 @@
         "WEB-HIS-T02"
       ],
       "code": [
-        ".ai/steering/conventions.md"
+        "src/app/core/auth.guards.ts",
+        "src/app/core/auth.interceptor.ts"
       ],
-      "tests": [],
-      "status": "specified-role-guards-pending"
+      "tests": [
+        "src/app/app.spec.ts",
+        "src/app/core/auth-session.spec.ts"
+      ],
+      "status": "implemented-role-guards-and-server-rbac-verified"
     },
     {
       "requirementId": "NFR-SEC-03",
@@ -908,7 +1165,7 @@
         "docker-compose.prod.yml"
       ],
       "tests": [],
-      "status": "pending-dei-prod-vm-tls"
+      "status": "deferred-per-final-delivery-plan-section-7"
     },
     {
       "requirementId": "NFR-PERF-01",
@@ -927,7 +1184,7 @@
         "nginx.conf"
       ],
       "tests": [],
-      "status": "partial-gzip-and-immutable-cache-configured"
+      "status": "deferred-per-final-delivery-plan-section-7-grafana-p95-live"
     },
     {
       "requirementId": "NFR-PERF-02",
@@ -945,7 +1202,7 @@
       ],
       "code": [],
       "tests": [],
-      "status": "cross-repo-e2e-pending"
+      "status": "verified-in-dev-vm-system-test-2s"
     },
     {
       "requirementId": "NFR-OBS-01",
@@ -966,7 +1223,7 @@
         "nginx.conf"
       ],
       "tests": [],
-      "status": "implemented"
+      "status": "implemented-health-endpoint-with-commit-sha"
     },
     {
       "requirementId": "NFR-OBS-02",
@@ -983,7 +1240,7 @@
       ],
       "code": [],
       "tests": [],
-      "status": "pending-correlation-interceptor"
+      "status": "implemented-and-verified-in-metro-core-and-notifications"
     },
     {
       "requirementId": "NFR-OBS-03",
@@ -1000,7 +1257,7 @@
       ],
       "code": [],
       "tests": [],
-      "status": "pending-dei-prod-observability"
+      "status": "implemented-and-verified-live-on-prod-vm"
     },
     {
       "requirementId": "NFR-DATA-01",
@@ -1018,7 +1275,7 @@
       ],
       "code": [],
       "tests": [],
-      "status": "cross-repo-backend-volumes-e2e-pending"
+      "status": "implemented-backend-persistent-volumes-redeploy-check-pending"
     },
     {
       "requirementId": "CON-ARC-01",
@@ -1055,11 +1312,13 @@
         "WEB-SUB-T02"
       ],
       "code": [
+        "Dockerfile",
         "nginx.conf",
-        "Dockerfile"
+        "docker-compose.dev.yml",
+        "docker-compose.prod.yml"
       ],
       "tests": [],
-      "status": "specified-pl6-approved-pending-tdd"
+      "status": "implemented-separate-web-container"
     },
     {
       "requirementId": "CON-ARC-03",
@@ -1076,10 +1335,11 @@
         "WEB-SUB-T03"
       ],
       "code": [
-        "docs/spec/architecture/architecture.mmd"
+        "src/app/core/metro-api.service.ts",
+        "nginx.conf"
       ],
       "tests": [],
-      "status": "implemented-sync-http-only-client"
+      "status": "implemented-sync-http-client-and-proxy"
     },
     {
       "requirementId": "CON-ARC-04",
@@ -1097,9 +1357,14 @@
         "WEB-TKT-T02",
         "WEB-SUB-T03"
       ],
-      "code": [],
-      "tests": [],
-      "status": "specified-typed-openapi-models-pending"
+      "code": [
+        "src/app/core/metro-api.models.ts",
+        "src/app/core/metro-api.service.ts"
+      ],
+      "tests": [
+        "src/app/core/metro-api.service.spec.ts"
+      ],
+      "status": "implemented-typed-openapi-models-and-contract-tests"
     },
     {
       "requirementId": "CON-ARC-05",
@@ -1147,7 +1412,7 @@
         "docker-compose.prod.yml"
       ],
       "tests": [],
-      "status": "implemented"
+      "status": "implemented-containerized-nginx-spa"
     },
     {
       "requirementId": "CON-DEP-02",
@@ -1165,10 +1430,11 @@
       ],
       "code": [
         "docker-compose.dev.yml",
-        "docker-compose.prod.yml"
+        "docker-compose.prod.yml",
+        ".env.example"
       ],
       "tests": [],
-      "status": "partial-config-ready-awaiting-dei-vms"
+      "status": "implemented-dev-and-prod-compose-ports-aligned"
     },
     {
       "requirementId": "CON-DEP-03",
@@ -1188,7 +1454,7 @@
         ".github/workflows/cd-dev.yml"
       ],
       "tests": [],
-      "status": "pending-dei-dev-self-hosted-runner"
+      "status": "implemented-dei-dev-self-hosted-runner-live"
     },
     {
       "requirementId": "CON-DEP-04",
@@ -1209,7 +1475,7 @@
         ".github/workflows/cd-prod.yml"
       ],
       "tests": [],
-      "status": "partial-blue-green-justified-prod-slots-pending-dei-vm"
+      "status": "implemented-prod-workflow-and-core-blue-green-live"
     },
     {
       "requirementId": "CON-DEP-05",
@@ -1256,7 +1522,7 @@
         ".github/CODEOWNERS"
       ],
       "tests": [],
-      "status": "partial-e2e-job-pending"
+      "status": "implemented-ci-build-vitest-prettier-tsc-sca-gitleaks"
     },
     {
       "requirementId": "CON-CI-02",
@@ -1277,7 +1543,7 @@
         ".github/workflows/ci.yml"
       ],
       "tests": [],
-      "status": "implemented"
+      "status": "implemented-immutable-sha-ghcr-image"
     },
     {
       "requirementId": "CON-CI-03",
@@ -1298,7 +1564,7 @@
         ".github/workflows/cd-prod.yml"
       ],
       "tests": [],
-      "status": "partial-workflow-ready-github-env-reviewers-pending"
+      "status": "implemented-ci-gates-and-prod-approval-environment"
     },
     {
       "requirementId": "CON-CI-04",
@@ -1321,7 +1587,7 @@
         ".github/workflows/cd-prod.yml"
       ],
       "tests": [],
-      "status": "partial-rollback-scripted-live-demo-pending"
+      "status": "implemented-health-sha-gate-and-rollback-scripted"
     },
     {
       "requirementId": "CON-TST-01",
@@ -1342,9 +1608,13 @@
         "package.json"
       ],
       "tests": [
-        "src/app/app.spec.ts"
+        "src/app/app.spec.ts",
+        "src/app/core/auth-session.spec.ts",
+        "src/app/core/metro-api.service.spec.ts",
+        "src/app/pages/network.page.spec.ts",
+        "src/app/pages/staff.page.spec.ts"
       ],
-      "status": "partial-starter-vitest-done-feature-unit-and-e2e-pending"
+      "status": "implemented-vitest-10-tests-browser-e2e-pending"
     },
     {
       "requirementId": "CON-PRC-01",
@@ -1366,7 +1636,7 @@
         ".ai/prompts/02-sdd-review-and-tdd.md"
       ],
       "tests": [],
-      "status": "partial-gates-in-repo-team-signoff-ongoing"
+      "status": "implemented-human-reviews-and-ci-gates-active"
     },
     {
       "requirementId": "CON-PRC-02",
@@ -1389,7 +1659,7 @@
         ".ai/logs/summary.md"
       ],
       "tests": [],
-      "status": "partial-all-5-members-must-log"
+      "status": "implemented-ai-logs-and-reconciled-summary"
     },
     {
       "requirementId": "CON-PRC-03",
@@ -1440,7 +1710,7 @@
         ".ai/sdd/specs/platform-delivery-observability/.status"
       ],
       "tests": [],
-      "status": "specified-9-of-9-folders-approved-pending-tdd"
+      "status": "implemented-all-sdd-folders-approved-and-tracked"
     }
   ]
 }

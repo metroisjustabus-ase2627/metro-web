@@ -1,10 +1,9 @@
 feature: tickets
-phase: ready-for-implementation
+phase: implementation-and-validation
 requirements: approved
 design: approved
-tasks: ready
-review: human-signed-off-2026-12-03
-validation: baseline-not-run
-blocking_questions: none
-updated: 2026-12-04
-notes: Team sign-off 2026-12-03: all open decisions accepted as proposed (.ai/sdd/decision-log.md). No blocked tasks. Next step: write the failing tests (TDD baseline) listed first in tasks.md, record them in validation.md, then implement.
+tasks: done-ui-and-contract-tests
+review: reviewed
+validation: vitest-and-build-passed-browser-e2e-pending
+updated: 2026-12-10
+notes: Ticket catalog, idempotent passenger acquisition (Idempotency-Key), ticket wallet (tickets.page.ts), and Staff ticket-type creation form (staff.page.ts) wired and contract-tested (2026-12-10).
