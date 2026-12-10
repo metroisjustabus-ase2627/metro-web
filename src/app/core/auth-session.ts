@@ -32,9 +32,9 @@ export class AuthSession {
   }
 
   signUp(name: string, email: string, password: string): Observable<UserProfile> {
-    return this.api.register(name, email, password).pipe(
-      switchMap(() => this.signIn(email, password)),
-    );
+    return this.api
+      .register(name, email, password)
+      .pipe(switchMap(() => this.signIn(email, password)));
   }
 
   signOut(): Observable<unknown> {

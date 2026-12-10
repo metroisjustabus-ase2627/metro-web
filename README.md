@@ -23,9 +23,9 @@ The Angular app connects to Metro Core for:
 
 Metro Core's API should be available at `http://localhost:8080` and its notifications service at `http://localhost:8081` when using `ng serve`. The development proxy in `proxy.conf.json` forwards requests to both services, so the browser uses same-origin `/api/...` URLs. Start Metro Core and its dependencies first, then start this app with `npm start`; open `http://localhost:4200/`.
 
-For the Nginx container, set `API_UPSTREAM` and `NOTIFICATIONS_UPSTREAM` to the reachable Metro Core and notifications service URLs. The dev compose defaults target the host ports `8080` and `8081`. The production web port defaults to `8082` to avoid colliding with Metro Core's default notifications port `8081`; override `WEB_HOST_PORT` if needed.
+For Nginx containers, set `API_UPSTREAM` and `NOTIFICATIONS_UPSTREAM` to reachable Metro Core and notifications service URLs. The Dev and Prod compose defaults target host ports `8080` and `8090`; production web binds host port `80` by default. Override these variables if the VM's deployment layout differs.
 
-The login access token stays in memory and is cleared on sign-out or an API `401`; reload the page to sign in again. The backend remains responsible for authorization. Staff screens currently read live data; creating and editing operational records, password recovery, and a few preview-only panels are not yet wired to API mutations.
+The login access token stays in memory and is cleared on sign-out or an API `401`; reload the page to sign in again. The backend remains responsible for authorization. Staff can create stops, lines, schedules, ticket types, and disruptions, close disruptions, and submit simulated ticket validations. Staff capacity editing and password recovery are not wired to API actions; map artwork remains illustrative.
 
 The UI/API integration and current limitations are recorded in [`.ai/sdd/specs/frontend-preview/`](.ai/sdd/specs/frontend-preview/requirements.md).
 

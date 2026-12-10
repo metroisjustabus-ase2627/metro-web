@@ -1,6 +1,6 @@
 # AI usage summary
 
-Generated 2026-11-24T12:11:31.288Z from `.ai/logs/sessions/`. Do not edit by hand: run `node .ai/logs/tools/report.mjs`.
+Generated 2026-12-09T15:05:56.240Z from `.ai/logs/sessions/`. Do not edit by hand: run `node .ai/logs/tools/report.mjs`.
 
 ## Overview
 
@@ -22,17 +22,16 @@ Generated 2026-11-24T12:11:31.288Z from `.ai/logs/sessions/`. Do not edit by han
 
 | Member | Prompts |
 |---|---|
-| pepeeemv | 1 |
 | ImaJellyfis | 1 |
+| pepeeemv | 1 |
 | TitanGamer179 | 1 |
 
 ### Tool
 
 | Tool | Prompts |
 |---|---|
-| antigravity | 2 |
 | copilot | 1 |
-| antigravity | 1 |
+| antigravity | 2 |
 
 ### Model
 
@@ -44,8 +43,8 @@ Generated 2026-11-24T12:11:31.288Z from `.ai/logs/sessions/`. Do not edit by han
 
 | Phase | Prompts |
 |---|---|
-| spec | 1 |
 | code | 1 |
+| spec | 1 |
 | ci | 1 |
 
 ### Requirement / task ref

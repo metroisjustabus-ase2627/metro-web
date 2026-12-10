@@ -1,7 +1,7 @@
 # Requirements — `metro-web` frontend/API integration
 
 - **Purpose:** Document the current frontend and its integration with the pulled Metro Core APIs.
-- **Status:** Partially integrated; staff writes, password recovery, and a few overview/illustration elements remain unconnected.
+- **Status:** Core passenger flows and selected staff write actions are integrated; capacity editing, password recovery, and map data remain unconnected.
 - **Sources:** `docs/spec/requirements.md` v2, `docs/spec/metro-is-just-a-bus.md`, `.ai/steering/`, Metro Core API controllers, and the user's request to connect `metro-web` to `metro-core`.
 
 ## 1. Scope and boundary
@@ -29,7 +29,7 @@ These frontend requirements describe the implemented client behavior; backend fu
 | `WEB-API-03` | Public overview and network screens shall load active lines, dated trips, expected stop times, occupancy levels, and active disruptions from Core, with visible loading/error/empty states. | `FR-NET-01`–`FR-NET-04`, `D-UI-02` | `pages/dashboard.page.*`, `pages/network.page.*` |
 | `WEB-API-04` | Passenger ticket screens shall load the authenticated user's tickets and saleable ticket types and submit acquisition requests with an idempotency key. | `FR-TKT-02`–`FR-TKT-05`, `D-UI-02` | `pages/tickets.page.*`, `core/metro-api.service.ts` |
 | `WEB-API-05` | Passenger update screens shall load notifications/subscriptions and send create, read, preference-update, and delete operations to the notifications API. | `FR-SUB-01`–`FR-SUB-05`, `D-UI-02` | `pages/updates.page.*`, notifications proxy routes |
-| `WEB-API-06` | Staff routes shall require an authenticated `Staff` session and load operational read views and validation/disruption reports from Core. | `NFR-SEC-02`, `FR-OPS-01`–`FR-HIS-02` | `core/auth.guards.ts`, `pages/staff.page.*`, `pages/history.page.*` |
+| `WEB-API-06` | Staff routes shall require an authenticated `Staff` session, load operational read views, and submit stop, line, schedule, ticket-type, disruption, and ticket-validation commands to Core. | `NFR-SEC-02`, `FR-OPS-01`–`FR-HIS-02`, `D-UI-02` | `core/auth.guards.ts`, `core/metro-api.service.ts`, `pages/staff.page.*`, `pages/history.page.*` |
 | `WEB-API-07` | API failures shall produce user-facing messages without presenting sample values as live data or exposing raw transport internals. | `.ai/steering/principles.md`, `D-UI-02` | `core/api-error.ts`, API-backed page templates |
 | `WEB-PRE-08` | The layouts shall adapt at the existing narrow-screen breakpoint and use labelled controls where implemented. | D (UI presentation decision) | Component styles/templates; visual/accessibility testing not recorded. |
 
@@ -52,11 +52,17 @@ Scenario: Deny an anonymous staff route
   Given no user is signed in
   When the visitor navigates to a staff route
   Then the app redirects them to sign in
+
+Scenario: Register a staff disruption
+  Given a Staff user is signed in
+  When they submit a valid disruption from the operations screen
+  Then the app sends the command to Metro Core and refreshes the active disruption list
 ```
 
 ## 5. Explicit exclusions and unresolved work
 
-- Staff mutations for network/schedules, ticket types, disruptions, and capacity are not wired to UI forms.
+- Staff capacity editing is not wired to a UI form.
+- Staff command forms provide basic client-side validation; Metro Core remains authoritative for domain validation and authorization.
 - Password recovery screens are not implemented.
 - Access tokens are not refreshed after expiration; users sign in again after reload or `401`.
 - The map artwork remains illustrative; the API does not provide map geometry.

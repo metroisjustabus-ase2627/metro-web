@@ -6,21 +6,31 @@
   </div>
 </section>
 
-@if (error()) { <p class="preview-notice" role="alert">{{ error() }}</p> }
-@if (notice()) { <p class="preview-notice" role="status">{{ notice() }}</p> }
+@if (error()) {
+  <p class="preview-notice" role="alert">{{ error() }}</p>
+}
+@if (notice()) {
+  <p class="preview-notice" role="status">{{ notice() }}</p>
+}
 
 <section class="ticket-summary">
   <article class="summary-card">
     <span class="summary-icon">▤</span>
-    <div><small>ACTIVE TICKETS</small><strong>{{ activeTickets() }}</strong></div>
+    <div>
+      <small>ACTIVE TICKETS</small><strong>{{ activeTickets() }}</strong>
+    </div>
   </article>
   <article class="summary-card">
     <span class="summary-icon summary-icon-green">↗</span>
-    <div><small>JOURNEYS LEFT</small><strong>{{ remainingJourneys() }}</strong></div>
+    <div>
+      <small>JOURNEYS LEFT</small><strong>{{ remainingJourneys() }}</strong>
+    </div>
   </article>
   <article class="summary-card">
     <span class="summary-icon summary-icon-blue">◷</span>
-    <div><small>TICKET TYPES ON SALE</small><strong>{{ ticketTypes().length }}</strong></div>
+    <div>
+      <small>TICKET TYPES ON SALE</small><strong>{{ ticketTypes().length }}</strong>
+    </div>
   </article>
 </section>
 

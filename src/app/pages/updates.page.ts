@@ -4,7 +4,12 @@ import { FormsModule } from '@angular/forms';
 import { forkJoin } from 'rxjs';
 import { apiErrorMessage } from '../core/api-error';
 import { AuthSession } from '../core/auth-session';
-import { InAppNotification, NetworkLine, StopReference, Subscription } from '../core/metro-api.models';
+import {
+  InAppNotification,
+  NetworkLine,
+  StopReference,
+  Subscription,
+} from '../core/metro-api.models';
 import { MetroApi } from '../core/metro-api.service';
 
 @Component({
@@ -47,7 +52,7 @@ export class UpdatesPage {
         kind === 'Line' ? 1 : 2,
         targetId,
         this.emailEnabled(),
-        this.emailEnabled() ? this.session.user()?.email ?? null : null,
+        this.emailEnabled() ? (this.session.user()?.email ?? null) : null,
       )
       .subscribe({
         next: () => {
@@ -65,10 +70,8 @@ export class UpdatesPage {
 
   protected toggleChannel(subscription: Subscription, channel: 'email' | 'inApp'): void {
     const preferences = {
-      emailEnabled:
-        channel === 'email' ? !subscription.emailEnabled : subscription.emailEnabled,
-      inAppEnabled:
-        channel === 'inApp' ? !subscription.inAppEnabled : subscription.inAppEnabled,
+      emailEnabled: channel === 'email' ? !subscription.emailEnabled : subscription.emailEnabled,
+      inAppEnabled: channel === 'inApp' ? !subscription.inAppEnabled : subscription.inAppEnabled,
       isMuted: subscription.isMuted,
     };
     this.saveSubscription(subscription.id, preferences);

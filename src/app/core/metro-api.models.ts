@@ -151,6 +151,21 @@ export interface ValidationReport {
   rejectedByReason: Record<string, number>;
 }
 
+export type ServiceDayType = 'Weekday' | 'Saturday' | 'Sunday';
+
+export type DisruptionType = 'Delay' | 'Cancellation' | 'Diversion' | 'Other';
+
+export type DisruptionScope = 'Line' | 'Stop' | 'Trip' | 'PeriodOnLine';
+
+export interface ValidationResult {
+  accepted: boolean;
+  duplicate: boolean;
+  reasonCode: string | null;
+  remainingJourneys: number | null;
+  occupancy: number | null;
+  ticketState: string | null;
+}
+
 export interface PagedResult<T> {
   items: T[];
   page: number;

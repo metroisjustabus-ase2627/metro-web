@@ -2,125 +2,756 @@
   <div>
     <div class="eyebrow"><span class="eyebrow-mark"></span> STAFF WORKSPACE</div>
     <h1>Operations</h1>
-    <p class="page-subtitle">Live network, schedule, ticket, disruption, and occupancy data.</p>
+    <p class="page-subtitle">Manage the live network, schedules, tickets, and disruptions.</p>
   </div>
 </section>
 
-@if (error()) { <p class="preview-notice" role="alert">{{ error() }}</p> }
+@if (error()) {
+  <p class="preview-notice" role="alert">{{ error() }}</p>
+}
+@if (notice()) {
+  <p class="success-notice" role="status">{{ notice() }}</p>
+}
 
 @if (loading()) {
   <p class="loading-state" role="status">Loading operations data…</p>
 } @else {
   <section class="staff-stats">
-    <article class="staff-stat"><span class="stat-symbol">≋</span>
-      <div><small>ACTIVE LINES</small><strong>{{ lines().length }}</strong></div>
+    <article class="staff-stat">
+      <span class="stat-symbol">≋</span>
+      <div>
+        <small>ACTIVE LINES</small><strong>{{ lines().length }}</strong>
+      </div>
     </article>
-    <article class="staff-stat"><span class="stat-symbol stat-orange">!</span>
-      <div><small>ACTIVE DISRUPTIONS</small><strong>{{ disruptions().length }}</strong></div>
+    <article class="staff-stat">
+      <span class="stat-symbol stat-orange">!</span>
+      <div>
+        <small>ACTIVE DISRUPTIONS</small><strong>{{ disruptions().length }}</strong>
+      </div>
     </article>
-    <article class="staff-stat"><span class="stat-symbol stat-blue">▤</span>
-      <div><small>TICKET TYPES</small><strong>{{ ticketTypes().length }}</strong></div>
+    <article class="staff-stat">
+      <span class="stat-symbol stat-blue">▤</span>
+      <div>
+        <small>TICKET TYPES</small><strong>{{ ticketTypes().length }}</strong>
+      </div>
     </article>
-    <article class="staff-stat"><span class="stat-symbol stat-purple">◷</span>
-      <div><small>TRIPS LOADED</small><strong>{{ schedules().length }}</strong></div>
+    <article class="staff-stat">
+      <span class="stat-symbol stat-purple">◷</span>
+      <div>
+        <small>TRIPS LOADED</small><strong>{{ schedules().length }}</strong>
+      </div>
     </article>
   </section>
 
   <section class="panel operations-panel">
     <div class="panel-header">
-      <div><div class="eyebrow">NETWORK CONTROL</div><h2>Operations data</h2></div>
-      <span class="preview-tag">LIVE DATA · READ ONLY</span>
+      <div>
+        <div class="eyebrow">NETWORK CONTROL</div>
+        <h2>Operations data</h2>
+      </div>
+      <span class="preview-tag">LIVE DATA · STAFF ACTIONS</span>
     </div>
     <nav class="section-tabs" aria-label="Operations sections">
-      <button type="button" [class.active]="section() === 'network'" (click)="selectSection('network')">
+      <button
+        type="button"
+        [class.active]="section() === 'network'"
+        (click)="selectSection('network')"
+      >
         Network <span>{{ lines().length }}</span>
       </button>
-      <button type="button" [class.active]="section() === 'schedules'" (click)="selectSection('schedules')">Schedules</button>
-      <button type="button" [class.active]="section() === 'tickets'" (click)="selectSection('tickets')">Ticket types</button>
-      <button type="button" [class.active]="section() === 'disruptions'" (click)="selectSection('disruptions')">
+      <button
+        type="button"
+        [class.active]="section() === 'schedules'"
+        (click)="selectSection('schedules')"
+      >
+        Schedules
+      </button>
+      <button
+        type="button"
+        [class.active]="section() === 'tickets'"
+        (click)="selectSection('tickets')"
+      >
+        Ticket types
+      </button>
+      <button
+        type="button"
+        [class.active]="section() === 'disruptions'"
+        (click)="selectSection('disruptions')"
+      >
         Disruptions <span class="tab-alert">{{ disruptions().length }}</span>
       </button>
-      <button type="button" [class.active]="section() === 'occupancy'" (click)="selectSection('occupancy')">Occupancy</button>
+      <button
+        type="button"
+        [class.active]="section() === 'occupancy'"
+        (click)="selectSection('occupancy')"
+      >
+        Occupancy
+      </button>
+      <button
+        type="button"
+        [class.active]="section() === 'validator'"
+        (click)="selectSection('validator')"
+      >
+        Validator
+      </button>
     </nav>
 
     @switch (section()) {
       @case ('network') {
-        <div class="table-toolbar"><div><strong>Lines & stops</strong><small>Active network returned by Metro Core.</small></div></div>
-        <div class="table-scroll"><table>
-          <thead><tr><th>LINE</th><th>ROUTE</th><th>STOPS</th><th>CAPACITY</th><th>STATUS</th></tr></thead>
-          <tbody>
-            @for (line of lines(); track line.id) {
-              <tr><td><span class="route-pill route-blue">{{ line.code }}</span></td>
-                <td>{{ line.stops[0]?.name || '—' }} → {{ line.stops[line.stops.length - 1]?.name || '—' }}</td>
-                <td>{{ line.stops.length }}</td><td>{{ line.defaultCapacity }}</td>
-                <td><span class="table-status status-good">{{ line.isActive ? 'Active' : 'Inactive' }}</span></td>
+        <div class="action-grid">
+          <form class="action-card" (ngSubmit)="createStop()">
+            <h3>Create stop</h3>
+            <label>
+              Stop code
+              <input
+                name="stopCode"
+                [(ngModel)]="stopDraft.code"
+                required
+                maxlength="32"
+                autocomplete="off"
+              />
+            </label>
+            <label>
+              Stop name
+              <input
+                name="stopName"
+                [(ngModel)]="stopDraft.name"
+                required
+                maxlength="150"
+                autocomplete="off"
+              />
+            </label>
+            <button class="button button-dark" type="submit" [disabled]="!!busyAction()">
+              {{ busyAction() === 'stop' ? 'Creating…' : 'Create stop' }}
+            </button>
+          </form>
+
+          <form class="action-card" (ngSubmit)="createLine()">
+            <h3>Create line</h3>
+            <label>
+              Line code
+              <input
+                name="lineCode"
+                [(ngModel)]="lineDraft.code"
+                required
+                maxlength="32"
+                autocomplete="off"
+              />
+            </label>
+            <label>
+              Line name
+              <input
+                name="lineName"
+                [(ngModel)]="lineDraft.name"
+                required
+                maxlength="150"
+                autocomplete="off"
+              />
+            </label>
+            <label>
+              Default capacity
+              <input
+                name="lineCapacity"
+                [(ngModel)]="lineDraft.defaultCapacity"
+                type="number"
+                min="1"
+                required
+              />
+            </label>
+            <label>
+              Add a stop to the route
+              <select name="lineStopToAdd" [(ngModel)]="lineDraft.stopToAdd">
+                <option value="">Select a stop</option>
+                @for (stop of stops(); track stop.id) {
+                  <option [value]="stop.id">{{ stop.code }} — {{ stop.name }}</option>
+                }
+              </select>
+            </label>
+            <button
+              class="button button-outline"
+              type="button"
+              [disabled]="!lineDraft.stopToAdd || lineDraft.stopIds.includes(lineDraft.stopToAdd)"
+              (click)="addLineStop()"
+            >
+              Add stop
+            </button>
+            @if (lineDraft.stopIds.length) {
+              <ol class="ordered-stops" aria-label="Line stops in route order">
+                @for (stopId of lineDraft.stopIds; track stopId; let index = $index) {
+                  <li>
+                    <span>
+                      {{ index + 1 }}.
+                      {{ stopName(stopId) }}
+                    </span>
+                    <span class="stop-order-actions">
+                      <button
+                        class="row-action"
+                        type="button"
+                        [disabled]="index === 0"
+                        [attr.aria-label]="'Move stop ' + (index + 1) + ' up'"
+                        (click)="moveLineStop(index, -1)"
+                      >
+                        Up
+                      </button>
+                      <button
+                        class="row-action"
+                        type="button"
+                        [disabled]="index === lineDraft.stopIds.length - 1"
+                        [attr.aria-label]="'Move stop ' + (index + 1) + ' down'"
+                        (click)="moveLineStop(index, 1)"
+                      >
+                        Down
+                      </button>
+                      <button
+                        class="row-action"
+                        type="button"
+                        [attr.aria-label]="'Remove stop ' + (index + 1)"
+                        (click)="removeLineStop(index)"
+                      >
+                        Remove
+                      </button>
+                    </span>
+                  </li>
+                }
+              </ol>
+            }
+            <button
+              class="button button-dark"
+              type="submit"
+              [disabled]="!!busyAction() || lineDraft.stopIds.length < 2"
+            >
+              {{ busyAction() === 'line' ? 'Creating…' : 'Create line' }}
+            </button>
+          </form>
+        </div>
+
+        <div class="table-toolbar">
+          <div><strong>Lines & stops</strong><small>Network returned by Metro Core.</small></div>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>LINE</th>
+                <th>ROUTE</th>
+                <th>STOPS</th>
+                <th>CAPACITY</th>
+                <th>STATUS</th>
               </tr>
-            } @empty { <tr><td colspan="5">No active lines.</td></tr> }
-          </tbody>
-        </table></div>
+            </thead>
+            <tbody>
+              @for (line of lines(); track line.id) {
+                <tr>
+                  <td>
+                    <span class="route-pill route-blue">{{ line.code }}</span>
+                  </td>
+                  <td>
+                    {{ line.stops[0]?.name || '—' }} →
+                    {{ line.stops[line.stops.length - 1]?.name || '—' }}
+                  </td>
+                  <td>{{ line.stops.length }}</td>
+                  <td>{{ line.defaultCapacity }}</td>
+                  <td>
+                    <span class="table-status status-good">
+                      {{ line.isActive ? 'Active' : 'Inactive' }}
+                    </span>
+                  </td>
+                </tr>
+              } @empty {
+                <tr>
+                  <td colspan="5">No active lines.</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
       }
       @case ('schedules') {
-        <div class="table-toolbar"><div><strong>Schedules for {{ date() }}</strong><small>Trips returned for today's service date.</small></div></div>
-        @if (schedulesLoading()) { <p class="loading-state">Loading schedules…</p> }
-        <div class="table-scroll"><table>
-          <thead><tr><th>LINE</th><th>FIRST STOP</th><th>FIRST DEPARTURE</th><th>STOPS</th><th>STATUS</th></tr></thead>
-          <tbody>
-            @for (trip of schedules(); track trip.tripTemplateId) {
-              <tr><td><span class="route-pill route-blue">{{ trip.lineCode }}</span></td>
-                <td>{{ trip.stopTimes[0]?.stopName || '—' }}</td>
-                <td>{{ trip.stopTimes[0]?.scheduledTime || '—' }}</td>
-                <td>{{ trip.stopTimes.length }}</td>
-                <td><span class="table-status" [class.status-warn]="trip.isCancelled" [class.status-good]="!trip.isCancelled">
-                  {{ trip.isCancelled ? 'Cancelled' : 'Scheduled' }}</span></td>
+        <div class="table-toolbar">
+          <div>
+            <strong>Schedules for {{ date() }}</strong>
+            <small>Trips returned for today's service date.</small>
+          </div>
+        </div>
+        <form class="action-card wide-card" (ngSubmit)="createSchedule()">
+          <h3>Create or replace a schedule</h3>
+          <div class="form-fields">
+            <label>
+              Line
+              <select
+                name="scheduleLine"
+                [(ngModel)]="scheduleDraft.lineId"
+                (ngModelChange)="selectScheduleLine()"
+                required
+              >
+                <option value="" disabled>Select a line</option>
+                @for (line of lines(); track line.id) {
+                  <option [value]="line.id">{{ line.code }} — {{ line.name }}</option>
+                }
+              </select>
+            </label>
+            <label>
+              Service day
+              <select name="serviceDayType" [(ngModel)]="scheduleDraft.serviceDayType" required>
+                <option value="Weekday">Weekday</option>
+                <option value="Saturday">Saturday</option>
+                <option value="Sunday">Sunday</option>
+              </select>
+            </label>
+            <label>
+              Effective from
+              <input
+                name="effectiveFrom"
+                [(ngModel)]="scheduleDraft.effectiveFrom"
+                type="date"
+                required
+              />
+            </label>
+            <label>
+              Capacity override (optional)
+              <input
+                name="capacityOverride"
+                [(ngModel)]="scheduleDraft.capacityOverride"
+                type="number"
+                min="1"
+              />
+            </label>
+          </div>
+          @if (scheduleLine(); as line) {
+            <div class="form-fields stop-times">
+              @for (stop of orderedStops(line); track stop.stopId) {
+                <label>
+                  {{ stop.code }} — {{ stop.name }}
+                  <input
+                    type="time"
+                    [name]="'time-' + stop.stopId"
+                    [ngModel]="scheduleTimes()[stop.stopId] || ''"
+                    (ngModelChange)="setScheduleTime(stop.stopId, $event)"
+                    required
+                  />
+                </label>
+              }
+            </div>
+          } @else {
+            <p class="form-hint">Select a line to enter an expected time for each stop.</p>
+          }
+          <button
+            class="button button-dark"
+            type="submit"
+            [disabled]="!!busyAction() || !scheduleDraft.lineId"
+          >
+            {{ busyAction() === 'schedule' ? 'Saving…' : 'Save schedule' }}
+          </button>
+        </form>
+        @if (schedulesLoading()) {
+          <p class="loading-state">Loading schedules…</p>
+        }
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>LINE</th>
+                <th>FIRST STOP</th>
+                <th>FIRST DEPARTURE</th>
+                <th>STOPS</th>
+                <th>STATUS</th>
               </tr>
-            } @empty { @if (!schedulesLoading()) { <tr><td colspan="5">No trips scheduled for this date.</td></tr> } }
-          </tbody>
-        </table></div>
+            </thead>
+            <tbody>
+              @for (trip of schedules(); track trip.tripTemplateId) {
+                <tr>
+                  <td>
+                    <span class="route-pill route-blue">{{ trip.lineCode }}</span>
+                  </td>
+                  <td>{{ trip.stopTimes[0]?.stopName || '—' }}</td>
+                  <td>{{ trip.stopTimes[0]?.scheduledTime || '—' }}</td>
+                  <td>{{ trip.stopTimes.length }}</td>
+                  <td>
+                    <span
+                      class="table-status"
+                      [class.status-warn]="trip.isCancelled"
+                      [class.status-good]="!trip.isCancelled"
+                    >
+                      {{ trip.isCancelled ? 'Cancelled' : 'Scheduled' }}
+                    </span>
+                  </td>
+                </tr>
+              } @empty {
+                @if (!schedulesLoading()) {
+                  <tr>
+                    <td colspan="5">No trips scheduled for this date.</td>
+                  </tr>
+                }
+              }
+            </tbody>
+          </table>
+        </div>
       }
       @case ('tickets') {
-        <div class="table-toolbar"><div><strong>Ticket types</strong><small>Current products and sale status.</small></div></div>
-        <div class="table-scroll"><table>
-          <thead><tr><th>NAME</th><th>PRICE</th><th>VALIDITY</th><th>JOURNEYS</th><th>STATUS</th></tr></thead>
-          <tbody>
-            @for (type of ticketTypes(); track type.id) {
-              <tr><td><strong>{{ type.name }}</strong></td><td>€ {{ type.price | number: '1.2-2' }}</td>
-                <td>{{ type.validityDurationMinutes }} min</td>
-                <td>{{ type.permittedJourneys ?? 'Unlimited' }}</td>
-                <td><span class="table-status" [class.status-good]="type.isOnSale" [class.status-muted]="!type.isOnSale">
-                  {{ type.isOnSale ? 'On sale' : 'Withdrawn' }}</span></td></tr>
-            } @empty { <tr><td colspan="5">No ticket types found.</td></tr> }
-          </tbody>
-        </table></div>
+        <form class="action-card wide-card" (ngSubmit)="createTicketType()">
+          <h3>Create ticket type</h3>
+          <div class="form-fields">
+            <label>
+              Name
+              <input
+                name="ticketName"
+                [(ngModel)]="ticketTypeDraft.name"
+                required
+                maxlength="150"
+              />
+            </label>
+            <label>
+              Price (€)
+              <input
+                name="ticketPrice"
+                [(ngModel)]="ticketTypeDraft.price"
+                type="number"
+                min="0.01"
+                step="0.01"
+                required
+              />
+            </label>
+            <label>
+              Validity (minutes)
+              <input
+                name="ticketValidity"
+                [(ngModel)]="ticketTypeDraft.validityDurationMinutes"
+                type="number"
+                min="1"
+                required
+              />
+            </label>
+            <label>
+              Permitted journeys (blank = unlimited)
+              <input
+                name="ticketJourneys"
+                [(ngModel)]="ticketTypeDraft.permittedJourneys"
+                type="number"
+                min="1"
+              />
+            </label>
+          </div>
+          <label>
+            Conditions of use
+            <textarea
+              name="ticketConditions"
+              [(ngModel)]="ticketTypeDraft.conditionsOfUse"
+              maxlength="1000"
+              rows="2"
+            ></textarea>
+          </label>
+          <button class="button button-dark" type="submit" [disabled]="!!busyAction()">
+            {{ busyAction() === 'ticket-type' ? 'Creating…' : 'Create ticket type' }}
+          </button>
+        </form>
+        <div class="table-toolbar">
+          <div><strong>Ticket types</strong><small>Current products and sale status.</small></div>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>NAME</th>
+                <th>PRICE</th>
+                <th>VALIDITY</th>
+                <th>JOURNEYS</th>
+                <th>STATUS</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (type of ticketTypes(); track type.id) {
+                <tr>
+                  <td>
+                    <strong>{{ type.name }}</strong>
+                  </td>
+                  <td>€ {{ type.price | number: '1.2-2' }}</td>
+                  <td>{{ type.validityDurationMinutes }} min</td>
+                  <td>{{ type.permittedJourneys ?? 'Unlimited' }}</td>
+                  <td>
+                    <span
+                      class="table-status"
+                      [class.status-good]="type.isOnSale"
+                      [class.status-muted]="!type.isOnSale"
+                    >
+                      {{ type.isOnSale ? 'On sale' : 'Withdrawn' }}
+                    </span>
+                  </td>
+                </tr>
+              } @empty {
+                <tr>
+                  <td colspan="5">No ticket types found.</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
       }
       @case ('disruptions') {
-        <div class="table-toolbar"><div><strong>Active disruptions</strong><small>Current service interruptions from Metro Core.</small></div></div>
-        <div class="table-scroll"><table>
-          <thead><tr><th>TYPE</th><th>SCOPE</th><th>DESCRIPTION</th><th>STARTED</th><th>STATUS</th></tr></thead>
-          <tbody>
-            @for (disruption of disruptions(); track disruption.id) {
-              <tr><td><span class="table-status status-warn">{{ disruption.type }}</span></td>
-                <td>{{ disruption.scope }} · {{ lineCode(disruption.targetLineId) }}</td>
-                <td>{{ disruption.description }}</td><td>{{ disruption.startsAtUtc | date: 'short' }}</td>
-                <td><span class="table-status status-good">{{ disruption.status }}</span></td></tr>
-            } @empty { <tr><td colspan="5">No active disruptions.</td></tr> }
-          </tbody>
-        </table></div>
+        <form class="action-card wide-card" (ngSubmit)="createDisruption()">
+          <h3>Register disruption</h3>
+          <div class="form-fields">
+            <label>
+              Type
+              <select name="disruptionType" [(ngModel)]="disruptionDraft.type" required>
+                <option value="Delay">Delay</option>
+                <option value="Cancellation">Cancellation</option>
+                <option value="Diversion">Diversion</option>
+                <option value="Other">Other</option>
+              </select>
+            </label>
+            <label>
+              Scope
+              <select name="disruptionScope" [(ngModel)]="disruptionDraft.scope" required>
+                <option value="Line">Line</option>
+                <option value="Stop">Stop</option>
+                <option value="Trip">Trip</option>
+                <option value="PeriodOnLine">Period on line</option>
+              </select>
+            </label>
+            @if (disruptionDraft.scope === 'Line' || disruptionDraft.scope === 'PeriodOnLine') {
+              <label>
+                Line
+                <select name="disruptionLine" [(ngModel)]="disruptionDraft.targetLineId" required>
+                  <option value="" disabled>Select a line</option>
+                  @for (line of lines(); track line.id) {
+                    <option [value]="line.id">{{ line.code }} — {{ line.name }}</option>
+                  }
+                </select>
+              </label>
+            }
+            @if (disruptionDraft.scope === 'Trip') {
+              <label>
+                Trip
+                <select
+                  name="disruptionTrip"
+                  [(ngModel)]="disruptionDraft.targetTripTemplateId"
+                  required
+                >
+                  <option value="" disabled>Select a scheduled trip</option>
+                  @for (trip of schedules(); track trip.tripTemplateId) {
+                    <option [value]="trip.tripTemplateId">
+                      {{ trip.lineCode }} — {{ trip.stopTimes[0]?.scheduledTime }} ({{ trip.date }})
+                    </option>
+                  }
+                </select>
+              </label>
+              <label>
+                Trip date
+                <input
+                  name="disruptionTargetDate"
+                  [(ngModel)]="disruptionDraft.targetDate"
+                  type="date"
+                  required
+                />
+              </label>
+            }
+            @if (disruptionDraft.scope === 'Stop' || disruptionDraft.type === 'Diversion') {
+              <label>
+                Affected stops
+                <select
+                  name="affectedStops"
+                  [(ngModel)]="disruptionDraft.affectedStopIds"
+                  multiple
+                  required
+                  size="3"
+                >
+                  @for (stop of stops(); track stop.id) {
+                    <option [value]="stop.id">{{ stop.code }} — {{ stop.name }}</option>
+                  }
+                </select>
+              </label>
+            }
+            <label>
+              Starts
+              <input
+                name="disruptionStarts"
+                [(ngModel)]="disruptionDraft.startsAtLocal"
+                type="datetime-local"
+                required
+              />
+            </label>
+            <label>
+              Ends
+              <input
+                name="disruptionEnds"
+                [(ngModel)]="disruptionDraft.endsAtLocal"
+                type="datetime-local"
+                required
+              />
+            </label>
+            @if (disruptionDraft.type === 'Delay') {
+              <label>
+                Delay (minutes)
+                <input
+                  name="delayMinutes"
+                  [(ngModel)]="disruptionDraft.delayMinutes"
+                  type="number"
+                  min="1"
+                  required
+                />
+              </label>
+            }
+          </div>
+          <label>
+            Description
+            <textarea
+              name="disruptionDescription"
+              [(ngModel)]="disruptionDraft.description"
+              maxlength="1000"
+              rows="2"
+              required
+            ></textarea>
+          </label>
+          <button class="button button-dark" type="submit" [disabled]="!!busyAction()">
+            {{ busyAction() === 'disruption' ? 'Registering…' : 'Register disruption' }}
+          </button>
+        </form>
+        <div class="table-toolbar">
+          <div>
+            <strong>Active disruptions</strong>
+            <small>Close a disruption when service returns to normal.</small>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>TYPE</th>
+                <th>SCOPE</th>
+                <th>DESCRIPTION</th>
+                <th>STARTED</th>
+                <th>ACTION</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (disruption of disruptions(); track disruption.id) {
+                <tr>
+                  <td>
+                    <span class="table-status status-warn">{{ disruption.type }}</span>
+                  </td>
+                  <td>{{ disruption.scope }} · {{ lineCode(disruption.targetLineId) }}</td>
+                  <td>{{ disruption.description }}</td>
+                  <td>{{ disruption.startsAtUtc | date: 'short' }}</td>
+                  <td>
+                    <button
+                      class="row-action"
+                      type="button"
+                      [disabled]="!!busyAction()"
+                      (click)="closeDisruption(disruption.id)"
+                    >
+                      {{ busyAction() === disruption.id ? 'Closing…' : 'Close' }}
+                    </button>
+                  </td>
+                </tr>
+              } @empty {
+                <tr>
+                  <td colspan="5">No active disruptions.</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
       }
       @case ('occupancy') {
-        <div class="table-toolbar"><div><strong>Trip occupancy</strong><small>Staff-only capacity and boarding counts.</small></div><span class="sample-time">{{ date() }}</span></div>
-        @if (occupancyLoading()) { <p class="loading-state">Loading occupancy…</p> }
-        <div class="table-scroll"><table>
-          <thead><tr><th>LINE</th><th>CAPACITY</th><th>OCCUPANCY</th><th>AVAILABLE</th><th>LOAD</th></tr></thead>
-          <tbody>
-            @for (occupancy of occupancies(); track occupancy.tripTemplateId) {
-              <tr><td>{{ lineCode(occupancy.lineId) }}</td><td>{{ occupancy.capacity }}</td>
-                <td>{{ occupancy.occupancy }}</td><td>{{ occupancy.availableCapacity }}</td>
-                <td>{{ occupancy.level }}</td></tr>
-            } @empty { @if (!occupancyLoading()) { <tr><td colspan="5">No occupancy data available.</td></tr> } }
-          </tbody>
-        </table></div>
+        <div class="table-toolbar">
+          <div>
+            <strong>Trip occupancy</strong>
+            <small>Staff-only capacity and boarding counts.</small>
+          </div>
+          <span class="sample-time">{{ date() }}</span>
+        </div>
+        @if (occupancyLoading()) {
+          <p class="loading-state">Loading occupancy…</p>
+        }
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>LINE</th>
+                <th>CAPACITY</th>
+                <th>OCCUPANCY</th>
+                <th>AVAILABLE</th>
+                <th>LOAD</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (occupancy of occupancies(); track occupancy.tripTemplateId) {
+                <tr>
+                  <td>{{ lineCode(occupancy.lineId) }}</td>
+                  <td>{{ occupancy.capacity }}</td>
+                  <td>{{ occupancy.occupancy }}</td>
+                  <td>{{ occupancy.availableCapacity }}</td>
+                  <td>{{ occupancy.level }}</td>
+                </tr>
+              } @empty {
+                @if (!occupancyLoading()) {
+                  <tr>
+                    <td colspan="5">No occupancy data available.</td>
+                  </tr>
+                }
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+      @case ('validator') {
+        <form class="action-card wide-card" (ngSubmit)="validateTicket()">
+          <h3>Simulated ticket validation</h3>
+          <p class="form-hint">
+            Submits a staff validation request; the backend records the result.
+          </p>
+          <div class="form-fields">
+            <label>
+              Ticket ID
+              <input
+                name="validationTicketId"
+                [(ngModel)]="validatorDraft.ticketId"
+                required
+                pattern="[0-9a-fA-F-]{36}"
+                autocomplete="off"
+              />
+            </label>
+            <label>
+              Scheduled trip
+              <select name="validationTrip" [(ngModel)]="validatorDraft.tripTemplateId" required>
+                <option value="" disabled>Select a trip</option>
+                @for (trip of schedules(); track trip.tripTemplateId) {
+                  <option [value]="trip.tripTemplateId">
+                    {{ trip.lineCode }} — {{ trip.stopTimes[0]?.scheduledTime }} ({{ trip.date }})
+                  </option>
+                }
+              </select>
+            </label>
+            <label>
+              Trip date
+              <input
+                name="validationDate"
+                [(ngModel)]="validatorDraft.tripDate"
+                type="date"
+                required
+              />
+            </label>
+          </div>
+          <button class="button button-dark" type="submit" [disabled]="!!busyAction()">
+            {{ busyAction() === 'validator' ? 'Validating…' : 'Validate ticket' }}
+          </button>
+        </form>
+        @if (validationResult(); as result) {
+          <section class="validation-result" aria-live="polite">
+            <strong [class.status-good]="result.accepted" [class.status-warn]="!result.accepted">
+              {{ result.accepted ? 'Accepted' : 'Rejected' }}
+            </strong>
+            <span>Reason: {{ result.reasonCode || '—' }}</span>
+            <span>Remaining journeys: {{ result.remainingJourneys ?? '—' }}</span>
+            <span>Occupancy: {{ result.occupancy ?? '—' }}</span>
+            <span>Ticket state: {{ result.ticketState || '—' }}</span>
+          </section>
+        }
       }
     }
-    <div class="table-footer">Operational data comes from Metro Core. Editing actions are not part of this connection yet.</div>
+    <div class="table-footer">
+      Operational commands are submitted to Metro Core; server authorization and validation remain
+      authoritative.
+    </div>
   </section>
 }

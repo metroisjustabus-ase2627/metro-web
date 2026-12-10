@@ -8,7 +8,8 @@
 - `MetroApi` in `src/app/core/metro-api.service.ts` uses relative `/api/v1/...` URLs and unwraps Core `ApiResult<T>` envelopes.
 - `proxy.conf.json` routes Core endpoints to `localhost:8080` and subscriptions/notifications to the separate `localhost:8081` notifications host during `ng serve`.
 - Nginx routes `/api/v1/subscriptions`, `/api/v1/notifications`, and `/api/v1/staff/history/notifications` to `${NOTIFICATIONS_UPSTREAM}`; other `/api/` paths go to `${API_UPSTREAM}`.
-- Dev and production compose files configure both upstreams at runtime; the compiled Angular assets do not embed host-specific API URLs.
+- Dev and production compose files configure both upstreams at runtime; their notifications host default is port `8090`, while the local `ng serve` proxy uses port `8081`.
+- The production web container binds host port `80` by default. Notification and Core Nginx locations use a five-second `proxy_read_timeout`.
 - `apiErrorMessage` converts connection, authentication, authorization, conflict, rate-limit, and server failures to concise UI messages.
 
 ## 2. Authentication and authorization
@@ -25,7 +26,8 @@
 - Tickets page loads saleable ticket types and the current passenger's tickets. Purchases send an `Idempotency-Key` and refresh the wallet after success.
 - Updates page loads in-app notifications and subscriptions, marks notifications read, and creates/updates/removes subscriptions.
 - Staff page loads lines, schedules, ticket types, active disruptions, and occupancy. History page loads validation totals and paginated disruption history.
-- Staff write endpoints exist in Core but the corresponding frontend forms/actions are not yet implemented.
+- Staff page can create stops, create ordered lines, upsert schedules, register/close disruptions, create ticket types, and submit simulated ticket validations. Each command uses the typed `MetroApi` facade and displays success or backend error feedback.
+- Capacity editing is not implemented. Staff inputs are presentation-level validation only; Core remains authoritative for command validation.
 
 ## 4. Data and security boundary
 

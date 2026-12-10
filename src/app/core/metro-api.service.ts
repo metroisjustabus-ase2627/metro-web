@@ -4,17 +4,21 @@ import { map, Observable } from 'rxjs';
 import {
   ActiveDisruption,
   ApiEnvelope,
+  DisruptionScope,
+  DisruptionType,
   InAppNotification,
   LoginTokens,
   NetworkLine,
   PagedResult,
   ScheduledTrip,
+  ServiceDayType,
   StaffTripOccupancy,
   StopReference,
   Subscription,
   Ticket,
   TicketType,
   ValidationReport,
+  ValidationResult,
   UserProfile,
 } from './metro-api.models';
 
@@ -23,7 +27,9 @@ export class MetroApi {
   private readonly http = inject(HttpClient);
 
   login(email: string, password: string): Observable<LoginTokens> {
-    return this.data(this.http.post<ApiEnvelope<LoginTokens>>('/api/v1/login', { email, password }));
+    return this.data(
+      this.http.post<ApiEnvelope<LoginTokens>>('/api/v1/login', { email, password }),
+    );
   }
 
   register(name: string, email: string, password: string): Observable<{ id: string }> {
@@ -48,6 +54,43 @@ export class MetroApi {
     return this.data(this.http.get<ApiEnvelope<StopReference[]>>('/api/v1/stops'));
   }
 
+  createStop(code: string, name: string): Observable<{ id: string }> {
+    return this.data(this.http.post<ApiEnvelope<{ id: string }>>('/api/v1/stops', { code, name }));
+  }
+
+  createLine(
+    code: string,
+    name: string,
+    defaultCapacity: number,
+    stopIds: string[],
+  ): Observable<{ id: string }> {
+    return this.data(
+      this.http.post<ApiEnvelope<{ id: string }>>('/api/v1/lines', {
+        code,
+        name,
+        defaultCapacity,
+        stopIds,
+      }),
+    );
+  }
+
+  upsertSchedule(
+    lineId: string,
+    serviceDayType: ServiceDayType,
+    effectiveFrom: string,
+    trips: Array<{
+      capacityOverride: number | null;
+      stopTimes: Array<{ stopId: string; expectedTime: string }>;
+    }>,
+  ): Observable<{ id: string }> {
+    return this.data(
+      this.http.put<ApiEnvelope<{ id: string }>>(
+        `/api/v1/lines/${encodeURIComponent(lineId)}/schedules`,
+        { serviceDayType, effectiveFrom, trips },
+      ),
+    );
+  }
+
   lineTrips(lineId: string, date: string): Observable<ScheduledTrip[]> {
     const query = encodeURIComponent(date);
     return this.data(
@@ -58,15 +101,44 @@ export class MetroApi {
   }
 
   activeDisruptions(): Observable<ActiveDisruption[]> {
+    return this.data(this.http.get<ApiEnvelope<ActiveDisruption[]>>('/api/v1/disruptions/active'));
+  }
+
+  createDisruption(disruption: {
+    type: DisruptionType;
+    scope: DisruptionScope;
+    targetLineId: string | null;
+    targetTripTemplateId: string | null;
+    targetDate: string | null;
+    startsAtUtc: string;
+    endsAtUtc: string;
+    delayMinutes: number | null;
+    description: string;
+    affectedStopIds: string[];
+  }): Observable<{ id: string }> {
     return this.data(
-      this.http.get<ApiEnvelope<ActiveDisruption[]>>('/api/v1/disruptions/active'),
+      this.http.post<ApiEnvelope<{ id: string }>>('/api/v1/disruptions', disruption),
     );
+  }
+
+  closeDisruption(id: string): Observable<unknown> {
+    return this.http.post(`/api/v1/disruptions/${encodeURIComponent(id)}/close`, {});
   }
 
   ticketTypes(includeWithdrawn = false): Observable<TicketType[]> {
     const query = includeWithdrawn ? '?includeWithdrawn=true' : '';
+    return this.data(this.http.get<ApiEnvelope<TicketType[]>>(`/api/v1/ticket-types${query}`));
+  }
+
+  createTicketType(ticketType: {
+    name: string;
+    price: number;
+    validityDurationMinutes: number;
+    conditionsOfUse: string;
+    permittedJourneys: number | null;
+  }): Observable<{ id: string }> {
     return this.data(
-      this.http.get<ApiEnvelope<TicketType[]>>(`/api/v1/ticket-types${query}`),
+      this.http.post<ApiEnvelope<{ id: string }>>('/api/v1/ticket-types', ticketType),
     );
   }
 
@@ -130,6 +202,22 @@ export class MetroApi {
       this.http.get<ApiEnvelope<StaffTripOccupancy>>(
         `/api/v1/staff/trips/${encodeURIComponent(tripTemplateId)}/${encodeURIComponent(date)}/occupancy`,
       ),
+    );
+  }
+
+  validateTicket(
+    ticketId: string,
+    tripTemplateId: string,
+    tripDate: string,
+    timestampUtc: string,
+  ): Observable<ValidationResult> {
+    return this.data(
+      this.http.post<ApiEnvelope<ValidationResult>>('/api/v1/validations', {
+        ticketId,
+        tripTemplateId,
+        tripDate,
+        timestampUtc,
+      }),
     );
   }
 
