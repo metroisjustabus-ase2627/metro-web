@@ -1,5 +1,18 @@
 # Validation — `accounts-access`
 
+## Current verification — 2026-12-10
+
+| Check | Result |
+| --- | --- |
+| `npm run format` / `npm run format:check` | Passed; Prettier completed and all source files are formatted. |
+| `npx --prefix metro-web tsc --noEmit -p metro-web/tsconfig.app.json` | Passed with no diagnostics. |
+| `npm run build` | Passed; Angular reported stylesheet-budget warnings only. |
+| `npm run test:ci` | Passed: 5 files, 10 tests; includes `auth-session.spec.ts` and `app.spec.ts`. |
+| `npm audit` | Passed: 0 vulnerabilities after the Vite override. |
+| Browser/backend E2E | Not run; user will perform the browser check. |
+
+The original TDD planning and baseline notes below are historical. Current partial implementation status is recorded above and in `.status`; automated checks do not prove live authentication or authorization behavior.
+
 - **Feature folder:** `.ai/sdd/specs/accounts-access/`
 - **Last updated:** 2026-11-29
 

@@ -3,6 +3,7 @@
   "project": "MetroIsJustABus",
   "repository": "metro-web",
   "updatedAt": "2026-12-10",
+  "updatedAt": "2026-12-10",
   "specReference": "docs/spec/requirements.md (v2) + Automated_Software_Development_Project_Complete.v1.1.pdf",
   "summary": {
     "totalRequirements": 71,
@@ -242,9 +243,7 @@
       ],
       "sddFeature": ".ai/sdd/specs/disruptions/",
       "tasks": [
-        "WEB-DIS-T01",
-        "WEB-DIS-T03",
-        "WEB-DIS-T04"
+        "WEB-API-T08"
       ],
       "code": [
         "src/app/pages/staff.page.ts",
@@ -269,9 +268,7 @@
       ],
       "sddFeature": ".ai/sdd/specs/disruptions/",
       "tasks": [
-        "WEB-DIS-T01",
-        "WEB-DIS-T03",
-        "WEB-DIS-T04"
+        "WEB-API-T08"
       ],
       "code": [
         "src/app/pages/staff.page.ts",
@@ -295,8 +292,7 @@
       ],
       "sddFeature": ".ai/sdd/specs/disruptions/",
       "tasks": [
-        "WEB-DIS-T01",
-        "WEB-DIS-T03"
+        "WEB-API-T08"
       ],
       "code": [
         "src/app/pages/staff.page.ts",
@@ -347,8 +343,8 @@
       ],
       "sddFeature": ".ai/sdd/specs/tickets/",
       "tasks": [
-        "WEB-TKT-T02",
-        "WEB-TKT-T04"
+        "WEB-API-T04",
+        "WEB-API-T08"
       ],
       "code": [
         "src/app/pages/tickets.page.ts",
@@ -373,8 +369,8 @@
       ],
       "sddFeature": ".ai/sdd/specs/tickets/",
       "tasks": [
-        "WEB-TKT-T01",
-        "WEB-TKT-T04"
+        "WEB-API-T04",
+        "WEB-API-T08"
       ],
       "code": [
         "src/app/pages/tickets.page.ts",
@@ -528,8 +524,8 @@
       ],
       "sddFeature": ".ai/sdd/specs/ticket-validation-occupancy/",
       "tasks": [
-        "WEB-VAL-T01",
-        "WEB-VAL-T03"
+        "WEB-API-T06",
+        "WEB-API-T08"
       ],
       "code": [
         "src/app/pages/staff.page.ts",
@@ -579,9 +575,7 @@
       ],
       "sddFeature": ".ai/sdd/specs/ticket-validation-occupancy/",
       "tasks": [
-        "WEB-VAL-T01",
-        "WEB-VAL-T03",
-        "WEB-VAL-T04"
+        "WEB-API-T06"
       ],
       "code": [
         "src/app/pages/network.page.ts",
@@ -605,9 +599,7 @@
       ],
       "sddFeature": ".ai/sdd/specs/ticket-validation-occupancy/",
       "tasks": [
-        "WEB-VAL-T01",
-        "WEB-VAL-T03",
-        "WEB-VAL-T04"
+        "WEB-API-T06"
       ],
       "code": [
         "src/app/pages/network.page.ts",
@@ -632,8 +624,7 @@
       ],
       "sddFeature": ".ai/sdd/specs/ticket-validation-occupancy/",
       "tasks": [
-        "WEB-VAL-T01",
-        "WEB-VAL-T02"
+        "WEB-API-T06"
       ],
       "code": [
         "src/app/pages/network.page.ts",
@@ -658,8 +649,7 @@
       ],
       "sddFeature": ".ai/sdd/specs/network-maintenance/",
       "tasks": [
-        "WEB-OPS-T03",
-        "WEB-OPS-T04"
+        "WEB-API-T06"
       ],
       "code": [
         "src/app/pages/network.page.ts",
@@ -683,10 +673,7 @@
       ],
       "sddFeature": ".ai/sdd/specs/accounts-access/",
       "tasks": [
-        "WEB-ACC-T03",
-        "WEB-ACC-T04",
-        "WEB-ACC-T05",
-        "WEB-ACC-T06"
+        "WEB-API-T02"
       ],
       "code": [
         "src/app/pages/auth.page.ts",
@@ -713,12 +700,7 @@
       ],
       "sddFeature": ".ai/sdd/specs/accounts-access/",
       "tasks": [
-        "WEB-ACC-T01",
-        "WEB-ACC-T03",
-        "WEB-ACC-T04",
-        "WEB-ACC-T05",
-        "WEB-ACC-T06",
-        "WEB-ACC-T07"
+        "WEB-API-T02"
       ],
       "code": [
         "src/app/pages/auth.page.ts",
@@ -772,8 +754,7 @@
       ],
       "sddFeature": ".ai/sdd/specs/subscriptions-notifications/",
       "tasks": [
-        "WEB-SUB-T01",
-        "WEB-SUB-T03"
+        "WEB-API-T05"
       ],
       "code": [
         "src/app/pages/updates.page.ts",
@@ -796,8 +777,7 @@
       ],
       "sddFeature": ".ai/sdd/specs/subscriptions-notifications/",
       "tasks": [
-        "WEB-SUB-T01",
-        "WEB-SUB-T03"
+        "WEB-API-T05"
       ],
       "code": [
         "src/app/pages/updates.page.ts",
@@ -821,8 +801,7 @@
       ],
       "sddFeature": ".ai/sdd/specs/subscriptions-notifications/",
       "tasks": [
-        "WEB-SUB-T01",
-        "WEB-SUB-T03"
+        "WEB-API-T05"
       ],
       "code": [
         "src/app/pages/updates.page.ts",
@@ -847,8 +826,7 @@
       ],
       "sddFeature": ".ai/sdd/specs/subscriptions-notifications/",
       "tasks": [
-        "WEB-SUB-T04",
-        "WEB-SUB-T05"
+        "WEB-API-T05"
       ],
       "code": [
         "src/app/pages/updates.page.ts",
@@ -872,8 +850,7 @@
       ],
       "sddFeature": ".ai/sdd/specs/subscriptions-notifications/",
       "tasks": [
-        "WEB-SUB-T01",
-        "WEB-SUB-T04"
+        "WEB-API-T05"
       ],
       "code": [
         "src/app/pages/updates.page.ts",
@@ -896,7 +873,7 @@
       ],
       "sddFeature": ".ai/sdd/specs/subscriptions-notifications/",
       "tasks": [
-        "WEB-SUB-T05"
+        "WEB-API-T05"
       ],
       "code": [
         "src/app/pages/updates.page.ts",
@@ -919,10 +896,7 @@
       ],
       "sddFeature": ".ai/sdd/specs/history-reporting/",
       "tasks": [
-        "WEB-HIS-T01",
-        "WEB-HIS-T02",
-        "WEB-HIS-T03",
-        "WEB-HIS-T04"
+        "WEB-API-T06"
       ],
       "code": [
         "src/app/pages/history.page.ts",
@@ -944,10 +918,7 @@
       ],
       "sddFeature": ".ai/sdd/specs/history-reporting/",
       "tasks": [
-        "WEB-HIS-T01",
-        "WEB-HIS-T02",
-        "WEB-HIS-T03",
-        "WEB-HIS-T05"
+        "WEB-API-T06"
       ],
       "code": [
         "src/app/pages/history.page.ts",
@@ -969,8 +940,7 @@
       ],
       "sddFeature": ".ai/sdd/specs/history-reporting/",
       "tasks": [
-        "WEB-HIS-T03",
-        "WEB-HIS-T04"
+        "WEB-API-T06"
       ],
       "code": [
         "src/app/pages/history.page.ts",
@@ -1010,10 +980,8 @@
       ],
       "sddFeature": ".ai/sdd/specs/subscriptions-notifications/",
       "tasks": [
-        "WEB-SUB-T01",
-        "WEB-SUB-T04",
-        "WEB-SUB-T05",
-        "WEB-HIS-T05"
+        "WEB-API-T01",
+        "WEB-API-T05"
       ],
       "code": [
         "src/app/core/api-error.ts",
@@ -1130,13 +1098,8 @@
       ],
       "sddFeature": ".ai/sdd/specs/accounts-access/",
       "tasks": [
-        "WEB-ACC-T05",
-        "WEB-ACC-T06",
-        "WEB-OPS-T04",
-        "WEB-DIS-T03",
-        "WEB-TKT-T03",
-        "WEB-VAL-T03",
-        "WEB-HIS-T02"
+        "WEB-API-T02",
+        "WEB-API-T06"
       ],
       "code": [
         "src/app/core/auth.guards.ts",
@@ -1309,7 +1272,7 @@
       ],
       "sddFeature": ".ai/sdd/specs/subscriptions-notifications/",
       "tasks": [
-        "WEB-SUB-T02"
+        "WEB-API-T01"
       ],
       "code": [
         "Dockerfile",

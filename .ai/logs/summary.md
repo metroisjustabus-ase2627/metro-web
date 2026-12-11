@@ -7,7 +7,7 @@ Generated 2026-12-10T17:17:34.031Z from `.ai/logs/sessions/`. Do not edit by han
 | Metric | Value |
 |---|---|
 | Sessions | 4 |
-| Prompts | 8 |
+| Prompts | 9 |
 | Avg prompts per session (iterations) | 2.0 |
 | Files edited by agents (events) | 47 |
 | Human reviews recorded | 11 |
@@ -21,7 +21,7 @@ Generated 2026-12-10T17:17:34.031Z from `.ai/logs/sessions/`. Do not edit by han
 | Member | Prompts |
 |---|---|
 | Philipnick | 4 |
-| ImaJellyfis | 2 |
+| ImaJellyfis | 3 |
 | pepeeemv | 1 |
 | TitanGamer179 | 1 |
 
@@ -30,7 +30,7 @@ Generated 2026-12-10T17:17:34.031Z from `.ai/logs/sessions/`. Do not edit by han
 | Tool | Prompts |
 |---|---|
 | claude-ai | 4 |
-| copilot | 2 |
+| copilot | 3 |
 | antigravity | 2 |
 
 ### Model
@@ -38,7 +38,7 @@ Generated 2026-12-10T17:17:34.031Z from `.ai/logs/sessions/`. Do not edit by han
 | Model | Prompts |
 |---|---|
 | claude-opus-5-5 | 4 |
-| — | 2 |
+| — | 3 |
 | antigravity-agent | 2 |
 
 ### Phase
@@ -48,6 +48,7 @@ Generated 2026-12-10T17:17:34.031Z from `.ai/logs/sessions/`. Do not edit by han
 | spec | 3 |
 | code | 2 |
 | ci | 2 |
+| documentation | 1 |
 | review | 1 |
 
 ### Requirement / task ref
@@ -75,15 +76,20 @@ Generated 2026-12-10T17:17:34.031Z from `.ai/logs/sessions/`. Do not edit by han
 | FR-HIS-01 | 1 |
 | FR-DIS-01 | 1 |
 | FR-TKT-01 | 1 |
+| WEB-API-T07 | 1 |
+| WEB-API-T09 | 1 |
+| CON-ARC-02 | 1 |
 | CON-DEP-03 | 1 |
+| CON-DEP-05 | 1 |
 | CON-CI-03 | 1 |
 
 ### Day
 
 | Day | Prompts |
 |---|---|
-| 2026-12-03 | 4 |
-| 2026-12-09 | 1 |
-| 2026-12-10 | 1 |
-| 2026-12-04 | 1 |
 | 2026-11-24 | 1 |
+| 2026-12-03 | 4 |
+| 2026-12-04 | 1 |
+| 2026-12-09 | 2 |
+| 2026-12-10 | 3 |
+

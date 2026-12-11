@@ -1,5 +1,18 @@
 # Validation — `subscriptions-notifications`
 
+## Current verification — 2026-12-10
+
+| Check | Result |
+| --- | --- |
+| `npm run format` / `npm run format:check` | Passed; Prettier completed and all source files are formatted. |
+| `npx --prefix metro-web tsc --noEmit -p metro-web/tsconfig.app.json` | Passed with no diagnostics. |
+| `npm run build` | Passed; Angular reported stylesheet-budget warnings only. |
+| `npm run test:ci` | Passed: 5 files, 10 tests; no dedicated updates-page or Notifications outage test is present. |
+| `npm audit` | Passed: 0 vulnerabilities after the Vite override. |
+| Browser/backend E2E | Not run; user will perform the browser check. |
+
+The original TDD planning and baseline notes below are historical. Current partial implementation status is recorded above and in `.status`; live Notifications routing and outage/recovery behavior remain unverified.
+
 - **Feature folder:** `.ai/sdd/specs/subscriptions-notifications/`
 - **Status:** Specification drafted & AI-reviewed (team sign-off 2026-12-03, `Q-02` accepted; see `.ai/sdd/decision-log.md`); **implementation and executable tests not yet started (TDD baseline)**.
 

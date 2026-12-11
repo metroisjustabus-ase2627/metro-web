@@ -3,6 +3,15 @@
 - **Feature folder:** `.ai/sdd/specs/network-consultation/`
 - **Traces to:** `FR-NET-01`, `FR-NET-02`, `FR-NET-03`, `NFR-AV-01`, `D-04`
 
+## Current integration status — 2026-12-10
+
+| Current path | Evidence | State / remaining work |
+| --- | --- | --- |
+| `WEB-API-T03` | `src/app/pages/network.page.ts`, `src/app/core/metro-api.service.ts` | Public lines, date-based line trips, and selected-trip stop times are wired. Stop-specific schedule routes and full requirement acceptance are not verified. |
+| Verification | `src/app/pages/network.page.spec.ts` | Network rendering test and shared automated checks pass; live browser/backend and outage scenarios remain unverified. |
+
+The detailed tasks below describe the original module-specific acceptance plan. Their `Pending` values refer to those exact scenario tests and components, not absence of the shared-app integration above.
+
 | Task ID | Description | Requirement(s) / Scenario(s) | Area / Files | Depends On | Verifiable Completion Condition | Status |
 | --- | --- | --- | --- | --- | --- | :---: |
 | `WEB-NET-T01` | Write failing Vitest component/service tests for anonymous line listing (`WEB-NET-S1`), line/stop date queries (`WEB-NET-S2`), and trip detail `200`/`404` states (`WEB-NET-S3`) before UI code (TDD Red baseline) | `FR-NET-01..03`, `WEB-NET-S1..S3` | `src/app/network/*.spec.ts` | Team sign-off on specification | Tests fail against missing `src/app/network/` module; baseline recorded in `validation.md` | Pending |

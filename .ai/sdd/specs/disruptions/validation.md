@@ -1,5 +1,18 @@
 # Validation — `disruptions`
 
+## Current verification — 2026-12-10
+
+| Check | Result |
+| --- | --- |
+| `npm run format` / `npm run format:check` | Passed; Prettier completed and all source files are formatted. |
+| `npx --prefix metro-web tsc --noEmit -p metro-web/tsconfig.app.json` | Passed with no diagnostics. |
+| `npm run build` | Passed; Angular reported stylesheet-budget warnings only. |
+| `npm run test:ci` | Passed: 5 files, 10 tests; Staff form rendering passed, but disruption mutation payloads have no focused test. |
+| `npm audit` | Passed: 0 vulnerabilities after the Vite override. |
+| Browser/backend E2E | Not run; user will perform the browser check. |
+
+The original TDD planning and baseline notes below are historical. Current partial implementation status is recorded above and in `.status`; live scope-specific creation, closure, and passenger-visible outcomes remain unverified.
+
 - **Feature folder:** `.ai/sdd/specs/disruptions/`
 - **Status:** Specification drafted & AI-reviewed (team sign-off 2026-12-03; see `.ai/sdd/decision-log.md`); **implementation and executable tests not yet started (TDD baseline)**.
 

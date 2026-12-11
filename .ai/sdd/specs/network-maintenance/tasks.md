@@ -3,6 +3,15 @@
 - **Feature folder:** `.ai/sdd/specs/network-maintenance/`
 - **Traces to:** `FR-OPS-01`, `FR-OPS-02`, `FR-OPS-03`, `FR-OCC-04`, `NFR-SEC-02`
 
+## Current integration status — 2026-12-10
+
+| Current path | Evidence | State / remaining work |
+| --- | --- | --- |
+| `WEB-API-T08` | `src/app/pages/staff.page.ts`, `src/app/pages/staff.page.html`, `src/app/core/metro-api.service.ts` | Staff can create stops, ordered lines, and schedules. Edit flows and all planned field-validation scenarios are not implemented or verified. |
+| Verification | `src/app/pages/staff.page.spec.ts`, `src/app/core/metro-api.service.spec.ts` | Shared suite passes; form rendering and selected line/schedule payloads are tested. Live backend operations remain unverified. |
+
+The detailed tasks below describe the original module-specific acceptance plan. Their `Pending` values refer to those exact scenario tests and components, not absence of the shared-app integration above.
+
 | Task ID | Description | Requirement(s) / Scenario(s) | Area / Files | Depends On | Verifiable Completion Condition | Status |
 | --- | --- | --- | --- | --- | --- | :---: |
 | `WEB-OPS-T01` | Write failing Vitest tests for `NetworkAdminApi`, `<2` stops and non-increasing stop-time validation feedback (`WEB-OPS-S1..S3`), and `roleGuard('Staff')` (`WEB-OPS-S4`) before UI code (TDD Red baseline) | `FR-OPS-01..03`, `FR-OCC-04`, `NFR-SEC-02`, `WEB-OPS-S1..S4` | `src/app/ops/network/*.spec.ts` | Team sign-off on specification | Tests fail against missing `src/app/ops/network/` module; baseline recorded in `validation.md` | Pending |
