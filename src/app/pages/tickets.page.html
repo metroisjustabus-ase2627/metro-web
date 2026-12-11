@@ -54,6 +54,9 @@
               <span class="ticket-label">{{ ticket.state }}</span>
               <h3>{{ ticket.typeName }}</h3>
               <p>{{ ticket.conditionsOfUse }}</p>
+              <small
+                >ID: <code>{{ ticket.id }}</code></small
+              >
             </div>
             <div class="ticket-live-meta">
               <strong>€ {{ ticket.price | number: '1.2-2' }}</strong>
