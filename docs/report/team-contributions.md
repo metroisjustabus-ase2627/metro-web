@@ -8,16 +8,16 @@
   - Updated the Dev and production VM delivery model, canonical Passenger/Staff roles, architecture decision records, and accounts-access SDD materials.
   - Recorded verification across build, unit tests, Prettier, TypeScript, and Compose configurations.
 
-- **Filippo Nicotra (`Philipnick`) — SDD, delivery-process review, and Prod ops**
+- **Filippo Nicotra (`Philipnick`) — SDD, delivery-process review, and Prod ops** *(estimated total project effort: ~60 h)*
   - Reviewed SDD alignment against review feedback and updated specification/status artifacts.
   - Fixed Prettier formatting across 13 files, restored 5 s Nginx proxy timeouts, aligned Dev/Prod VM `.env` `NOTIFICATIONS_UPSTREAM` to `:8090`, merged PR #2/#3/#4 into `main` (`df94cd9`), and archived the 39-run pipeline metrics export (`docs/evidence/ci-metrics-metro-web-2026-12-10.md`).
   - Recorded work on VM deployment workflows and VM setup runbook.
 
-- **Pepe (`pepeeemv`) — Traceability and cross-repository SDD consistency**
+- **Jose Francisco Muñoz Verdejo (`pepeeemv`) — Traceability and cross-repository SDD consistency** *(estimated total project effort: ~60 h)*
   - Verified shared requirements, decision-log, and metrics-plan copies across Metro Core and Metro Web.
   - Updated feature status records and requirement traceability entries across the specifications.
 
-- **João (`ImaJellyfis`) — Angular UI, Metro Core integration, and verification**
+- **João (`ImaJellyfis`) — Angular UI, Metro Core integration, and verification** *(estimated total project effort: ~50 h)*
   - Implemented the passenger/staff UI preview and documented which screens initially used illustrative local data.
   - Added typed Metro Core calls and Staff command forms for stops, lines, schedules, disruptions, ticket types, and simulated validation.
   - Updated deployment defaults, formatting, Nginx proxy timeouts, README, and per-feature SDD tasks/validation records; pinned nested `vite` to `8.3.8` and hardened CI SCA to `npm audit --audit-level=high` (`0` vulnerabilities on `9d5bad3`).
@@ -25,4 +25,4 @@
 
 ## Contribution Evidence and Caveats
 
-The session logs and reconciled `.ai/logs/summary.md` (`2026-12-11`) establish the activities above. Confirm remaining individual effort estimates with the team before final submission.
+The session logs and reconciled `.ai/logs/summary.md` (`2026-12-11`) establish the activities above. Confirmed total team effort across both repositories is approximately **240 h** (Daniel ~70 h, Jose Francisco Muñoz Verdejo ~60 h, Filippo Nicotra ~60 h, João ~50 h).
