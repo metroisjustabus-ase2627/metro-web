@@ -1,6 +1,6 @@
 # AI usage summary
 
-Generated 2026-12-10T17:17:34.031Z from `.ai/logs/sessions/`. Do not edit by hand: run `node .ai/logs/tools/report.mjs`.
+Generated 2026-12-11T13:45:50.460Z from `.ai/logs/sessions/`. Do not edit by hand: run `node .ai/logs/tools/report.mjs`.
 
 ## Overview
 
@@ -8,8 +8,8 @@ Generated 2026-12-10T17:17:34.031Z from `.ai/logs/sessions/`. Do not edit by han
 |---|---|
 | Sessions | 4 |
 | Prompts | 9 |
-| Avg prompts per session (iterations) | 2.0 |
-| Files edited by agents (events) | 47 |
+| Avg prompts per session (iterations) | 2.3 |
+| Files edited by agents (events) | 53 |
 | Human reviews recorded | 11 |
 | Accepted / Modified / Rejected | 73% / 27% / 0% |
 | Human review/fix time (min) | 100 |
@@ -60,10 +60,10 @@ Generated 2026-12-10T17:17:34.031Z from `.ai/logs/sessions/`. Do not edit by han
 | CON-PRC-03 | 4 |
 | CON-CI-01 | 3 |
 | CON-CI-02 | 3 |
+| NFR-REL-01 | 3 |
 | FR-VAL-01 | 3 |
 | CON-DEP-02 | 3 |
 | FR-OPS-01 | 2 |
-| NFR-REL-01 | 2 |
 | CON-CI-04 | 2 |
 | FR-ACC-02 | 2 |
 | CON-DEP-01 | 2 |
@@ -80,16 +80,14 @@ Generated 2026-12-10T17:17:34.031Z from `.ai/logs/sessions/`. Do not edit by han
 | WEB-API-T09 | 1 |
 | CON-ARC-02 | 1 |
 | CON-DEP-03 | 1 |
-| CON-DEP-05 | 1 |
 | CON-CI-03 | 1 |
 
 ### Day
 
 | Day | Prompts |
 |---|---|
-| 2026-11-24 | 1 |
 | 2026-12-03 | 4 |
+| 2026-12-10 | 2 |
+| 2026-12-09 | 1 |
 | 2026-12-04 | 1 |
-| 2026-12-09 | 2 |
-| 2026-12-10 | 3 |
-
+| 2026-11-24 | 1 |

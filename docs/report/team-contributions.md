@@ -1,7 +1,7 @@
 # Team Contributions — Metro Web
 
 > **Purpose:** Verified contribution summary for the final report across `metro-web`.
-> **Attribution note:** Backed by dated session records in `.ai/logs/sessions/`, the reconciled `.ai/logs/summary.md` (`2026-12-10`, `cbd4a9f`: 4 sessions, 8 prompts, 11 reviews, 100 min, 7 defects), and `docs/evidence/ci-metrics-metro-web-2026-12-10.md` (39 runs).
+> **Attribution note:** Backed by dated session records in `.ai/logs/sessions/`, the reconciled `.ai/logs/summary.md` (`2026-12-11`: 4 sessions, 9 prompts, 53 file edits, 11 reviews, 100 min, 7 defects), and `docs/evidence/ci-metrics-metro-web-2026-12-10.md` (39 runs).
 
 - **Daniel Ribeiro (`TitanGamer179`) — Deployment architecture and delivery constraints** *(estimated total project effort: ~70 h)*
   - Recorded work on removing GitHub Pages deployment in favor of an immutable Nginx container image.
@@ -20,9 +20,9 @@
 - **João (`ImaJellyfis`) — Angular UI, Metro Core integration, and verification**
   - Implemented the passenger/staff UI preview and documented which screens initially used illustrative local data.
   - Added typed Metro Core calls and Staff command forms for stops, lines, schedules, disruptions, ticket types, and simulated validation.
-  - Updated deployment defaults, formatting, Nginx proxy timeouts, README, and frontend-preview SDD records.
-  - Recorded build, unit-test, formatting, and TypeScript checks; live browser/backend verification remains outstanding.
+  - Updated deployment defaults, formatting, Nginx proxy timeouts, README, and per-feature SDD tasks/validation records; pinned nested `vite` to `8.3.8` and hardened CI SCA to `npm audit --audit-level=high` (`0` vulnerabilities on `9d5bad3`).
+  - Recorded build, unit-test, formatting, SCA, and TypeScript checks; live browser/backend verification remains outstanding.
 
 ## Contribution Evidence and Caveats
 
-The session logs and reconciled `.ai/logs/summary.md` (`2026-12-10`) establish the activities above. Confirm individual effort estimates with the team before final submission.
+The session logs and reconciled `.ai/logs/summary.md` (`2026-12-11`) establish the activities above. Confirm remaining individual effort estimates with the team before final submission.
