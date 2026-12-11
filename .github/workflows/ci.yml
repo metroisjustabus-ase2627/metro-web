@@ -96,7 +96,7 @@ jobs:
         run: npx tsc --noEmit -p tsconfig.app.json
 
       - name: Check vulnerable production npm packages (SCA)
-        run: npm audit --omit=dev --audit-level=high
+        run: npm audit --audit-level=high
 
       - name: Secret scan (Gitleaks OSS — CON-DEP-05)
         env:

@@ -2,15 +2,14 @@
   "schemaVersion": "2.0",
   "project": "MetroIsJustABus",
   "repository": "metro-web",
-  "updatedAt": "2026-12-10",
-  "updatedAt": "2026-12-10",
+  "updatedAt": "2026-12-11",
   "specReference": "docs/spec/requirements.md (v2) + Automated_Software_Development_Project_Complete.v1.1.pdf",
   "summary": {
     "totalRequirements": 71,
     "functional": 37,
     "nonFunctional": 15,
     "constraints": 19,
-    "sddFeatureFolders": 9
+    "sddFeatureFolders": 10
   },
   "items": [
     {
@@ -137,7 +136,8 @@
       "tasks": [
         "WEB-OPS-T01",
         "WEB-OPS-T02",
-        "WEB-OPS-T03"
+        "WEB-OPS-T03",
+        "WEB-API-T08"
       ],
       "code": [
         "src/app/pages/staff.page.ts",
@@ -148,7 +148,7 @@
         "src/app/pages/staff.page.spec.ts",
         "src/app/core/metro-api.service.spec.ts"
       ],
-      "status": "implemented-ui-wired-unit-and-contract-tested-browser-e2e-pending"
+      "status": "partial-staff-stop-line-ui-and-selected-contract-tests-acceptance-pending"
     },
     {
       "requirementId": "FR-OPS-02",
@@ -164,7 +164,8 @@
       "sddFeature": ".ai/sdd/specs/network-maintenance/",
       "tasks": [
         "WEB-OPS-T01",
-        "WEB-OPS-T04"
+        "WEB-OPS-T04",
+        "WEB-API-T08"
       ],
       "code": [
         "src/app/pages/staff.page.ts",
@@ -175,7 +176,7 @@
         "src/app/pages/staff.page.spec.ts",
         "src/app/core/metro-api.service.spec.ts"
       ],
-      "status": "implemented-ui-wired-unit-and-contract-tested-browser-e2e-pending"
+      "status": "partial-staff-schedule-ui-and-selected-contract-tests-acceptance-pending"
     },
     {
       "requirementId": "FR-OPS-03",
@@ -190,7 +191,8 @@
       "tasks": [
         "WEB-OPS-T01",
         "WEB-OPS-T03",
-        "WEB-OPS-T04"
+        "WEB-OPS-T04",
+        "WEB-API-T08"
       ],
       "code": [
         "src/app/pages/staff.page.ts",
@@ -201,7 +203,7 @@
         "src/app/pages/staff.page.spec.ts",
         "src/app/core/metro-api.service.spec.ts"
       ],
-      "status": "implemented-ui-wired-unit-and-contract-tested-browser-e2e-pending"
+      "status": "partial-staff-line-schedule-ui-and-selected-contract-tests-acceptance-pending"
     },
     {
       "requirementId": "FR-OPS-04",
@@ -476,7 +478,8 @@
         "WEB-VAL-T01",
         "WEB-VAL-T03",
         "WEB-VAL-T04",
-        "WEB-VAL-T05"
+        "WEB-VAL-T05",
+        "WEB-API-T08"
       ],
       "code": [
         "src/app/pages/staff.page.ts",
@@ -486,7 +489,7 @@
         "src/app/core/metro-api.service.spec.ts",
         "src/app/pages/staff.page.spec.ts"
       ],
-      "status": "implemented-ui-wired-unit-and-contract-tested-browser-e2e-pending"
+      "status": "partial-staff-validator-submission-selected-payload-tested-full-outcomes-pending"
     },
     {
       "requirementId": "FR-VAL-02",
@@ -501,7 +504,8 @@
       "tasks": [
         "WEB-VAL-T01",
         "WEB-VAL-T03",
-        "WEB-VAL-T04"
+        "WEB-VAL-T04",
+        "WEB-API-T08"
       ],
       "code": [
         "src/app/pages/staff.page.ts",
@@ -511,7 +515,7 @@
         "src/app/core/metro-api.service.spec.ts",
         "src/app/pages/staff.page.spec.ts"
       ],
-      "status": "implemented-ui-wired-unit-and-contract-tested-browser-e2e-pending"
+      "status": "partial-staff-validator-submission-selected-payload-tested-full-outcomes-pending"
     },
     {
       "requirementId": "FR-VAL-03",
@@ -535,7 +539,7 @@
         "src/app/core/metro-api.service.spec.ts",
         "src/app/pages/staff.page.spec.ts"
       ],
-      "status": "implemented-ui-wired-unit-and-contract-tested-browser-e2e-pending"
+      "status": "partial-staff-validator-submission-selected-payload-tested-full-outcomes-pending"
     },
     {
       "requirementId": "FR-VAL-04",
@@ -551,7 +555,8 @@
       "tasks": [
         "WEB-VAL-T01",
         "WEB-VAL-T03",
-        "WEB-VAL-T04"
+        "WEB-VAL-T04",
+        "WEB-API-T08"
       ],
       "code": [
         "src/app/pages/staff.page.ts",
@@ -561,7 +566,7 @@
         "src/app/core/metro-api.service.spec.ts",
         "src/app/pages/staff.page.spec.ts"
       ],
-      "status": "implemented-ui-wired-unit-and-contract-tested-browser-e2e-pending"
+      "status": "partial-staff-validator-submission-selected-payload-tested-full-outcomes-pending"
     },
     {
       "requirementId": "FR-OCC-01",
@@ -586,7 +591,7 @@
         "src/app/pages/network.page.spec.ts",
         "src/app/pages/staff.page.spec.ts"
       ],
-      "status": "implemented-ui-wired-unit-and-contract-tested-browser-e2e-pending"
+      "status": "partial-occupancy-ui-integrated-full-acceptance-pending"
     },
     {
       "requirementId": "FR-OCC-02",
@@ -610,7 +615,7 @@
         "src/app/pages/network.page.spec.ts",
         "src/app/pages/staff.page.spec.ts"
       ],
-      "status": "implemented-ui-wired-unit-and-contract-tested-browser-e2e-pending"
+      "status": "partial-occupancy-ui-integrated-full-acceptance-pending"
     },
     {
       "requirementId": "FR-OCC-03",
@@ -635,7 +640,7 @@
         "src/app/pages/network.page.spec.ts",
         "src/app/pages/staff.page.spec.ts"
       ],
-      "status": "implemented-ui-wired-unit-and-contract-tested-browser-e2e-pending"
+      "status": "partial-occupancy-ui-integrated-full-acceptance-pending"
     },
     {
       "requirementId": "FR-OCC-04",
